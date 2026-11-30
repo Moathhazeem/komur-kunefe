@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type TouchEve
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
 import { ArrowLeft, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import type { Product, ProductVariant } from '../types';
-import { productImageSources } from '../utils/productImage';
+import { isBurgerProductPhoto, isCleanMenuPhoto, productImageSources } from '../utils/productImage';
 import { getMenuArtwork } from '../utils/menuArtwork';
 import './menu-showcase.css';
 
@@ -51,6 +51,7 @@ function ProductVisual({ product, mode }: { product: Product; mode: 'hero' | 'th
       alt={mode === 'hero' ? product.name : ''}
       loading={mode === 'hero' ? 'eager' : 'lazy'}
       decoding="async"
+      className={isCleanMenuPhoto(src) ? `km3-local-menu-photo${isBurgerProductPhoto(src) ? ' km3-local-menu-photo--burger' : ''}` : undefined}
       onError={() => setFailedSources(previous => previous.includes(src) ? previous : [...previous, src])}
     />
   ) : <span className="km3-product-fallback" role="img" aria-label={product.name}>{product.name}</span>;
@@ -205,13 +206,12 @@ export function MenuPage({ products, filters, onFilterChange, onNavigateToProduc
                   variants={sceneMotion} initial={reduceMotion ? { opacity: 0 } : 'enter'} animate="center"
                   exit={reduceMotion ? { opacity: 0 } : 'exit'}
                   transition={{ duration: reduceMotion ? 0 : .76, ease: [.18, .84, .18, 1] }}>
-                  <div className={`km3-menu__hero-media km3-menu__hero-media--${selectedArtwork?.kind === 'original' ? 'framed' : selectedArtwork?.kind}`}>
+                  <div className="km3-menu__hero-media km3-menu__hero-media--framed">
                     <ProductVisual product={selected} mode="hero" />
                   </div>
                 </motion.figure>
               </AnimatePresence>
             </motion.div>}
-            <div className="km3-menu__visual-caption" aria-hidden="true"><span>✦</span> CRAFTED WITH FIRE <span>✦</span></div>
           </div>
         </div>
 

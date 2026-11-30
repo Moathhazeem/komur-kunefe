@@ -59,14 +59,8 @@
   color: #ffa645;
 }
 .home-header .header-brand > span:first-child svg { width: 28px; height: 28px; animation: none; }
-.home-header .header-drawer {
-  position: absolute;
-  inset-inline: 0;
-  max-height: 70dvh;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  background: var(--brand-charcoal);
-}
+/* .header-drawer is now a fixed right-slide panel controlled via Tailwind classes in Header.tsx */
+/* The old absolute/inset-inline rule is intentionally removed to avoid conflicting with the new layout */
 .home-header .header-link {
   display: inline-flex;
   min-height: 36px;

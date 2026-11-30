@@ -26,11 +26,14 @@ const index = new Map(Object.entries(artwork).map(([name, stem]) => [canonicalNa
 export interface MenuArtwork {
   src: string;
   generated: boolean;
-  kind: 'cutout' | 'editorial' | 'original';
+  kind: 'cutout' | 'editorial' | 'original' | 'photo';
 }
 
 export function getMenuArtwork(product: Pick<Product, 'name' | 'image'>, mode: 'hero' | 'thumbnail'): MenuArtwork {
   const key = canonicalName(product.name);
+  if (product.image.startsWith('/هاكثون%20سلوك%20المشتري/') || product.image.startsWith('/media/menu-art/') || product.image.startsWith('/media/product-photos/')) {
+    return { src: product.image, generated: false, kind: 'photo' };
+  }
   const stem = index.get(key);
   if (mode === 'hero' && stem === 'istanbul-pistachio') {
     return { src: '/media/kunafa-pistachio-hero.webp', generated: true, kind: 'cutout' };

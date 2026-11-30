@@ -35,6 +35,12 @@ export const Header: React.FC<HeaderProps> = ({
     previousCount.current = cartCount;
   }, [cartCount]);
 
+  // Lock body scroll when mobile drawer is open
+  useEffect(() => {
+    document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [mobileMenuOpen]);
+
   const navLinks = [
     { id: 'home', label: 'الرئيسية', Icon: House },
     { id: 'menu', label: 'المنيو', Icon: LayoutGrid },
@@ -215,10 +221,38 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
       </div>
 
-      {/* ── Mobile Drawer ── */}
-      {mobileMenuOpen && (
-        <div id="store-header-menu" className="header-drawer border-t border-white/10 bg-[#17120F] px-4 pb-6 pt-3 lg:hidden">
-          <nav className="space-y-1" aria-label="التنقل المحمول">
+      {/* ── Mobile Drawer: Backdrop ── */}
+      <div
+        className={`fixed inset-0 z-40 bg-black/60 backdrop-blur-sm xl:hidden transition-opacity duration-300 ${
+          mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+        onClick={() => setMobileMenuOpen(false)}
+        aria-hidden="true"
+      />
+
+      {/* ── Mobile Drawer: Fixed right-side slide-in panel ── */}
+      <div
+        id="store-header-menu"
+        className={`fixed top-0 right-0 z-50 h-full w-[min(85vw,320px)] overflow-y-auto overscroll-contain bg-[#17120F] px-4 pb-6 pt-5 xl:hidden transition-transform duration-300 ease-out ${
+          mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
+        }`}
+        aria-hidden={!mobileMenuOpen}
+        dir="rtl"
+      >
+        {/* Drawer header row with close button */}
+        <div className="mb-5 flex items-center justify-between">
+          <span className="text-sm font-black text-[#F7F0E5]">القائمة</span>
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-label="إغلاق القائمة"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-[#F7F0E5] hover:border-[#ff7b00]/50 hover:text-[#ff7b00] transition-colors cursor-pointer"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        <nav className="space-y-1" aria-label="التنقل المحمول">
             {navLinks.map((link) => (
               <button
                 key={link.id}
@@ -300,7 +334,6 @@ export const Header: React.FC<HeaderProps> = ({
             </a>
           </div>
         </div>
-      )}
     </header>
   );
 };

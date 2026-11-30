@@ -39,15 +39,24 @@ const images = {
   healthySyrup: 'https://herbal-dynasty.com/5697-large_default/%D8%AC%D9%88%D8%B3%D9%88%D9%8A%D8%AA-%D9%82%D8%B7%D8%B1-%D9%84%D9%84%D8%AD%D9%84%D9%88%D9%8A%D8%A7%D8%AA-%D8%AF%D9%88%D9%86-%D8%B3%D9%83%D8%B1-500-%D9%85%D9%84.webp',
 };
 
+const localFoodImages = {
+  pistachioKunafa: '/media/product-photos/istanbul-pistachio.jpg',
+  nabulsiKunafa: '/media/product-photos/nabulsi-soft.jpg',
+  burgerKunafa: '/media/product-photos/kunafa-burger.jpg',
+  nutellaKunafa: '/media/product-photos/chocolate-kunafa.jpg',
+  madlouqa: '/media/product-photos/madlouqa.jpg',
+  halawetJibn: '/media/product-photos/halawet-jibn.jpg',
+};
+
 const productImages: Record<string, string> = {
-  'كنافة اسطنبولية بالفستق الناعم': images.kunefePistachio,
+  'كنافة اسطنبولية بالفستق الناعم': localFoodImages.pistachioKunafa,
   'كنافة اسطنبولية فستق أكسترا': images.kunefePistachio,
-  'كنافة نابلسية ناعمة': images.nabulsiKnafeh,
+  'كنافة نابلسية ناعمة': localFoodImages.nabulsiKunafa,
   'كنافة اسطنبولية محيرة': images.kunefeAshta,
   'اسطنبولية بحشوة الجبن والفستق الحلبي': images.kunefePistachio,
   'اسطنبولية بالقشطة': images.kunefeAshta,
-  'كنافة برغر': images.burgerKunafa,
-  'كنافة اسطنبولية بالشوكولاته': images.chocolateKunefe,
+  'كنافة برغر': localFoodImages.burgerKunafa,
+  'كنافة اسطنبولية بالشوكولاته': localFoodImages.nutellaKunafa,
   'فطير السلطان': images.feteer,
   'بقلاوة بالبوظة': images.baklavaIceCream,
   'كنافة برمة بالجبنة': images.kunefeAshta,
@@ -55,9 +64,9 @@ const productImages: Record<string, string> = {
   'ععملية (عملية)': images.osmalieh,
   'بين نارين': images.cheeseKunafa,
   'خدود': images.khodood,
-  'مدلوقة': images.madlouqa,
+  'مدلوقة': localFoodImages.madlouqa,
   'عش بلبل': images.birdNest,
-  'حلاوة جبن': images.halawetJibn,
+  'حلاوة جبن': localFoodImages.halawetJibn,
   'اصابع فستق دولما': images.pistachioBurma,
   'ترليشيا': images.trilece,
   'فطير بالجبنة': images.feteer,
@@ -80,14 +89,15 @@ const imageFields = (name: string, fallback: string) => {
   const isKaymakKunefe = image === images.kunefeAshta;
   const isLocalCola = image === images.cola;
   const isLocalOsmalieh = image === images.osmalieh;
+  const isLocalFoodPhoto = image.startsWith('/هاكثون%20سلوك%20المشتري/') || image.startsWith('/media/menu-art/') || image.startsWith('/media/product-photos/');
   return {
     image,
-    imageCredit: isPistachioKunefe ? 'Benreis — CC BY 3.0'
+    imageCredit: isLocalFoodPhoto ? undefined : isPistachioKunefe ? 'Benreis — CC BY 3.0'
       : isKaymakKunefe ? 'E4024 — CC BY-SA 4.0'
       : isLocalCola ? 'Ossewa — CC BY-SA 4.0'
       : isLocalOsmalieh ? 'Image source: Baitiana'
       : `Image source: ${new URL(image).hostname}`,
-    imageCreditUrl: isPistachioKunefe ? 'https://commons.wikimedia.org/wiki/File:K%C3%BCnefe_Pistachio.JPG'
+    imageCreditUrl: isLocalFoodPhoto ? undefined : isPistachioKunefe ? 'https://commons.wikimedia.org/wiki/File:K%C3%BCnefe_Pistachio.JPG'
       : isKaymakKunefe ? 'https://commons.wikimedia.org/wiki/File:K%C3%BCnefe_-_pistachio.jpg'
       : isLocalCola ? 'https://commons.wikimedia.org/wiki/File:Coca-Cola_330ml_can.jpg'
       : isLocalOsmalieh ? 'https://baitiana.com/2024/03/11/osmaliyi-bil-ashta-dessert/'
