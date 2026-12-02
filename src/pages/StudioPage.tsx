@@ -39,10 +39,10 @@ const formattedPhone = (value?: string) => (value || '970562606061').replace(/\D
 
 function optionPrice(value?: number) { return typeof value === 'number' && Number.isFinite(value) ? value : 0; }
 function formatPeopleLabel(count: number): string {
-  if (count === 1) return 'إلّي لحالي';
+  if (count === 1) return 'لي وحدي';
   if (count === 2) return 'لشخصين';
   if (count >= 3 && count <= 10) return `لـ ${count} أشخاص`;
-  return `لـ ${count} شخص`;
+  return `لـ ${count} شخصاً`;
 }
 
 /** A menu-backed studio: no synthetic product IDs or imaginary custom prices. */
@@ -93,7 +93,7 @@ export function StudioPage({ products, settings, onAddToCart, onNavigate }: Stud
   }, [primary?.id]);
   useEffect(() => { if (kind !== 'duo') setSecondaryId(''); }, [kind]);
 
-  const title = people === 1 ? 'صحن خاص — إلّي لحالي' : `صينية ${formatPeopleLabel(people)}`;
+  const title = people === 1 ? 'صحن خاص — لي وحدي' : `صينية ${formatPeopleLabel(people)}`;
   const summary = [
     `KÖMÜR STUDIO — ${title}`,
     `عدد الصواني: ${trays}`,
@@ -166,7 +166,7 @@ export function StudioPage({ products, settings, onAddToCart, onNavigate }: Stud
         <div className="ks-layout">
           <main className="ks-builder">
             <section className="ks-panel" aria-labelledby="ks-step-1">
-              <div className="ks-panel__heading"><span>01</span><div><h2 id="ks-step-1">لمن الصينية؟</h2><p>لشخص واحد أو لوليمة كاملة — أنت من يقرر.</p></div></div>
+              <div className="ks-panel__heading"><span>01</span><div><h2 id="ks-step-1">لمن الصينية؟</h2><p>سواء كانت لك وحدك، أم لجمعتك مع الأحباب... حدد عدد الأشخاص وسنساعدك في الاختيار!</p></div></div>
               <div className="ks-guests">
                 <div className="ks-guests__count"><Users size={21}/><div><small>عدد الأشخاص</small><strong>{people}</strong></div></div>
                 <div className="ks-stepper"><button type="button" aria-label="تقليل الأشخاص" disabled={people <= 1} onClick={() => setPeople(p => limit(p-1,1,40))}><Minus size={18}/></button><span>{formatPeopleLabel(people)}</span><button type="button" aria-label="زيادة الأشخاص" disabled={people >= 40} onClick={() => setPeople(p => limit(p+1,1,40))}><Plus size={18}/></button></div>

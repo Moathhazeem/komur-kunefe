@@ -38,7 +38,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
   useEffect(() => {
     localStorage.setItem('komur_fulfillment', fulfillment);
   }, [fulfillment]);
-  
+
   // State
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -89,7 +89,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
 
     try {
       const newOrder = await api.createOrder({
-      
+
         customerName: customerName.trim(),
         fulfillment,
         deliveryAddress: fulfillment === 'delivery' ? deliveryAddress.trim() : undefined,
@@ -149,7 +149,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
   if (placedOrder) {
     return (
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-right space-y-8 animate-soft-slide-up">
-        
+
         {/* Success Card */}
         <div className="bg-[#F7F0E5] border-2 border-[#DAB775]/50 rounded-[30px] p-6 sm:p-10 shadow-[0_20px_60px_rgba(53,36,26,.1)] space-y-6">
           <div className="text-center space-y-3">
@@ -174,7 +174,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
             <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider">
               متابعة حالة الطلب المباشرة
             </h3>
-            
+
             {/* Steps visual */}
             <div className="grid grid-cols-4 gap-2 text-center text-xs">
               <div className="space-y-1.5">
@@ -287,8 +287,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
           سلة الطلبات فارغة حالياً
         </h2>
         <p className="text-sm text-slate-500">
-          تصفح المنيو واختر ما تشتهيه من أصناف الكنافة النابلسية المخبوزة على الفحم.
-        </p>
+          تصفّحوا المنيو واختاروا اللي بتشتهيه قلوبكم من أشهى أصناف الكنافة النابلسية، المخبوزة على الفحم لتستمتعوا بالطعم الأصيل!        </p>
         <button
           onClick={() => onNavigate('menu')}
           className="mt-4 px-8 py-3.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-white font-bold text-sm shadow-md hover:scale-105 transition-all"
@@ -300,8 +299,8 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
   }
 
   return (
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 text-right space-y-8 animate-soft-slide-up">
-      
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 text-right space-y-8 animate-soft-slide-up">
+
       {/* Page Title */}
       <div className="border-b border-orange-100 pb-4 flex items-center justify-between">
         <div>
@@ -322,7 +321,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        
+
         {/* Left Col (7/12 on LG): Cart items & Customer Form */}
         <div className="lg:col-span-7 space-y-6">
           <fieldset className="rounded-[24px] border border-[#35241A]/10 bg-white p-4 sm:p-5 shadow-[0_12px_35px_rgba(53,36,26,.06)]">
@@ -339,7 +338,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
             </div>
             <p className="mt-3 text-xs text-slate-500">تُضاف رسوم التوصيل مرة واحدة على الطلب بالكامل.</p>
           </fieldset>
-          
+
           {/* Cart Items List */}
           <div className="bg-white border border-[#35241A]/10 rounded-[24px] p-4 sm:p-6 space-y-4 shadow-[0_12px_35px_rgba(53,36,26,.06)]">
             <h3 className="text-base font-bold text-slate-900 font-heading flex items-center justify-between">
@@ -517,7 +516,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
               <div className="pt-3 border-t border-white/10 flex justify-between items-baseline">
                 <span className="text-base font-bold text-[#F7F0E5]">المجموع النهائي:</span>
                 <div className="text-left">
-                <span className="text-2xl font-black text-[#DAB775] font-heading">{total}</span>
+                  <span className="text-2xl font-black text-[#DAB775] font-heading">{total}</span>
                   <span className="text-xs font-bold text-slate-500 mr-1">شيكل</span>
                 </div>
               </div>

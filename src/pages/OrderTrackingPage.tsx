@@ -56,7 +56,7 @@ export const OrderTrackingPage: React.FC<OrderTrackingPageProps> = ({ settings }
         if (fromNotification) setOpenedFromNotification(true);
       }
       sessionStorage.removeItem('komur_track_from_notification');
-    } catch {}
+    } catch { }
     window.addEventListener('komur_track_order', handleNotificationOrder);
     return () => window.removeEventListener('komur_track_order', handleNotificationOrder);
   }, []);
@@ -80,7 +80,7 @@ export const OrderTrackingPage: React.FC<OrderTrackingPageProps> = ({ settings }
       try {
         const current = await api.getOrder(order.orderNumber);
         if (current?.id === liveOrderId) setOrder(current);
-      } catch {}
+      } catch { }
     };
     const interval = window.setInterval(refresh, 10000);
     return () => { unsubscribe(); window.clearInterval(interval); };
@@ -115,7 +115,7 @@ export const OrderTrackingPage: React.FC<OrderTrackingPageProps> = ({ settings }
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 text-right space-y-8">
-      
+
       {/* Header */}
       <div className="text-center space-y-2">
         <div className="w-14 h-14 rounded-2xl bg-orange-50 border border-orange-200 text-orange-600 mx-auto flex items-center justify-center">
@@ -125,32 +125,32 @@ export const OrderTrackingPage: React.FC<OrderTrackingPageProps> = ({ settings }
           تتبع حالة طلبك
         </h1>
         <p className="text-sm text-slate-500">
-          {isAdmin ? 'ابحث برقم الطلب لعرض حالته وإدارته.' : openedFromNotification ? `يعرض هذا الرابط حالة الطلب ${orderQuery} الذي اخترته من الإشعارات.` : 'افتح إشعار طلبك من جرس الإشعارات في الأعلى لمتابعة حالته لحظة بلحظة.'}
+          {isAdmin ? 'ابحث برقم الطلب لعرض حالته وإدارته.' : openedFromNotification ? `يعرض هذا الرابط حالة الطلب ${orderQuery} الذي اخترته من الإشعارات.` : 'خليك على اطلاع بكل جديد! افتح جرس الإشعارات وتابع طلبك خطوة بخطوة حتى يصلك بكل سهولة'}
         </p>
       </div>
 
       {/* Customers open tracking from their private order notification; admins may search all orders. */}
       {isAdmin && !openedFromNotification ? (
-      <form onSubmit={handleSearch} className="bg-white border border-orange-100 rounded-2xl p-4 sm:p-6 shadow-xs flex flex-col sm:flex-row items-center gap-3">
-        <div className="relative flex-1 w-full">
-          <Search className="w-5 h-5 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            required
-            placeholder="اكتب رقم الطلب هنا (مثل KM-8012)"
-            value={orderQuery}
-            onChange={(e) => { setOrderQuery(e.target.value); setOrder(null); setHasSearched(false); }}
-            className="w-full min-h-[44px] bg-white border border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-100 rounded-xl pr-11 pl-4 py-3 text-slate-800 text-sm placeholder-slate-400 focus:outline-none transition-all"
-          />
-        </div>
-        <button
-          type="submit"
-          disabled={loading}
-          className="w-full sm:w-auto px-8 py-3.5 min-h-[48px] rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold text-sm shadow-md transition-all active:scale-95"
-        >
-          {loading ? 'جارٍ البحث...' : 'تتبع الطلب'}
-        </button>
-      </form>
+        <form onSubmit={handleSearch} className="bg-white border border-orange-100 rounded-2xl p-4 sm:p-6 shadow-xs flex flex-col sm:flex-row items-center gap-3">
+          <div className="relative flex-1 w-full">
+            <Search className="w-5 h-5 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              required
+              placeholder="اكتب رقم الطلب هنا (مثل KM-8012)"
+              value={orderQuery}
+              onChange={(e) => { setOrderQuery(e.target.value); setOrder(null); setHasSearched(false); }}
+              className="w-full min-h-[44px] bg-white border border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-100 rounded-xl pr-11 pl-4 py-3 text-slate-800 text-sm placeholder-slate-400 focus:outline-none transition-all"
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full sm:w-auto px-8 py-3.5 min-h-[48px] rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold text-sm shadow-md transition-all active:scale-95"
+          >
+            {loading ? 'جارٍ البحث...' : 'تتبع الطلب'}
+          </button>
+        </form>
       ) : !orderQuery ? (
         <div className="bg-white border border-orange-100 rounded-2xl p-6 text-center text-sm text-slate-600 shadow-xs">
           لمتابعة حالة طلبك، افتح إشعار الطلب الخاص بك من جرس الإشعارات.
@@ -181,7 +181,7 @@ export const OrderTrackingPage: React.FC<OrderTrackingPageProps> = ({ settings }
 
       {order && (
         <div className="bg-white border-2 border-orange-200 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6 animate-fadeIn">
-          
+
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
             <div>
               <span className="text-xs text-slate-400 block">رقم الطلب</span>
@@ -218,13 +218,12 @@ export const OrderTrackingPage: React.FC<OrderTrackingPageProps> = ({ settings }
                 return (
                   <div key={s.step} className="space-y-1">
                     <div
-                      className={`w-7 h-7 rounded-full text-xs font-black mx-auto flex items-center justify-center transition-all ${
-                        isCurrent
-                          ? 'bg-orange-500 text-white ring-4 ring-orange-100 scale-110 shadow-xs'
-                          : isPassed
+                      className={`w-7 h-7 rounded-full text-xs font-black mx-auto flex items-center justify-center transition-all ${isCurrent
+                        ? 'bg-orange-500 text-white ring-4 ring-orange-100 scale-110 shadow-xs'
+                        : isPassed
                           ? 'bg-emerald-600 text-white'
                           : 'bg-slate-100 text-slate-400'
-                      }`}
+                        }`}
                     >
                       {isPassed ? '✓' : s.step}
                     </div>

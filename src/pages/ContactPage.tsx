@@ -10,7 +10,7 @@ interface ContactPageProps {
 export const ContactPage: React.FC<ContactPageProps> = ({ settings, onNavigate }) => {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 text-right space-y-12">
-      
+
       {/* Title */}
       <div className="text-center max-w-2xl mx-auto space-y-3">
         <div className="inline-flex items-center gap-2 bg-white text-orange-700 border border-orange-200 px-4 py-1.5 rounded-full text-xs font-bold shadow-xs">
@@ -18,18 +18,17 @@ export const ContactPage: React.FC<ContactPageProps> = ({ settings, onNavigate }
           <span>فرع واحد رئيسي في نابلس</span>
         </div>
         <h1 className="text-3xl sm:text-5xl font-black text-slate-900 font-heading">
-          تواصل معنا وزُرنا في رافدية
+          ناطرين زيارتكم في فرعنا برفيديا!
         </h1>
         <p className="text-sm sm:text-base text-slate-500">
-          يسعدنا استقبالكم في محلنا لتناول الكنافة مباشرة من فوق جمر الفحم، أو استلام طلباتكم أونلاين.
-        </p>
+          تعالوا استمتعوا بأطيب كنافة نابلسية طازجة من فوق جمر الفحم، أو اطلبوا أونلاين وخلي الطعم الأصيل يوصلكم لعند باب البيت!        </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        
+
         {/* Contact Info Cards (5 Cols) */}
         <div className="lg:col-span-5 space-y-4">
-          
+
           {/* Location */}
           <div className="bg-white border border-orange-100 rounded-2xl p-5 space-y-2 shadow-xs">
             <div className="flex items-center gap-2.5 text-orange-600">
@@ -119,7 +118,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ settings, onNavigate }
             <div className="flex items-center gap-2">
               <Flame className="w-5 h-5 text-orange-500" />
               <h3 className="text-lg font-bold text-slate-900 font-heading">
-                خريطة الموقع في رافدية - نابلس
+                خريطة الموقع في رفيديا - نابلس
               </h3>
             </div>
             <a
@@ -142,14 +141,14 @@ export const ContactPage: React.FC<ContactPageProps> = ({ settings, onNavigate }
               style={{ border: 0 }}
               loading="lazy"
               allowFullScreen
-              src="https://maps.google.com/maps?q=32.222179,35.239765&hl=ar&z=15&output=embed"
+              src="https://maps.google.com/?q=32.222179,35.239765&hl=ar&z=15&output=embed"
             />
           </div>
 
           <div className="bg-orange-50 border border-orange-200 p-4 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="space-y-0.5 text-xs text-slate-600">
-              <strong className="text-slate-900 block font-bold">طلبك جاهز قبل وصولك!</strong>
-              <span>يمكنك الطلب أونلاين عبر الموقع وتحديد موعد وصولك لنجهز سدر الكنافة ساخناً من على الفحم مباشرة.</span>
+              <strong className="text-slate-900 block font-bold">لا تستنى دورك!</strong>
+              <span> اطلب أونلاين، حدّد وقت وصولك، وخلي سدر الكنافة النابلسية جاهز وساخن من فوق جمر الفحم أول ما توصل! </span>
             </div>
             <button
               onClick={() => onNavigate('menu')}

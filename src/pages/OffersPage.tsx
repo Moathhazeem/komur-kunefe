@@ -12,7 +12,7 @@ export const OffersPage: React.FC<OffersPageProps> = ({ offers, onNavigate }) =>
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 text-right space-y-10">
-      
+
       {/* Title */}
       <div className="text-center max-w-2xl mx-auto space-y-3">
         <div className="inline-flex items-center gap-2 bg-white text-orange-700 border border-orange-200 px-4 py-1.5 rounded-full text-xs font-bold shadow-xs">
@@ -23,8 +23,7 @@ export const OffersPage: React.FC<OffersPageProps> = ({ offers, onNavigate }) =>
           العروض والمناسبات الخاصة
         </h1>
         <p className="text-sm sm:text-base text-slate-500">
-          استمتع بأشهى باقات وسدور الكنافة على الفحم ونواشف العيد بخصومات وباقات عائلية مميزة.
-        </p>
+          دلّلوا حالكم بأشهى باقات وصواني الكنافة المخبوزة على الفحم، واستمتعوا بتشكيلة نواشف مع خصومات حصرية وباقات عائلية مميزة تناسب جمعتكم        </p>
       </div>
 
       {/* Offers Grid */}
@@ -119,10 +118,10 @@ export const OffersPage: React.FC<OffersPageProps> = ({ offers, onNavigate }) =>
             <span>سدور الأفراح والمناسبات الخاصة في نابلس</span>
           </div>
           <h3 className="text-xl sm:text-2xl font-bold text-slate-900 font-heading">
-            عندك مناسبة أو عزومة عائلية؟
+            عندك فرحة أو مناسبة مميزة؟ خلّي الكنافة علينا!
           </h3>
           <p className="text-xs sm:text-sm text-slate-500 max-w-xl">
-            نوفر سدور كنافة ع الفحم بأحجام كبيرة للأفراح، التخرج، والعزائم مع سخانات خاصة للمحافظة على حرارة الكنافة ومطة الجبنة.
+            وفّرنا إلكم سدور كنافة نابلسية على جمر الفحم بأحجام كبيرة، بتناسب الأفراح والتخرج والعزائم والجمعات العائلية، مع سخّانات خاصة بتحافظ على حرارة الكنافة ومطّة الجبنة لحد آخر قطعة! فرحتكم بتحلى بكنافتنا!
           </p>
         </div>
 

@@ -226,11 +226,12 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
               <p className="text-xs font-black tracking-wider text-[#C7652D] uppercase">كُومُر كُونافيه · KÖMÜR KÜNEFE</p>
             </div>
             <h1 className="mt-2 text-3xl font-black text-[#211814] sm:text-4xl">
-              {isAdmin ? 'لوحة إدارة المتجر والتشغيل — فرع رافدية' : 'إعدادات حسابي'}
+              {isAdmin ? 'إدارة متجرك بكل سهولة!' : 'إعدادات حسابي'}
+
             </h1>
             <p className="mt-2 text-sm text-[#75675C]">
               {isAdmin
-                ? 'مركز إدارة فرع رافدية – نابلس: لضبط ساعات العمل، متابعة استقبال الطلبات، والتنسيق المباشر مع الأقسام وطاقم العمل.'
+                ? 'لوحة تحكم المتجر بتجمعلك كل أدوات الإدارة بمكان واحد؛ تحكّم بأوقات الدوام، واستقبال الطلبات، والأقسام، وطاقم العمل بكل سهولة وسلاسة.'
                 : `أهلاً ${user.name}، يمكنك هنا تعديل بياناتك الشخصية، العناوين، وسجل طلبات الكنافة.`}
             </p>
           </div>
@@ -253,8 +254,8 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                 type="button"
                 onClick={() => setAdminActiveTab('general')}
                 className={`flex items-center gap-2 px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 border ${adminActiveTab === 'general'
-                    ? 'bg-[#C7652D] text-white border-[#C7652D] shadow-md shadow-[#C7652D]/20'
-                    : 'bg-white text-[#75675C] border-[rgba(53,36,26,0.1)] hover:border-[#C7652D]/40 hover:text-[#211814]'
+                  ? 'bg-[#C7652D] text-white border-[#C7652D] shadow-md shadow-[#C7652D]/20'
+                  : 'bg-white text-[#75675C] border-[rgba(53,36,26,0.1)] hover:border-[#C7652D]/40 hover:text-[#211814]'
                   }`}
               >
                 <Store className="h-4 w-4" />
@@ -287,8 +288,8 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                 type="button"
                 onClick={() => setAdminActiveTab('staff')}
                 className={`flex items-center gap-2 px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 border ${adminActiveTab === 'staff'
-                    ? 'bg-[#C7652D] text-white border-[#C7652D] shadow-md shadow-[#C7652D]/20'
-                    : 'bg-white text-[#4A3B32] border-[rgba(53,36,26,0.1)] hover:border-[#C7652D]/40 hover:text-[#C7652D] hover:bg-[#FAF7F2]'
+                  ? 'bg-[#C7652D] text-white border-[#C7652D] shadow-md shadow-[#C7652D]/20'
+                  : 'bg-white text-[#4A3B32] border-[rgba(53,36,26,0.1)] hover:border-[#C7652D]/40 hover:text-[#C7652D] hover:bg-[#FAF7F2]'
                   }`}
               >
                 <Users className="h-4 w-4 text-[#C7652D]" />
@@ -342,8 +343,8 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                           <Store className="h-6 w-6" />
                         </span>
                         <div>
-                          <h2 className="text-xl font-black text-[#211814]">إدارة التشغيل وساعات العمل — فرع رافدية</h2>
-                          <p className="mt-0.5 text-xs text-[#75675C]">ضبط ساعات العمل، استقبال الطلبات، والتنسيق مع أقسام المتجر وطاقم العمل في فرع رافدية – نابلس.</p>
+                          <h2 className="text-xl font-black text-[#211814]">إدارة التشغيل وساعات العمل — فرع رفيديا</h2>
+                          <p className="mt-0.5 text-xs text-[#75675C]">ضبط ساعات العمل، استقبال الطلبات، والتنسيق مع أقسام المتجر وطاقم العمل في فرع رفيديا – نابلس.</p>
                         </div>
                       </div>
                       <span className="text-xs text-[#75675C] bg-[#F5ECE0] px-3 py-1.5 rounded-xl border border-[rgba(53,36,26,0.1)] w-fit">
@@ -358,8 +359,8 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                         <div className="flex items-center gap-2">
                           <strong className="text-sm font-bold text-[#211814]">استقبال الطلبات عبر المنصة</strong>
                           <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold ${settingsForm.isStoreOpen !== false
-                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-300'
-                              : 'bg-rose-50 text-rose-700 border border-rose-300'
+                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-300'
+                            : 'bg-rose-50 text-rose-700 border border-rose-300'
                             }`}>
                             {settingsForm.isStoreOpen !== false ? 'متاح للطلب الآن' : 'مغلق وموقف مؤقتاً'}
                           </span>
@@ -375,8 +376,8 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                         aria-checked={settingsForm.isStoreOpen !== false}
                         onClick={toggleStoreOpenStatus}
                         className={`relative h-9 w-16 shrink-0 rounded-full transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[#C7652D]/40 ${settingsForm.isStoreOpen !== false
-                            ? 'bg-[#C7652D] shadow-sm shadow-[#C7652D]/30'
-                            : 'bg-slate-300'
+                          ? 'bg-[#C7652D] shadow-sm shadow-[#C7652D]/30'
+                          : 'bg-slate-300'
                           }`}
                       >
                         <span
