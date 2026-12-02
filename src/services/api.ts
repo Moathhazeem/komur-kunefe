@@ -150,7 +150,7 @@ export const api = {
     items: Array<{ productId: string; variantId: string; quantity: number }>;
   }): Promise<Order> {
     const token = this.getAdminToken();
-    if (!token) throw new Error('يجب تسجيل الدخول كأدمن لإضافة طلب يدوي');
+    if (!token) throw new Error('يجب تسجيل الدخول بصفة مسؤول لإضافة طلب يدوي');
     const res = await fetch('/api/orders/manual', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },

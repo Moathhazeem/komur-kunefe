@@ -31,7 +31,12 @@ export interface MenuArtwork {
 
 export function getMenuArtwork(product: Pick<Product, 'name' | 'image'>, mode: 'hero' | 'thumbnail'): MenuArtwork {
   const key = canonicalName(product.name);
-  if (product.image.startsWith('/هاكثون%20سلوك%20المشتري/') || product.image.startsWith('/media/menu-art/') || product.image.startsWith('/media/product-photos/')) {
+  if (
+    product.image.startsWith('/هاكثون%20سلوك%20المشتري/') ||
+    product.image.startsWith('/هاكثون سلوك المشتري/') ||
+    product.image.startsWith('/media/menu-art/') ||
+    product.image.startsWith('/media/product-photos/')
+  ) {
     return { src: product.image, generated: false, kind: 'photo' };
   }
   const stem = index.get(key);

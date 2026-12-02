@@ -204,7 +204,7 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
                 <Flame className="w-11 h-11 text-[#DD6B20]" />
               </div>
               <span className="text-base font-bold text-white font-heading">
-                كنافة نابلسية ع الفحم
+                كنافة نابلسية على الفحم
               </span>
               <span className="text-xs text-stone-300 mt-1">تُخبز طازجة على جمر الفحم الطبيعي</span>
             </div>

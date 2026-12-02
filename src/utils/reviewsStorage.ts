@@ -17,7 +17,7 @@ const INITIAL_REVIEWS: Review[] = [
     productId: 'menu-6',
     userName: 'أحمد النابلسي',
     rating: 5,
-    comment: 'إسطنبولية القشطة فوق التوقعات! القرمشة والقشطة البلدية مع الفحم خياال. ما رح تندم.',
+    comment: 'إسطنبولية القشطة تفوق التوقعات! القرمشة والقشطة البلدية مع الفحم رائعة جداً، ولن تندم على تجربتها.',
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 2).toISOString(),
   },
   {
@@ -25,7 +25,7 @@ const INITIAL_REVIEWS: Review[] = [
     productId: 'menu-6',
     userName: 'سارة خالد',
     rating: 5,
-    comment: 'القطر موزون وما بتغث أبداً، ونكهة جمر الفحم مميزة جداً عن باقي المحلات.',
+    comment: 'القطر متوازن وخفيف، ونكهة جمر الفحم مميزة جداً عن سائر المحلات.',
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 5).toISOString(),
   },
   {
@@ -33,7 +33,7 @@ const INITIAL_REVIEWS: Review[] = [
     productId: 'menu-8',
     userName: 'محمد عثمان',
     rating: 5,
-    comment: 'إسطنبولية النوتيلا ع الفحم إدمان! الأولاد حبوها كثير وطلبوها مرة ثانية.',
+    comment: 'إسطنبولية النوتيلا على الفحم لا تُقاوم! أحبها الأطفال كثيراً وطلبناها مرة أخرى.',
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 3).toISOString(),
   },
   {
@@ -41,7 +41,7 @@ const INITIAL_REVIEWS: Review[] = [
     productId: 'menu-3',
     userName: 'ليلى درويش',
     rating: 5,
-    comment: 'كنافة نابلسية ناعمة ع الفحم ممتازة، طرية وكمية الجبنة وفيرة. تستحق التجربة دائماً.',
+    comment: 'كنافة نابلسية ناعمة على الفحم ممتازة، طرية وكمية الجبنة وفيرة. تستحق التجربة دائماً.',
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 7).toISOString(),
   },
   {
@@ -49,7 +49,7 @@ const INITIAL_REVIEWS: Review[] = [
     productId: 'menu-7',
     userName: 'يوسف بركات',
     rating: 5,
-    comment: 'برجر الكنافة فكرة عبقرية! مقرمش من الخارج وجبنة ذائبة من الداخل. لازم تجربها!',
+    comment: 'برجر الكنافة فكرة مبتكرة! مقرمش من الخارج وجبنة ذائبة من الداخل. يستحق التجربة!',
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 1).toISOString(),
   },
   {
@@ -57,7 +57,7 @@ const INITIAL_REVIEWS: Review[] = [
     productId: 'menu-1',
     userName: 'رنا يوسف',
     rating: 5,
-    comment: 'إسطنبولية الفستق المطحون ناعم من أحلى ما جربت، الفستق طازج وبطعم أصيل.',
+    comment: 'إسطنبولية الفستق المطحون ناعماً من أشهى ما جربت، الفستق طازج وبمذاق أصيل.',
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 4).toISOString(),
   },
 ];

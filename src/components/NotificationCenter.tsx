@@ -370,7 +370,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({ onNaviga
                   <Bell className="h-5 w-5 opacity-60" />
                 </div>
                 <p className="text-xs font-bold text-[#35241A]">لا توجد إشعارات حالياً</p>
-                <p className="mt-1 text-[11px] text-[#8C7A6E]">ستصلك هنا إشعارات فورية بحالة طلباتك والعروض الحصرية</p>
+                <p className="mt-1 text-[11px] text-[#8C7A6E]">ستصلك هنا إشعارات فورية لمتابعة حالة طلباتك والعروض الحصرية</p>
               </div>
             ) : (
               <ul className="max-h-[min(65vh,24rem)] overflow-y-auto p-3 space-y-2.5">

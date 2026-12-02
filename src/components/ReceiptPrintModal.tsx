@@ -85,7 +85,7 @@ export const ReceiptPrintModal: React.FC<ReceiptPrintModalProps> = ({ order, set
           <header className="flex flex-col justify-between gap-6 border-b-2 border-slate-900 pb-6 sm:flex-row sm:items-start">
             <div>
               <p className="text-xs font-bold uppercase tracking-[.18em] text-orange-700">فاتورة تجارية</p>
-              <h1 className="mt-2 text-3xl font-black tracking-tight">{settings?.storeName || 'Kömür Künefe — كنافة ع الفحم'}</h1>
+              <h1 className="mt-2 text-3xl font-black tracking-tight">{settings?.storeName || 'Kömür Künefe — كنافة على الفحم'}</h1>
               <p className="mt-2 text-sm text-slate-600">{settings?.branch || 'رافِدية - الشارع الرئيسي، نابلس'}</p>
               <p className="text-sm text-slate-600">هاتف / واتساب: <span dir="ltr" className="inline-block">{settings?.phone || '+970 562 606 061'}</span></p>
               <p className="text-sm text-slate-600">الرقم الضريبي / VAT: {settings?.taxNumber || 'غير مسجل'}</p>
@@ -119,7 +119,7 @@ export const ReceiptPrintModal: React.FC<ReceiptPrintModalProps> = ({ order, set
           </section>
 
           {order.notes && <p className="mt-5 border-t border-slate-200 pt-4 text-sm"><strong>ملاحظات الطلب: </strong>{order.notes}</p>}
-          <footer className="mt-10 border-t border-slate-200 pt-4 text-center text-xs text-slate-500"><p className="font-bold text-slate-700">شكراً لاختياركم Kömür Künefe</p><p className="mt-1">نتمنى لكم وقتاً طيباً وصحتين وعافية</p></footer>
+          <footer className="mt-10 border-t border-slate-200 pt-4 text-center text-xs text-slate-500"><p className="font-bold text-slate-700">شكراً لاختياركم Kömür Künefe</p><p className="mt-1">نتمنى لكم وقتاً طيباً وبالهناء والعافية</p></footer>
         </article>
       </div>
     </div>

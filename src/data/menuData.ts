@@ -16,7 +16,6 @@ const images = {
   baklavaIceCream: 'https://d1w7312wesee68.cloudfront.net/zs8MP5aUHuJ4BTNjjlx5AIX_aRZPuBvx_oX_LPcoW0M/resize%3Afit%3A720%3A720/plain/s3%3A/toasttab/restaurants/restaurant-206988000000000000/menu/images/item-c9b0020c-30fe-457d-a053-f8a8d4b53546.jpg',
   bormaPistachio: 'https://sweetsjerusalem.com/cdn/shop/files/DSC03682.jpg?v=1745324737&width=1946',
   creamRolls: 'https://www.zamanalwsl.net/CustomImage/get/700/500/365-fe1a53fb0c.jpg',
-  osmalieh: '/amalieh.jpg',
   creamFingers: 'https://img.ananinja.com/media/ninja-catalog-42/restaurants/4zlelh8lj2pvnw6ttwh3l51nvbq1/3333881.jpg?q=75&w=1080',
   burmaCream: 'https://media.zid.store/thumbs/909c78da-e62f-4a46-9c02-d266b83c09f3/054e3ba7-c1a1-4fb1-ba88-b1be64dcc91d-thumbnail-770x770-70.jpg',
   cheeseKunafa: 'https://images.deliveryhero.io/image/menu-import-gateway-prd/regions/ME/chains/HS-HMF/56cf4da9599c6835fd40f5514d0089aa.jpg?quality=75&webp=true&width=1440',
@@ -39,40 +38,32 @@ const images = {
   healthySyrup: 'https://herbal-dynasty.com/5697-large_default/%D8%AC%D9%88%D8%B3%D9%88%D9%8A%D8%AA-%D9%82%D8%B7%D8%B1-%D9%84%D9%84%D8%AD%D9%84%D9%88%D9%8A%D8%A7%D8%AA-%D8%AF%D9%88%D9%86-%D8%B3%D9%83%D8%B1-500-%D9%85%D9%84.webp',
 };
 
-const localFoodImages = {
-  pistachioKunafa: '/media/product-photos/istanbul-pistachio.jpg',
-  nabulsiKunafa: '/media/product-photos/nabulsi-soft.jpg',
-  burgerKunafa: '/media/product-photos/kunafa-burger.jpg',
-  nutellaKunafa: '/media/product-photos/chocolate-kunafa.jpg',
-  madlouqa: '/media/product-photos/madlouqa.jpg',
-  halawetJibn: '/media/product-photos/halawet-jibn.jpg',
-};
+const hackathonPhoto = (file: string) => `/هاكثون%20سلوك%20المشتري/${encodeURIComponent(file)}`;
 
 const productImages: Record<string, string> = {
-  'كنافة اسطنبولية بالفستق الناعم': localFoodImages.pistachioKunafa,
-  'كنافة اسطنبولية فستق أكسترا': images.kunefePistachio,
-  'كنافة نابلسية ناعمة': localFoodImages.nabulsiKunafa,
-  'كنافة اسطنبولية محيرة': images.kunefeAshta,
+  'كنافة اسطنبولية بالفستق الناعم': hackathonPhoto('كنافة اسطنبولية بالفستق الناعم.jpeg'),
+  'كنافة اسطنبولية فستق أكسترا': hackathonPhoto('هاي بدل كنافة اسطنبولية فستق اكسترا.jpeg'),
+  'كنافة نابلسية ناعمة': hackathonPhoto('هاي بدل كنافة ناعمة.jpeg'),
+  'كنافة اسطنبولية محيرة': hackathonPhoto('هاي بدل كنافة اسطنبولية محيرة.jpeg'),
   'اسطنبولية بحشوة الجبن والفستق الحلبي': images.kunefePistachio,
   'اسطنبولية بالقشطة': images.kunefeAshta,
-  'كنافة برغر': localFoodImages.burgerKunafa,
-  'كنافة اسطنبولية بالشوكولاته': localFoodImages.nutellaKunafa,
-  'فطير السلطان': images.feteer,
+  'كنافة برغر': hackathonPhoto('هاي بدل البرغر.jpeg'),
+  'كنافة اسطنبولية بالشوكولاته': hackathonPhoto('هاي بدل كنافة اسطنبولية بالشكولاتة.jpeg'),
+  'فطير السلطان': hackathonPhoto('هاي بدل فطير السلطان.jpeg'),
   'بقلاوة بالبوظة': images.baklavaIceCream,
   'كنافة برمة بالجبنة': images.kunefeAshta,
   'بصله فستق': images.bormaPistachio,
-  'ععملية (عملية)': images.osmalieh,
   'بين نارين': images.cheeseKunafa,
-  'خدود': images.khodood,
-  'مدلوقة': localFoodImages.madlouqa,
-  'عش بلبل': images.birdNest,
-  'حلاوة جبن': localFoodImages.halawetJibn,
+  'خدود': hackathonPhoto('عندي هدول التنتين بدل الخدود لانو يلي حاطتها غلط.jpeg'),
+  'مدلوقة': hackathonPhoto('هاي بدل المدلوقة.jpeg'),
+  'عش بلبل': hackathonPhoto('في هاي الصورة احلى لعش البلبل.jpeg'),
+  'حلاوة جبن': hackathonPhoto('هاي بدل حلاوة الجبن.jpeg'),
   'اصابع فستق دولما': images.pistachioBurma,
   'ترليشيا': images.trilece,
   'فطير بالجبنة': images.feteer,
   'فطير بالحليب': images.feteerMilk,
   'بسكويت بالقشطة': images.creamBiscuits,
-  'اصابع بالقشطة': images.creamFingers,
+  'اصابع بالقشطة': hackathonPhoto('هاي بدل اصابع بالقشطة.jpeg'),
   'وربات بالقشطة': images.warbat,
   'برمه حلبي بالقشطة': images.burmaCream,
   'هريسة بالقشطة': images.harissaAshta,
@@ -88,19 +79,16 @@ const imageFields = (name: string, fallback: string) => {
   const isPistachioKunefe = image === images.kunefePistachio;
   const isKaymakKunefe = image === images.kunefeAshta;
   const isLocalCola = image === images.cola;
-  const isLocalOsmalieh = image === images.osmalieh;
   const isLocalFoodPhoto = image.startsWith('/هاكثون%20سلوك%20المشتري/') || image.startsWith('/media/menu-art/') || image.startsWith('/media/product-photos/');
   return {
     image,
     imageCredit: isLocalFoodPhoto ? undefined : isPistachioKunefe ? 'Benreis — CC BY 3.0'
       : isKaymakKunefe ? 'E4024 — CC BY-SA 4.0'
       : isLocalCola ? 'Ossewa — CC BY-SA 4.0'
-      : isLocalOsmalieh ? 'Image source: Baitiana'
       : `Image source: ${new URL(image).hostname}`,
     imageCreditUrl: isLocalFoodPhoto ? undefined : isPistachioKunefe ? 'https://commons.wikimedia.org/wiki/File:K%C3%BCnefe_Pistachio.JPG'
       : isKaymakKunefe ? 'https://commons.wikimedia.org/wiki/File:K%C3%BCnefe_-_pistachio.jpg'
       : isLocalCola ? 'https://commons.wikimedia.org/wiki/File:Coca-Cola_330ml_can.jpg'
-      : isLocalOsmalieh ? 'https://baitiana.com/2024/03/11/osmaliyi-bil-ashta-dessert/'
       : image,
   };
 };
@@ -118,7 +106,7 @@ const sized = [
 
 const fixed = [
   ['فطير السلطان', 40, 'oriental'], ['بقلاوة بالبوظة', 15, 'oriental'], ['كنافة برمة بالجبنة', 36, 'oriental'],
-  ['بصله فستق', 95, 'oriental'], ['ععملية (عملية)', 38, 'oriental'], ['بين نارين', 36, 'oriental'],
+  ['بصله فستق', 95, 'oriental'], ['بين نارين', 36, 'oriental'],
   ['خدود', 45, 'oriental'], ['مدلوقة', 50, 'oriental'], ['عش بلبل', 55, 'oriental'], ['حلاوة جبن', 40, 'oriental'],
   ['اصابع فستق دولما', 95, 'oriental'], ['ترليشيا', 50, 'oriental'], ['فطير بالجبنة', 34, 'oriental'],
   ['فطير بالحليب', 32, 'oriental'], ['بسكويت بالقشطة', 38, 'oriental'], ['اصابع بالقشطة', 40, 'oriental'],
@@ -157,4 +145,4 @@ export const OFFICIAL_PRODUCTS: Product[] = [
   },
 ];
 
-export const HEALTHY_SYRUP_NOTE = 'يوجد لدينا أصناف صحية، ويمكن استبدال القطر العادي بقطر صحي بأحجام متعددة وأسعار تبدأ من 2 شيكل.';
+export const HEALTHY_SYRUP_NOTE = 'تتوفر لدينا أصناف صحية، ويمكن استبدال القطر العادي بقطر صحي بأحجام متعددة وبأسعار تبدأ من 2 شيكل.';

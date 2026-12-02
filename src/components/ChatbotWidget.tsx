@@ -27,13 +27,13 @@ const WEBHOOK_URL = '/api/chat';
 
 function createWelcomeMessage(userName: string | null): Message {
   const greeting = userName
-    ? `مرحباً ${userName}، أنا جمرة من كُومُر كُونافيه. كيف بقدر أساعدك؟`
-    : 'مرحباً ضيف المحل، أنا جمرة من كُومُر كُونافيه. كيف بقدر أساعدك؟ إذا عندك حساب سجّل دخولك، أو أنشئ حساباً جديداً من خيار الحساب في أعلى الصفحة لتستفيد من خدماتنا.';
+    ? `أهلاً وسهلاً ${userName}! أنا **جمرة** 🔥 من **كُومُر كُونافيه — كنافة ع الفحم** في **رافدية – الشارع الرئيسي، نابلس**.`
+    : 'أهلاً وسهلاً بضيفنا الكريم! أنا **جمرة** 🔥 من **كُومُر كُونافيه — كنافة ع الفحم** في **رافدية – الشارع الرئيسي، نابلس**. إن كان لديك حساب يمكنك تسجيل الدخول أو إنشاء حساب جديد من الأعلى للاستفادة من خدماتنا.';
 
   return {
     id: 'welcome',
     role: 'assistant',
-    text: `${greeting}\nتقدر تسألني عن قائمتنا، الأسعار، أوقات العمل، أو أساعدك تختار الكنافة المناسبة لمناسبتك! 💛`,
+    text: `${greeting}\n⏰ نستقبلكم يومياً من **2:00 ظهراً وحتى 12:00 منتصف الليل** (وحتى **1:00 بعد منتصف الليل** في العطل والمناسبات).\n\nكيف أقدر أساعدك اليوم؟ تقدر تسألني عن المنيو والأسعار، أوقات العمل، العروض وسدور المناسبات، أو أرشح لك الصنف الأنسب لذوقك ومناسبتك — سواء للطلب أونلاين أو لزيارتنا في المحل! 💛`,
     timestamp: new Date(),
   };
 }
@@ -152,7 +152,7 @@ const ChatbotWidget: React.FC = () => {
         data?.text ??
         data?.message ??
         (typeof data === 'string' ? data : null) ??
-        'عذراً، لم أتمكن من فهم الرد. يرجى المحاولة مجدداً.\n\nSorry, I couldn\'t understand the response. Please try again.';
+        'عذراً، لم أتمكن من استيعاب الرد. يُرجى المحاولة مجدداً.';
 
       const assistantMsg: Message = {
         id: uid(),
@@ -168,7 +168,7 @@ const ChatbotWidget: React.FC = () => {
         {
           id: uid(),
           role: 'assistant',
-          text: 'عذراً، يبدو أن هناك مشكلة في الاتصال. يرجى المحاولة مجدداً أو تواصل معنا مباشرةً على واتساب: 0562-606-061 💛',
+          text: 'عذراً، يبدو أن هناك خللاً في الاتصال. يُرجى المحاولة مجدداً، أو التواصل معنا مباشرة عبر واتساب على الرقم: 0562-606-061 💛',
           timestamp: new Date(),
         },
       ]);
@@ -198,7 +198,7 @@ const ChatbotWidget: React.FC = () => {
           ref={chatWindowRef}
           className="chatbot-window"
           role="dialog"
-          aria-label="Kunafa-ala-Fahm Smart Assistant"
+          aria-label="المساعد الذكي جمرة — كُومُر كُونافيه"
           aria-modal="true"
         >
           {/* Header */}
@@ -216,7 +216,7 @@ const ChatbotWidget: React.FC = () => {
             <button
               onClick={handleClose}
               className="chatbot-header__close"
-              aria-label="Close chat"
+              aria-label="إغلاق المحادثة"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -251,16 +251,16 @@ const ChatbotWidget: React.FC = () => {
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder="Type your message…"
+              placeholder="اكتب رسالتك هنا…"
               rows={1}
-              aria-label="Message input"
+              aria-label="حقل كتابة الرسالة"
               disabled={isTyping}
             />
             <button
               onClick={sendMessage}
               disabled={!inputText.trim() || isTyping}
               className="chatbot-send-btn"
-              aria-label="Send message"
+              aria-label="إرسال الرسالة"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -279,7 +279,7 @@ const ChatbotWidget: React.FC = () => {
       <button
         onClick={handleToggle}
         className={`chatbot-fab ${isOpen ? 'chatbot-fab--open' : ''}`}
-        aria-label={isOpen ? 'Close chat' : 'Open chat assistant'}
+        aria-label={isOpen ? 'إغلاق المحادثة' : 'فتح المساعد الذكي'}
         aria-expanded={isOpen}
       >
         {/* Pulse rings */}

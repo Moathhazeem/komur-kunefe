@@ -226,11 +226,11 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
               <p className="text-xs font-black tracking-wider text-[#C7652D] uppercase">كُومُر كُونافيه · KÖMÜR KÜNEFE</p>
             </div>
             <h1 className="mt-2 text-3xl font-black text-[#211814] sm:text-4xl">
-              {isAdmin ? 'إعدادات المتجر والتشغيل' : 'إعدادات حسابي'}
+              {isAdmin ? 'لوحة إدارة المتجر والتشغيل — فرع رافدية' : 'إعدادات حسابي'}
             </h1>
             <p className="mt-2 text-sm text-[#75675C]">
               {isAdmin
-                ? 'لوحة إدارة متجر رافدية: التحكم في ساعات العمل، استقبال الطلبات، الربط مع الأقسام وطاقم العمل.'
+                ? 'مركز إدارة فرع رافدية – نابلس: لضبط ساعات العمل، متابعة استقبال الطلبات، والتنسيق المباشر مع الأقسام وطاقم العمل.'
                 : `أهلاً ${user.name}، يمكنك هنا تعديل بياناتك الشخصية، العناوين، وسجل طلبات الكنافة.`}
             </p>
           </div>
@@ -265,10 +265,10 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                 type="button"
                 onClick={() => navigateToAdminTab('analytics')}
                 className="group flex items-center gap-2 px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 border bg-white text-[#4A3B32] border-[rgba(53,36,26,0.1)] hover:border-[#C7652D]/40 hover:text-[#C7652D] hover:bg-[#FAF7F2]"
-                title="الانتقال إلى الداشبورد الذكي والتقارير"
+                title="الانتقال إلى لوحة التحليلات الذكية والتقارير"
               >
                 <BarChart3 className="h-4 w-4 text-[#C7652D] transition-transform group-hover:scale-110" />
-                <span>الداشبورد الذكي والتقارير</span>
+                <span>لوحة التحليلات الذكية والتقارير</span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-[#9E8E81] group-hover:text-[#C7652D]" />
               </button>
 
@@ -342,12 +342,12 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                           <Store className="h-6 w-6" />
                         </span>
                         <div>
-                          <h2 className="text-xl font-black text-[#211814]">بيانات الفرع والتشغيل الميداني</h2>
-                          <p className="mt-0.5 text-xs text-[#75675C]">التحكم في مواعيد العمل، التواصل، وحالة استقبال الطلبات للزبائن.</p>
+                          <h2 className="text-xl font-black text-[#211814]">إدارة التشغيل وساعات العمل — فرع رافدية</h2>
+                          <p className="mt-0.5 text-xs text-[#75675C]">ضبط ساعات العمل، استقبال الطلبات، والتنسيق مع أقسام المتجر وطاقم العمل في فرع رافدية – نابلس.</p>
                         </div>
                       </div>
                       <span className="text-xs text-[#75675C] bg-[#F5ECE0] px-3 py-1.5 rounded-xl border border-[rgba(53,36,26,0.1)] w-fit">
-                        فرع رافدية - نابلس
+                        فرع رافدية – نابلس
                       </span>
                     </div>
 
@@ -436,7 +436,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                           className={inputClass}
                           value={settingsForm.hours}
                           onChange={(e) => setSettingsForm({ ...settingsForm, hours: e.target.value })}
-                          placeholder="يومياً من 12:00 ظهراً حتى 12:00 منتصف الليل"
+                          placeholder="يومياً من 2:00 ظهراً وحتى 12:00 منتصف الليل، وفي العطل والمناسبات حتى 1:00 بعد منتصف الليل"
                         />
                         <span className="mt-1 block text-[11px] text-[#8C7D72]">تظهر في أسفل الموقع وصفحة معلومات التواصل.</span>
                       </div>
@@ -532,7 +532,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                         </span>
                         <ArrowUpRight className="h-5 w-5 text-[#9E8E81] transition-colors group-hover:text-[#C7652D]" />
                       </div>
-                      <h3 className="mt-4 text-base font-black text-[#211814]">الداشبورد الذكي والتقارير</h3>
+                      <h3 className="mt-4 text-base font-black text-[#211814]">لوحة التحليلات الذكية والتقارير</h3>
                       <p className="mt-1 text-xs text-[#75675C] leading-relaxed">
                         متابعة المبيعات اليومية، أوقات الذروة في رافدية، وتحليل الأصناف الأكثر طلباً ومصادر الزبائن.
                       </p>
@@ -621,7 +621,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                       className="inline-flex items-center gap-2 rounded-xl border border-[rgba(53,36,26,0.15)] bg-white px-4 py-2.5 text-xs font-bold text-[#4A3B32] hover:text-[#C7652D] hover:border-[#C7652D]/40 transition-colors w-fit"
                     >
                       <ArrowLeft className="h-4 w-4" />
-                      العودة للإعدادات العامة
+                      العودة إلى الإعدادات العامة
                     </button>
                   </div>
                 </div>
@@ -639,7 +639,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                       type="button"
                       disabled
                       className="inline-flex items-center gap-2 rounded-xl bg-[#C7652D]/15 border border-[#C7652D]/30 px-4 py-2.5 text-xs font-bold text-[#C7652D] cursor-not-allowed opacity-80"
-                      title="الميزة قيد التطوير وستفعل بعد اكتمال واجهات الـ Backend"
+                      title="الميزة قيد التطوير وستُفعّل بعد اكتمال واجهات الخادم البرمجية"
                     >
                       <Plus className="h-4 w-4" />
                       إضافة موظف جديد (قريباً)
@@ -756,7 +756,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                         4. إيقاف أو حذف حساب (DELETE /api/staff/:id)
                       </strong>
                       <p className="font-sans text-[#75675C] text-[11px]">
-                        تعطيل وصول الموظف فوريًا وإلغاء جميع الـ JWT sessions النشطة له.
+                        تعطيل وصول الموظف فوريًا وإلغاء جميع جلسات الدخول (JWT) النشطة له.
                       </p>
                     </div>
                   </div>
@@ -975,7 +975,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                   القطر الصحي أو الإضافات المفضلة
                   <textarea
                     className={`${inputClass} min-h-28 resize-y`}
-                    placeholder="مثال: قطر صحي خفيف، فستق حلبي إضافي، جبنة زيادة، بدون قطر..."
+                    placeholder="مثال: قطر صحي خفيف، فستق حلبي إضافي، جبنة إضافية، دون قطر..."
                     value={profile.dietaryNotes}
                     onChange={(event) => setProfile({ ...profile, dietaryNotes: event.target.value })}
                   />

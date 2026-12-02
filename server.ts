@@ -545,7 +545,7 @@ async function startServer() {
         { id: 'healthy', name: 'خيارات صحية', description: 'إمكانية استبدال القطر العادي بقطر صحي خفيف' },
       ];
 
-      const healthyNote = settings.healthySyrupNote || 'يوجد لدينا أصناف صحية، يمكن استبدال القطر العادي بقطر صحي';
+      const healthyNote = settings.healthySyrupNote || 'تتوفر لدينا أصناف صحية، ويمكن استبدال القطر العادي بقطر صحي';
 
       // Sanitize & map menu items (no internal, cost, or sales info)
       const menu_items = rawProducts.map(p => {
@@ -605,6 +605,8 @@ async function startServer() {
           description: o.description,
           discount_percent: o.discountPercent,
           badge: o.badge || 'عرض خاص',
+          type: o.type || 'standard',
+          coupon_code: o.couponCode || undefined,
           valid_until: o.endDate || 'حتى نفاد الكمية',
           applicable_products: o.includedProductNames || [],
         }));
@@ -612,8 +614,8 @@ async function startServer() {
       const restaurant_info = {
         name: settings.storeName || 'Kömür Künefe — كنافة ع الفحم',
         tagline: settings.tagline || 'المذاق النابلسي الأصيل على جمر الفحم الطبيعي',
-        branch: settings.branch || 'رافِدية - نابلس',
-        hours: settings.hours || 'يوميًا: 11:00 صباحًا – 12:00 منتصف الليل',
+        branch: settings.branch || 'رافدية – الشارع الرئيسي، نابلس، فلسطين',
+        hours: settings.hours || 'يوميًا: 2:00 ظهرًا – 12:00 منتصف الليل (وفي العطل والمناسبات حتى 1:00 بعد منتصف الليل)',
         contact: {
           phone: settings.phone || '+970 562 606 061',
           whatsapp: settings.whatsapp || '970562606061',

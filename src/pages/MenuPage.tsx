@@ -186,7 +186,7 @@ export function MenuPage({ products, filters, onFilterChange, onNavigateToProduc
                   </button>
                   <span className="km3-menu__price"><small>يبدأ من</small><strong><bdi>{startingPrice}</bdi> <em>₪</em></strong></span>
                 </div>
-              </motion.div> : <div className="km3-menu__not-found"><h1 id="km3-title">ما لقينا الصنف</h1><p>جرّب كلمة ثانية أو تصفّح كل الأصناف.</p>
+              </motion.div> : <div className="km3-menu__not-found"><h1 id="km3-title">لم نعثر على الصنف</h1><p>جرّب كلمة أخرى أو تصفّح جميع الأصناف.</p>
                 <button type="button" className="km3-menu__cta" onClick={() => onFilterChange({ category: 'all', query: '' })}>عرض كل الأصناف</button>
               </div>}
             </AnimatePresence>
@@ -248,7 +248,7 @@ export function MenuPage({ products, filters, onFilterChange, onNavigateToProduc
             </div>
           </>}
           <div className="km3-menu__footnote">
-            <span>الاستلام من فرع رافيديا · بعض صور الحلويات توضيحية وقد يختلف التقديم الفعلي</span>
+            <span>الاستلام من فرع رافدية · بعض صور الحلويات توضيحية وقد يختلف التقديم الفعلي</span>
             <button type="button" onClick={onOpenDeliverySurvey}>سجّل اهتمامك بالتوصيل <ArrowLeft size={16} /></button>
           </div>
         </div>

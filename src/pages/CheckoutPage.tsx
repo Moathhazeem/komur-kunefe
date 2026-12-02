@@ -216,7 +216,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
             <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 space-y-1.5">
               <span className="text-slate-400 block">طريقة الاستلام:</span>
               <span className="font-bold text-slate-900 text-sm block">{placedOrder.fulfillment === 'delivery' ? 'توصيل' : 'استلام من المحل (فرع رافدية)'}</span>
-              {placedOrder.fulfillment === 'delivery' ? <span className="text-slate-600 block">العنوان: {placedOrder.deliveryAddress}</span> : <span className="text-slate-600 block">{settings?.branch || 'رافدية - الشارع الرئيسي، نابلس'}</span>}
+              {placedOrder.fulfillment === 'delivery' ? <span className="text-slate-600 block">العنوان: {placedOrder.deliveryAddress}</span> : <span className="text-slate-600 block">{settings?.branch || 'رافدية - الشارع الرئيسي، نابلس، فلسطين'}</span>}
               <span className="text-orange-600 font-bold block pt-1">موعد الطلب: {placedOrder.pickupTime}</span>
             </div>
 
@@ -500,7 +500,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
             </h3>
 
             <div className="space-y-2.5 text-sm">
-              <div className="rounded-xl border border-[#DAB775]/25 bg-white/5 p-3 space-y-2"><label className="block text-xs font-bold">Discount Coupon</label><div className="flex gap-2"><input value={couponCode} onChange={(e) => { setCouponCode(e.target.value.toUpperCase()); setAppliedCoupon(null); setCouponMessage(''); }} placeholder="KOMUR10" className="min-w-0 flex-1 rounded-lg border border-white/15 bg-white px-3 py-2 text-sm text-slate-900" /><button type="button" onClick={applyCoupon} className="rounded-lg bg-[#DAB775] px-4 py-2 text-xs font-black text-[#211814]">تطبيق</button></div>{couponMessage && <p className={`text-xs ${appliedCoupon ? 'text-emerald-300' : 'text-rose-300'}`}>{couponMessage}</p>}</div>
+              <div className="rounded-xl border border-[#DAB775]/25 bg-white/5 p-3 space-y-2"><label className="block text-xs font-bold">كوبون الخصم</label><div className="flex gap-2"><input value={couponCode} onChange={(e) => { setCouponCode(e.target.value.toUpperCase()); setAppliedCoupon(null); setCouponMessage(''); }} placeholder="KOMUR10" className="min-w-0 flex-1 rounded-lg border border-white/15 bg-white px-3 py-2 text-sm text-slate-900" /><button type="button" onClick={applyCoupon} className="rounded-lg bg-[#DAB775] px-4 py-2 text-xs font-black text-[#211814]">تطبيق</button></div>{couponMessage && <p className={`text-xs ${appliedCoupon ? 'text-emerald-300' : 'text-rose-300'}`}>{couponMessage}</p>}</div>
               <div className="flex justify-between text-[#BDAFA2]">
                 <span>مجموع الأصناف ({cart.reduce((s, i) => s + i.quantity, 0)})</span>
                 <span className="font-bold text-[#F7F0E5]">{subtotal} ₪</span>

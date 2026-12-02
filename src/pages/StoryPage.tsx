@@ -18,7 +18,7 @@ export const StoryPage: React.FC<StoryPageProps> = ({ settings, onNavigate }) =>
           <span>أصالة نابلسية برائحة الفحم الطبيعي</span>
         </div>
         <h1 className="text-3xl sm:text-5xl font-black text-slate-900 font-heading">
-          حكاية كُومُر كُونافيه — كنافة ع الفحم
+          حكاية كُومُر كُونافيه — كنافة على الفحم
         </h1>
         <p className="text-sm sm:text-base text-slate-500">
           قصة شغف عائلي بإحياء الطريقة الكلاسيكية العريقة في قلب رافدية
@@ -62,7 +62,7 @@ export const StoryPage: React.FC<StoryPageProps> = ({ settings, onNavigate }) =>
               </div>
               <h4 className="text-sm font-bold text-slate-900 font-heading">الجبنة البلدية النابلسية</h4>
               <p className="text-xs text-slate-500">
-                جبنة بلدية طازجة محلاة يدوياً يومياً لتعطي مطة سخية وتوازناً مثالياً مع القطر الخفيف.
+                جبنة بلدية طازجة محلاة يدوياً يومياً لتمنح قواماً غنياً ومطاطياً وتوازناً مثالياً مع القطر الخفيف.
               </p>
             </div>
 
@@ -78,7 +78,7 @@ export const StoryPage: React.FC<StoryPageProps> = ({ settings, onNavigate }) =>
           </div>
 
           <p className="pt-2">
-            واليوم، أصبح محل كُومُر كُونافيه في رافدية محطة لعشاق الكنافة الأصلية الباحثين عن الطعم الحقيقي دون تصنّع، إلى جانب ابتكاراتنا المحبوبة مثل <strong>كنافة النوتيلا ع الفحم</strong> و<strong>نواشف العيد الموسمية</strong> المصنوعة بالسمن البلدي الصافي.
+            واليوم، أصبح محل كُومُر كُونافيه في رافدية محطة لعشاق الكنافة الأصلية الباحثين عن الطعم الحقيقي دون تصنّع، إلى جانب ابتكاراتنا المحبوبة مثل <strong>كنافة النوتيلا على الفحم</strong> و<strong>نواشف العيد الموسمية</strong> المصنوعة بالسمن البلدي الصافي.
           </p>
         </div>
 
@@ -93,7 +93,7 @@ export const StoryPage: React.FC<StoryPageProps> = ({ settings, onNavigate }) =>
             onClick={() => onNavigate('menu')}
             className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold text-sm shadow-md hover:scale-105 transition-transform"
           >
-            تذوق الكنافة ع الفحم اليوم
+            تذوّق الكنافة على الفحم اليوم
           </button>
         </div>
 

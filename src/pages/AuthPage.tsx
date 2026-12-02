@@ -175,7 +175,7 @@ function LoginForm({ onSwitch, onSuccess }: LoginFormProps) {
         onSuccess();
       }, 400);
     } else {
-      setErrors({ form: result.error || 'تعذر تسجيل الدخول، يرجى المحاولة ثانية.' });
+      setErrors({ form: result.error || 'تعذر تسجيل الدخول، يُرجى المحاولة مجدداً.' });
     }
   };
 
@@ -196,7 +196,7 @@ function LoginForm({ onSwitch, onSuccess }: LoginFormProps) {
       {isSuccess && (
         <div role="status" className="flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs font-bold text-emerald-400">
           <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
-          <span>تم تسجيل الدخول بنجاح! جاري التوجيه للرئيسية...</span>
+          <span>تم تسجيل الدخول بنجاح! جارٍ التوجيه للرئيسية...</span>
         </div>
       )}
 
@@ -278,7 +278,7 @@ function LoginForm({ onSwitch, onSuccess }: LoginFormProps) {
             onClick={onSwitch}
             className="font-black text-[#C7652D] transition-colors hover:text-[#A94E20] cursor-pointer mr-1"
           >
-            انشئ حساباً جديداً
+            أنشئ حساباً جديداً
           </button>
         </p>
       </div>
@@ -316,7 +316,7 @@ function SignUpForm({ onSwitch, onSuccess }: SignUpFormProps) {
     const e: typeof errors = {};
     if (!name.trim()) e.name = 'يرجى إدخال الاسم الكامل.';
     if (!email.trim()) e.email = 'يرجى إدخال البريد الإلكتروني.';
-    if (!password || password.length < 4) e.password = 'كلمة المرور يجب أن تكون 4 خانات على الأقل.';
+    if (!password || password.length < 4) e.password = 'يجب أن تتكوّن كلمة المرور من 4 خانات على الأقل.';
     if (confirm !== password) e.confirm = 'كلمتا المرور غير متطابقتين.';
     return e;
   };
@@ -341,7 +341,7 @@ function SignUpForm({ onSwitch, onSuccess }: SignUpFormProps) {
         onSuccess();
       }, 400);
     } else {
-      setErrors({ form: result.error || 'تعذر إنشاء الحساب، يرجى المحاولة ثانية.' });
+      setErrors({ form: result.error || 'تعذر إنشاء الحساب، يُرجى المحاولة مجدداً.' });
     }
   };
 
@@ -356,7 +356,7 @@ function SignUpForm({ onSwitch, onSuccess }: SignUpFormProps) {
       {isSuccess && (
         <div role="status" className="flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs font-bold text-emerald-400">
           <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
-          <span>تم إنشاء الحساب بنجاح! جاري الانتقال للرئيسية...</span>
+          <span>تم إنشاء الحساب بنجاح! جارٍ الانتقال للرئيسية...</span>
         </div>
       )}
 

@@ -71,6 +71,13 @@ export const OffersPage: React.FC<OffersPageProps> = ({ offers, onNavigate }) =>
                   {offer.description}
                 </p>
 
+                {offer.type === 'coupon' && offer.couponCode && (
+                  <div className="inline-flex items-center gap-2 rounded-xl border border-orange-200 bg-orange-50 px-3 py-1.5 text-xs font-bold text-orange-800">
+                    <span>كود الخصم:</span>
+                    <span className="font-mono font-black tracking-wider text-orange-600">{offer.couponCode}</span>
+                  </div>
+                )}
+
                 {offer.includedProductNames && offer.includedProductNames.length > 0 && (
                   <div className="pt-2 space-y-1.5 border-t border-slate-100">
                     <span className="text-xs text-slate-500 block font-semibold">الأصناف المشمولة في العرض:</span>

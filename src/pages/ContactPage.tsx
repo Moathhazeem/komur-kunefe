@@ -37,7 +37,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ settings, onNavigate }
               <h3 className="text-base font-bold text-slate-900 font-heading">عنوان المحل</h3>
             </div>
             <p className="text-sm text-slate-600 leading-relaxed">
-              {settings?.branch || 'رافِدية - الشارع الرئيسي (نابلس، فلسطين)'}
+              {settings?.branch || 'رافدية - الشارع الرئيسي، نابلس، فلسطين'}
             </p>
             <span className="text-xs text-slate-400 block">
               بجانب المحلات التجارية الرئيسية والمطاعم في رافدية.
@@ -60,7 +60,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ settings, onNavigate }
             </div>
             <div className="pt-1">
               <a
-                href="https://wa.me/970562606061?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%83%D9%86%D8%A7%D9%81%D8%A9%20%D8%B9%20%D8%A7%D9%84%D9%81%D8%AD%D9%85"
+                href={`https://wa.me/${settings?.whatsapp || '970562606061'}?text=${encodeURIComponent('مرحباً، أود الاستفسار عن كنافة ع الفحم')}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full py-2.5 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold text-xs flex items-center justify-center gap-2 transition-colors"
@@ -78,10 +78,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({ settings, onNavigate }
               <h3 className="text-base font-bold text-slate-900 font-heading">ساعات العمل والدوام</h3>
             </div>
             <p className="text-sm text-slate-600 leading-relaxed">
-              {settings?.hours || 'يوميًا: 11:00 صباحًا – 12:00 منتصف الليل'}
+              {settings?.hours || 'يوميًا من 2:00 ظهرًا وحتى 12:00 منتصف الليل'}
             </p>
             <span className="text-xs text-slate-400 block">
-              نستمر حتى ساعات متأخرة في عطلات نهاية الأسبوع ومواسم الأعياد ورمضان المبارك حتى السحور.
+              نستقبلكم يومياً من الساعة 2:00 ظهراً وحتى 12:00 منتصف الليل، وفي العطل والمناسبات حتى الساعة 1:00 بعد منتصف الليل.
             </span>
           </div>
 
@@ -123,7 +123,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ settings, onNavigate }
               </h3>
             </div>
             <a
-              href="https://maps.google.com/?q=Rafidia+Nablus+Palestine"
+              href="https://maps.google.com/?q=32.222179,35.239765"
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs text-orange-600 flex items-center gap-1 hover:underline font-bold"
@@ -142,7 +142,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ settings, onNavigate }
               style={{ border: 0 }}
               loading="lazy"
               allowFullScreen
-              src="https://maps.google.com/maps?q=32.2227,35.2345&hl=ar&z=15&output=embed"
+              src="https://maps.google.com/maps?q=32.222179,35.239765&hl=ar&z=15&output=embed"
             />
           </div>
 

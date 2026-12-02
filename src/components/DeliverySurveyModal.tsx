@@ -75,10 +75,10 @@ export const DeliverySurveyModal: React.FC<DeliverySurveyModalProps> = ({ isOpen
               </div>
               <div>
                 <h3 className="text-lg font-bold text-slate-900 font-heading">
-                  تحب نوفر توصيل لعندك؟
+                  هل تود أن نوفر التوصيل إلى منطقتك؟
                 </h3>
                 <p className="text-xs text-slate-500">
-                  حالياً نوفر الاستلام من رافدية فقط، ونقيس رغبة الزبائن لتفعيل التوصيل قريباً!
+                  نوفر حالياً الاستلام من فرع رافدية فقط، وندرس رغبات الزبائن لتفعيل خدمة التوصيل قريباً.
                 </p>
               </div>
             </div>
@@ -100,7 +100,7 @@ export const DeliverySurveyModal: React.FC<DeliverySurveyModalProps> = ({ isOpen
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">
-                  رقم هاتفك أو الواتساب (اختياري، لنبلغك أول ما نبدأ)
+                  رقم هاتفك أو الواتساب (اختياري، لإبلاغك فور بدء الخدمة)
                 </label>
                 <input
                   type="tel"
@@ -117,7 +117,7 @@ export const DeliverySurveyModal: React.FC<DeliverySurveyModalProps> = ({ isOpen
                 </label>
                 <textarea
                   rows={2}
-                  placeholder="مثال: يا ريت تفتحوا توصيل مسائي، أو لسكنات الجامعة..."
+                  placeholder="مثال: نأمل توفير التوصيل المسائي، أو التوصيل إلى سكنات الجامعة..."
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   className="w-full min-h-[64px] bg-white border border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-100 rounded-xl px-3.5 py-2 text-slate-800 placeholder-slate-400 focus:outline-none transition-all text-sm"
@@ -132,7 +132,7 @@ export const DeliverySurveyModal: React.FC<DeliverySurveyModalProps> = ({ isOpen
                 className="flex-1 min-h-[48px] py-3 px-4 rounded-xl font-bold text-sm bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white shadow-md flex items-center justify-center gap-2 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
               >
                 <Send className="w-4 h-4" />
-                <span>{loading ? 'جارٍ الإرسال...' : 'سجل رغبتك بالتوصيل'}</span>
+                <span>{loading ? 'جارٍ الإرسال...' : 'سجّل رغبتك بالتوصيل'}</span>
               </button>
               <button
                 type="button"

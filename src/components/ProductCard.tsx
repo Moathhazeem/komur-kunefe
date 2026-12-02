@@ -1,4 +1,5 @@
-import { productImageSources } from '../utils/productImage';
+import { productImageFitClass, productImageSources } from '../utils/productImage';
+import { getMenuArtwork } from '../utils/menuArtwork';
 import React, { useEffect, useState } from 'react';
 import { Droplets, Flame, Share2, ShoppingBag, Sparkles, Star, Tag } from 'lucide-react';
 import { Product } from '../types';
@@ -30,14 +31,20 @@ interface ProductCardProps {
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails, revealDelay = 0 }) => {
-  const [imageError, setImageError] = useState(false);
+  const [failedSources, setFailedSources] = useState<string[]>([]);
   const [shareOpen, setShareOpen] = useState(false);
   const [rating, setRating] = useState({ averageRating: 0, totalReviews: 0 });
+  const artwork = getMenuArtwork(product, 'hero');
+  const displayImage = failedSources.includes(artwork.src) ? product.image : artwork.src;
+  const hasUsableImage = !!displayImage && !failedSources.includes(displayImage);
   const minPrice = product.variants.length ? Math.min(...product.variants.map((variant) => variant.price)) : product.basePrice;
   const subtitle = getProductSubtitle(product);
   const formattedRating = rating.totalReviews ? rating.averageRating.toFixed(2).replace(/(\.\d)0$/, '$1') : '0.0';
 
-  useEffect(() => setRating(calculateProductRating(getReviewsByProductId(product.id))), [product.id]);
+  useEffect(() => {
+    setFailedSources([]);
+    setRating(calculateProductRating(getReviewsByProductId(product.id)));
+  }, [product.id, product.image]);
 
   const share = (platform: 'whatsapp' | 'copy') => {
     const url = `${window.location.origin}/product/${product.id}`;
@@ -50,8 +57,17 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
   return (
     <article style={{ animationDelay: revealDelay + 'ms' }} role="link" tabIndex={0} aria-label={`عرض تفاصيل ${product.name}`} onClick={() => onOpenDetails(product)} onKeyDown={(event) => { if (event.target !== event.currentTarget) return; if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onOpenDetails(product); } }} className={`catalog-card group cursor-pointer overflow-hidden rounded-[26px] border border-[#35241A]/10 bg-white shadow-[0_12px_35px_rgba(53,36,26,.06)] transition-all duration-500 hover:-translate-y-1 hover:border-[#C7652D]/40 hover:shadow-[0_22px_48px_rgba(53,36,26,.12)]`}>
       <div className="relative aspect-[1.08] overflow-hidden bg-[#F0E8DC]">
-        {product.image && !imageError ? (
-          <img decoding="async" srcSet={productImageSources(product.image)} sizes="(min-width: 1280px) 320px, (min-width: 640px) 42vw, 100vw" src={product.image} alt={product.name} loading="lazy" onError={() => setImageError(true)} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        {hasUsableImage ? (
+          <img
+            decoding="async"
+            srcSet={displayImage === product.image ? productImageSources(displayImage) : undefined}
+            sizes="(min-width: 1280px) 320px, (min-width: 640px) 42vw, 100vw"
+            src={displayImage}
+            alt={product.name}
+            loading="lazy"
+            onError={() => setFailedSources((prev) => (prev.includes(displayImage) ? prev : [...prev, displayImage]))}
+            className={`h-full w-full ${productImageFitClass(displayImage)} transition-transform duration-700 group-hover:scale-105`}
+          />
         ) : (
           <div className="flex h-full flex-col items-center justify-center gap-2 bg-[#35241A] text-center text-[#F7F0E5]">
             {product.id === 'healthy-syrup' ? <Droplets className="h-10 w-10 text-[#DAB775]" /> : <Flame className="h-10 w-10 text-[#DAB775]" />}

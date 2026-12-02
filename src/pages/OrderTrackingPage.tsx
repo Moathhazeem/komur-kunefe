@@ -125,7 +125,7 @@ export const OrderTrackingPage: React.FC<OrderTrackingPageProps> = ({ settings }
           تتبع حالة طلبك
         </h1>
         <p className="text-sm text-slate-500">
-          {isAdmin ? 'ابحث برقم الطلب لعرض حالته وإدارته.' : openedFromNotification ? `يعرض هذا الرابط حالة الطلب ${orderQuery} الذي اخترته من الإشعارات.` : 'افتح إشعار طلبك من جرس الإشعارات لمتابعة حالته.'}
+          {isAdmin ? 'ابحث برقم الطلب لعرض حالته وإدارته.' : openedFromNotification ? `يعرض هذا الرابط حالة الطلب ${orderQuery} الذي اخترته من الإشعارات.` : 'افتح إشعار طلبك من جرس الإشعارات في الأعلى لمتابعة حالته لحظة بلحظة.'}
         </p>
       </div>
 
@@ -153,7 +153,7 @@ export const OrderTrackingPage: React.FC<OrderTrackingPageProps> = ({ settings }
       </form>
       ) : !orderQuery ? (
         <div className="bg-white border border-orange-100 rounded-2xl p-6 text-center text-sm text-slate-600 shadow-xs">
-          لمتابعة طلبك، افتح إشعار الطلب الخاص بك من جرس الإشعارات.
+          لمتابعة حالة طلبك، افتح إشعار الطلب الخاص بك من جرس الإشعارات.
         </div>
       ) : null}
 
@@ -242,7 +242,7 @@ export const OrderTrackingPage: React.FC<OrderTrackingPageProps> = ({ settings }
             <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 space-y-1.5">
               <span className="text-slate-400 block">مكان الاستلام:</span>
               <span className="font-bold text-slate-900 block">محل كُومُر كُونافيه</span>
-              <span className="text-slate-600 block">{settings?.branch || 'رافدية - الشارع الرئيسي، نابلس'}</span>
+              <span className="text-slate-600 block">{settings?.branch || 'رافدية - الشارع الرئيسي، نابلس، فلسطين'}</span>
               <span className="text-orange-600 font-bold block pt-1">موعد الاستلام المطلوب: {order.pickupTime}</span>
             </div>
 

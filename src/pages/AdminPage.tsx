@@ -131,7 +131,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   const [aiChatMessages, setAiChatMessages] = useState<Array<{ role: 'user' | 'assistant'; text: string }>>([
     {
       role: 'assistant',
-      text: 'مرحباً بك! أنا "مساعد كُومُر الذكي"، مساعدك لتحليل أعمال المحل والمبيعات والمنافسين والتسويق. اسألني عن بيانات المحل أو المنافسين أو السوشال ميديا، وسأساعدك بتحليل واضح وتوصيات عملية.'
+      text: 'مرحباً بك! أنا "مساعد كُومُر الذكي"، مساعدك لتحليل أعمال المحل والمبيعات والمنافسين والتسويق. اسألني عن بيانات المحل أو المنافسين أو منصات التواصل الاجتماعي، وسأساعدك بتحليل واضح وتوصيات عملية.'
     }
   ]);
   const [aiInput, setAiInput] = useState('');
@@ -539,7 +539,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
               </span>
             </div>
             <p className="text-xs text-slate-500">
-              مرحباً {session.name} ({session.role === 'owner' ? 'صلاحيات المالك الكاملة' : 'طاقم العمل'}) | فرع رافدية
+              مرحباً {session.name} ({session.role === 'owner' ? 'صلاحيات المالك الكاملة' : 'طاقم العمل'}) | إدارة فرع رافدية – نابلس
             </p>
           </div>
         </div>
@@ -588,7 +588,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
             { id: 'offers', label: 'العروض الموسمية', icon: Sparkles },
             { id: 'reviews', label: 'آراء الزبائن', icon: MessageSquare, badge: reviews.filter((r) => !r.isApproved).length },
             { id: 'delivery', label: 'اهتمام التوصيل', icon: Bike, badge: deliveryInterests.length },
-            { id: 'analytics', label: 'الداشبورد الذكي', icon: BarChart3 },
+            { id: 'analytics', label: 'لوحة التحليلات الذكية', icon: BarChart3 },
             { id: 'ai', label: 'مساعد كُومُر AI', icon: Bot },
             { id: 'competitors', label: 'ذكاء المنافسين', icon: TrendingUp },
             { id: 'settings', label: 'إعدادات المحل', icon: Settings },
@@ -668,7 +668,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
               onClick={() => { setManualOrderItems([]); setManualProductId(''); setManualVariantId(''); setIsManualOrderModalOpen(true); }}
               className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-orange-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition-colors hover:bg-orange-700 sm:w-64"
             >
-              <Plus className="h-4 w-4" /> إضافة طلب من السوشيال ميديا
+              <Plus className="h-4 w-4" /> إضافة طلب من منصات التواصل
             </button>
           </div>
 
@@ -806,7 +806,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                           }`}
                       >
                         <option value="new">جديد (بانتظار التحضير)</option>
-                        <option value="preparing">قيد التحضير (ع الفحم)</option>
+                        <option value="preparing">قيد التحضير (على الفحم)</option>
                         <option value="ready">جاهز للاستلام بالمحل</option>
                         <option value="completed">تم التسليم بنجاح</option>
                         <option value="cancelled">ملغي</option>
@@ -834,7 +834,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                       <span className="text-slate-400 block">موعد وطريقة الاستلام:</span>
                       <span className="font-bold text-amber-600 block">{order.pickupTime}</span>
                       <span className="text-slate-500 block">
-                        {order.paymentMethod === 'mock_online' ? 'دفع إلكتروني تجريبي غير متاح' : 'دفع عند الاستلام كاش/بطاقة'}
+                        {order.paymentMethod === 'mock_online' ? 'دفع إلكتروني تجريبي غير متاح' : 'الدفع عند الاستلام (نقداً/بطاقة)'}
                       </span>
                     </div>
 
@@ -877,7 +877,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                 إدارة الأصناف والأسعار (شيكل ₪)
               </h2>
               <p className="text-xs text-slate-400">
-                الأسعار الأولية معلمة كـ "سعر مبدئي - يحتاج مراجعة". يمكنك تعديل أي سعر وتحديث الأحجام بضغطة زر.
+                تظهر الأسعار الأولية بوسم "سعر مبدئي - يحتاج إلى مراجعة"، ويمكنك تعديل أي سعر وتحديث الأحجام بضغطة زر.
               </p>
             </div>
             <button
@@ -941,7 +941,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                   <div className="flex flex-wrap items-center gap-1.5 mb-3">
                     {product.isInitialPrice ? (
                       <span className="bg-amber-50 text-amber-600 border border-amber-200 text-[10px] px-2 py-0.5 rounded font-bold">
-                        سعر مبدئي - يحتاج مراجعة
+                        سعر مبدئي - يحتاج إلى مراجعة
                       </span>
                     ) : (
                       <span className="bg-emerald-50 text-emerald-600 border border-emerald-200 text-[10px] px-2 py-0.5 rounded font-bold">
@@ -1103,7 +1103,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
               onClick={handleClearDemoReviews}
               className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white border border-red-500 text-xs font-bold transition-colors shadow-sm self-start sm:self-auto"
             >
-              حذف التقييمات التجريبية (إبقاء الحقيقي فقط)
+              حذف التقييمات التجريبية (الإبقاء على الحقيقية فقط)
             </button>
           </div>
 
@@ -1145,7 +1145,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                       : 'bg-emerald-50 text-emerald-600 hover:bg-emerald-100 border-emerald-200'
                       }`}
                   >
-                    {rev.isApproved ? 'إخفاء عن الزوار' : 'موافقة ونشر بالموقع'}
+                    {rev.isApproved ? 'إخفاء عن الزوار' : 'موافقة ونشر في الموقع'}
                   </button>
                   <button
                     onClick={() => handleDeleteReview(rev.id)}
@@ -1304,7 +1304,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                 <div className="bg-white border border-amber-100 rounded-2xl p-5 space-y-4 shadow-sm hover:shadow-md transition-all">
                   <div className="flex items-center gap-2 text-rose-500 font-heading font-bold text-base">
                     <Tag className="w-5 h-5" />
-                    <span>أقل المنتجات مبيعاً (فرص للتنشيط وعمل عروض)</span>
+                    <span>أقل المنتجات مبيعاً (فرص للتنشيط وطرح العروض)</span>
                   </div>
                   <div className="space-y-2.5">
                     {dashboardStats.leastProducts.map((p, i) => (
@@ -1379,10 +1379,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <span className="text-xs font-bold text-slate-400">أسئلة مقترحة:</span>
               {[
-                'شو أقل منتج مبيعاً هذا الشهر وشو بتنصحني أعمل؟',
-                'مين أكثر منتج مبيعاً في المحل؟',
+                'ما أقل منتج مبيعاً هذا الشهر، وما نصيحتك لتحسين مبيعاته؟',
+                'ما أكثر منتج مبيعاً في المحل؟',
                 'متى ساعات الذروة في رافدية وكيف أستعد لها؟',
-                'شو وضع اهتمام الزبائن بالتوصيل وشو المناطق الأكثر طلباً؟',
+                'ما مستوى اهتمام الزبائن بالتوصيل، وما المناطق الأكثر طلباً؟',
                 'كيف أرفع مبيعات نواشف العيد والمشروبات؟',
               ].map((chip, idx) => (
                 <button
@@ -1551,6 +1551,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                 <label className="block font-bold text-slate-600 mb-1">ساعات الدوام اليومية</label>
                 <input
                   type="text"
+                  placeholder="يومياً من 2:00 ظهراً وحتى 12:00 منتصف الليل، وفي العطل والمناسبات حتى 1:00 بعد منتصف الليل"
                   value={settingsForm.hours}
                   onChange={(e) => setSettingsForm({ ...settingsForm, hours: e.target.value })}
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-700 placeholder-slate-400 focus:border-orange-400 focus:ring-2 focus:ring-orange-100 focus:outline-none transition-all"
@@ -1688,7 +1689,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                     onChange={(e) => setEditingProduct({ ...editingProduct, isInitialPrice: e.target.checked })}
                     className="accent-orange-500"
                   />
-                  <span>تعليم كـ "سعر تقديري يحتاج مراجعة"</span>
+                  <span>تمييزه بوسم "سعر تقديري يحتاج إلى مراجعة"</span>
                 </label>
 
                 <label className="flex items-center gap-2 cursor-pointer text-slate-600">
@@ -1735,7 +1736,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
               <div>
                 <label className="block font-bold text-slate-600 mb-1">نوع العرض</label>
                 <select value={editingOffer.type || 'standard'} onChange={(e) => setEditingOffer({ ...editingOffer, type: e.target.value as 'standard' | 'coupon', couponCode: e.target.value === 'coupon' ? (editingOffer.couponCode || 'KOMUR10') : '' })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-700">
-                  <option value="standard">Standard Offer</option><option value="coupon">Discount Coupon</option>
+                  <option value="standard">عرض عادي</option><option value="coupon">كوبون خصم</option>
                 </select>
               </div>
               {editingOffer.type === 'coupon' && <div><label className="block font-bold text-slate-600 mb-1">اسم / رمز الكوبون</label><input required value={editingOffer.couponCode || ''} onChange={(e) => setEditingOffer({ ...editingOffer, couponCode: e.target.value.toUpperCase() })} placeholder="KOMUR10" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 uppercase" /></div>}

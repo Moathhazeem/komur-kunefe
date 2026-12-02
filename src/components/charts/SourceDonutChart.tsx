@@ -168,7 +168,7 @@ export const SourceDonutChart: React.FC<SourceDonutChartProps> = ({
             }`}
           >
             <Share2 className="w-3.5 h-3.5 text-pink-500" />
-            <span>السوشال مقابل الموقع</span>
+            <span>منصات التواصل مقابل الموقع</span>
           </button>
           <button
             onClick={() => { setViewMode('channels'); setHoveredSegmentId(null); }}
@@ -179,7 +179,7 @@ export const SourceDonutChart: React.FC<SourceDonutChartProps> = ({
             }`}
           >
             <Layers className="w-3.5 h-3.5 text-amber-500" />
-            <span>تفصيل القنوات الأربعة</span>
+            <span>تفصيل القنوات الأربع</span>
           </button>
         </div>
       </div>
@@ -270,7 +270,7 @@ export const SourceDonutChart: React.FC<SourceDonutChartProps> = ({
             <div className="flex items-center justify-between text-xs font-bold">
               <span className="text-pink-600 flex items-center gap-1.5">
                 <Share2 className="w-3.5 h-3.5" />
-                سوشال ميديا ({Math.round((socialCount / total) * 100)}%)
+                منصات التواصل ({Math.round((socialCount / total) * 100)}%)
               </span>
               <span className="text-amber-600 flex items-center gap-1.5">
                 <Globe className="w-3.5 h-3.5" />
@@ -283,7 +283,7 @@ export const SourceDonutChart: React.FC<SourceDonutChartProps> = ({
               <div
                 className="h-full bg-gradient-to-r from-pink-500 to-rose-400 transition-all duration-500"
                 style={{ width: `${(socialCount / total) * 100}%` }}
-                title={`السوشال ميديا: ${Math.round((socialCount / total) * 100)}%`}
+                title={`منصات التواصل الاجتماعي: ${Math.round((socialCount / total) * 100)}%`}
               />
               <div
                 className="h-full bg-gradient-to-r from-amber-400 to-amber-500 transition-all duration-500"
