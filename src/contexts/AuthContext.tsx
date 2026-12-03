@@ -99,7 +99,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           setUser(adminUser);
           return { ok: true };
         } else {
-          return { ok: false, error: 'كلمة المرور غير صحيحة لحساب المسؤول.' };
+          return { ok: false, error: 'كلمة السر غلط لحساب المسؤول.' };
         }
       }
 
@@ -109,7 +109,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       if (existing) {
         if (existing.password !== password) {
-          return { ok: false, error: 'كلمة المرور غير صحيحة.' };
+          return { ok: false, error: 'كلمة السر غلط.' };
         }
         const authUser: AuthUser = {
           id: `user_${Date.now()}`,
@@ -164,7 +164,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           setUser(adminUser);
           return { ok: true };
         } else {
-          return { ok: false, error: 'هذا البريد مخصص للمسؤول، يرجى كتابة كلمة المرور الصحيحة (123456).' };
+          return { ok: false, error: 'هاد الإيميل للمسؤول، اكتب كلمة السر الصح (123456).' };
         }
       }
 
@@ -202,14 +202,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const updateProfile = useCallback((profile: Partial<Pick<AuthUser, 'name' | 'email' | 'phone'>>) => {
-    if (!user) return { ok: false, error: 'يرجى تسجيل الدخول أولاً.' };
+    if (!user) return { ok: false, error: 'سجّل دخولك بالأول.' };
     const nextEmail = profile.email?.trim().toLowerCase() || user.email;
-    if (!nextEmail.includes('@')) return { ok: false, error: 'أدخل بريداً إلكترونياً صالحاً.' };
+    if (!nextEmail.includes('@')) return { ok: false, error: 'اكتب إيميل صحيح.' };
 
     if (user.role === 'USER') {
       const users = getStoredUsers();
       const collision = users.some((account) => account.email.toLowerCase() === nextEmail && account.email.toLowerCase() !== user.email.toLowerCase());
-      if (collision) return { ok: false, error: 'هذا البريد الإلكتروني مستخدم بالفعل.' };
+      if (collision) return { ok: false, error: 'هاد الإيميل مستخدم من قبل.' };
       const index = users.findIndex((account) => account.email.toLowerCase() === user.email.toLowerCase());
       if (index >= 0) {
         users[index] = { ...users[index], email: nextEmail, name: profile.name?.trim() || user.name, phone: profile.phone?.trim() || '' };
@@ -222,11 +222,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [user]);
 
   const changePassword = useCallback((currentPassword: string, newPassword: string) => {
-    if (!user || user.role === 'ADMIN') return { ok: false, error: 'تغيير كلمة مرور حساب الإدارة يتم من إعدادات الخادم.' };
-    if (newPassword.length < 6) return { ok: false, error: 'يجب أن تتكون كلمة المرور الجديدة من 6 أحرف على الأقل.' };
+    if (!user || user.role === 'ADMIN') return { ok: false, error: 'تغيير كلمة سر حساب الإدارة بصير من إعدادات السيرفر.' };
+    if (newPassword.length < 6) return { ok: false, error: 'كلمة السر الجديدة لازم تكون 6 خانات ع الأقل.' };
     const users = getStoredUsers();
     const index = users.findIndex((account) => account.email.toLowerCase() === user.email.toLowerCase());
-    if (index < 0 || users[index].password !== currentPassword) return { ok: false, error: 'كلمة المرور الحالية غير صحيحة.' };
+    if (index < 0 || users[index].password !== currentPassword) return { ok: false, error: 'كلمة السر الحالية غلط.' };
     users[index] = { ...users[index], password: newPassword };
     saveStoredUsers(users);
     return { ok: true };

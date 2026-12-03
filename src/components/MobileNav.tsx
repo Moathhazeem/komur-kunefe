@@ -22,7 +22,7 @@ export const MobileNav: React.FC<MobileNavProps> = ({ currentTab, cartCount, onN
           <ShoppingBag className="h-6 w-6 text-white" />
           {cartCount > 0 && <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-[#17120F] bg-[#F7F0E5] px-1 text-[10px] text-[#C7652D]">{cartCount}</span>}
         </span>
-        <span>اطلب الآن</span>
+        <span>اطلب هسا</span>
       </button>
       <button type="button" onClick={() => onNavigate('track')} className={`flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl text-[10px] font-bold ${currentTab === 'track' ? 'text-[#DAB775]' : 'text-[#A99B90]'}`}>
         <Clock3 className="h-5 w-5" /><span>تتبع طلبي</span>

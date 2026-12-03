@@ -53,16 +53,16 @@ export function HomeHero({ onNavigate }: HomeHeroProps) {
             <strong>لأول لقمة.</strong>
           </h1>
           <p className="home-hero-description">
-            كنافة نابلسية على الجمر. قرمشة ذهبية ومذاق بطريقتنا الخاصة.
+            كنافة نابلسية ع الجمر. قرمشة ذهبية وطعم بطريقتنا الخاصة.
           </p>
           <div className="home-hero-actions">
             <button type="button" className="home-order" onClick={() => onNavigate('menu')}>
               <ShoppingBag size={21} aria-hidden="true" />
-              اطلب الآن
+              اطلب هسا
             </button>
             <button type="button" className="home-story" onClick={() => onNavigate('story')}>
               <CirclePlay size={21} aria-hidden="true" />
-              اكتشف حكايتنا
+              اعرف حكايتنا
             </button>
           </div>
           <ul className="home-benefits">

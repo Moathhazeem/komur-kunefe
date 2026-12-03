@@ -330,7 +330,7 @@ export const Header: React.FC<HeaderProps> = ({
               className="flex min-h-[44px] items-center justify-center gap-2 rounded-2xl bg-[#1C8C5E]/15 border border-[#1C8C5E]/30 px-4 py-3 text-sm font-bold text-[#77D6A6] mt-2"
             >
               <Phone className="h-4 w-4" />
-              <span>مراسلة واتساب المباشرة</span>
+              <span>راسلنا ع الواتساب مباشرة</span>
             </a>
           </div>
         </div>

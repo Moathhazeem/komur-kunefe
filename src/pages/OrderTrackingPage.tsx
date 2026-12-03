@@ -108,11 +108,11 @@ export const OrderTrackingPage: React.FC<OrderTrackingPageProps> = ({ products, 
 
   const getStatusLabel = (status: Order['status']) => {
     switch (status) {
-      case 'new': return 'جديد - تم استلام الطلب وتأكيده';
-      case 'preparing': return 'قيد التحضير - الكنافة تخبز الآن على جمر الفحم';
-      case 'ready': return 'جاهز للاستلام - تفضل لفرع رفيديا لاستلام طلبك ساخناً!';
+      case 'new': return 'جديد - وصلنا طلبك وتأكد';
+      case 'preparing': return 'قيد التحضير - الكنافة هسا بتنخبز ع جمر الفحم';
+      case 'ready': return 'جاهز للاستلام - تفضّل ع فرع رفيديا استلم طلبك سخن!';
       case 'completed': return 'تم التسليم - صحتين وألف عافية';
-      case 'cancelled': return 'تم الإلغاء';
+      case 'cancelled': return 'ملغي';
     }
   };
 
@@ -128,7 +128,7 @@ export const OrderTrackingPage: React.FC<OrderTrackingPageProps> = ({ products, 
           تتبع حالة طلبك
         </h1>
         <p className="text-sm text-slate-500">
-          {isAdmin ? 'ابحث برقم الطلب لعرض حالته وإدارته.' : openedFromNotification ? `يعرض هذا الرابط حالة الطلب ${orderQuery} الذي اخترته من الإشعارات.` : 'خليك على اطلاع بكل جديد! افتح جرس الإشعارات وتابع طلبك خطوة بخطوة حتى يصلك بكل سهولة'}
+          {isAdmin ? 'دوّر برقم الطلب عشان تشوف حالته وتديره.' : openedFromNotification ? `هاد الرابط بعرضلك حالة الطلب ${orderQuery} اللي فتحته من الإشعارات.` : 'خليك متابع أول بأول! افتح جرس الإشعارات وتابع طلبك خطوة بخطوة لحد ما يوصلك بكل سهولة'}
         </p>
       </div>
 
@@ -151,12 +151,12 @@ export const OrderTrackingPage: React.FC<OrderTrackingPageProps> = ({ products, 
             disabled={loading}
             className="w-full sm:w-auto px-8 py-3.5 min-h-[48px] rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold text-sm shadow-md transition-all active:scale-95"
           >
-            {loading ? 'جارٍ البحث...' : 'تتبع الطلب'}
+            {loading ? 'بندوّر...' : 'تتبع الطلب'}
           </button>
         </form>
       ) : !orderQuery ? (
         <div className="bg-white border border-orange-100 rounded-2xl p-6 text-center text-sm text-slate-600 shadow-xs">
-          لمتابعة حالة طلبك، افتح إشعار الطلب الخاص بك من جرس الإشعارات.
+          عشان تتابع حالة طلبك، افتح إشعار الطلب تبعك من جرس الإشعارات.
         </div>
       ) : null}
 
@@ -165,10 +165,10 @@ export const OrderTrackingPage: React.FC<OrderTrackingPageProps> = ({ products, 
         <div className="bg-white border border-orange-100 rounded-2xl p-8 text-center space-y-3 shadow-xs">
           <Flame className="w-10 h-10 text-orange-300 mx-auto" />
           <h3 className="text-lg font-bold text-slate-900 font-heading">
-            لم نتمكن من العثور على هذا الطلب
+            ما لقينا هاد الطلب
           </h3>
           <p className="text-xs text-slate-500">
-            تأكد من كتابة رقم الطلب كما ظهر لك عند إتمام العملية (مثل KM-xxxx). أو تواصل معنا مباشرة عبر واتساب.
+            تأكد إنك كتبت رقم الطلب متل ما طلعلك بس خلصت الطلب (متل KM-xxxx)، أو راسلنا ع الواتساب مباشرة.
           </p>
           <a
             href="https://wa.me/970562606061"
@@ -275,13 +275,13 @@ export const OrderTrackingPage: React.FC<OrderTrackingPageProps> = ({ products, 
 
           {/* Quick WhatsApp Action */}
           <a
-            href={`https://wa.me/970562606061?text=${encodeURIComponent(`مرحباً كُومُر كُونافيه، أستفسر عن طلبي رقم ${order.orderNumber}`)}`}
+            href={`https://wa.me/970562606061?text=${encodeURIComponent(`مرحبا كُومُر كُونافيه، حابب أستفسر عن طلبي رقم ${order.orderNumber}`)}`}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full min-h-[48px] py-3.5 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold text-xs flex items-center justify-center gap-2 transition-colors active:scale-95"
           >
             <MessageCircle className="w-4 h-4" />
-            <span>تواصل مباشرة عبر واتساب بخصوص هذا الطلب</span>
+            <span>راسلنا ع الواتساب مباشرة بخصوص هاد الطلب</span>
           </a>
 
         </div>

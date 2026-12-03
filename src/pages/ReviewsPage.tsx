@@ -20,7 +20,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ reviews, onRefreshRevi
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user && customerName.trim().split(/\s+/).filter(Boolean).length < 2) {
-      alert('يرجى كتابة الاسم الكامل (الاسم الأول واسم العائلة).');
+      alert('اكتب اسمك الكامل لو سمحت (الاسم الأول والعيلة).');
       return;
     }
     if (!comment.trim()) return;
@@ -38,7 +38,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ reviews, onRefreshRevi
       setRating(5);
       onRefreshReviews();
     } catch (err: any) {
-      alert(err.message || 'حدث خطأ أثناء إرسال التقييم');
+      alert(err.message || 'صار خطأ وإحنا بنبعت التقييم، جرّب كمان مرة');
     } finally {
       setIsSubmitting(false);
     }
@@ -57,7 +57,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ reviews, onRefreshRevi
           آراء زوار كُومُر كُونافيه
         </h1>
         <p className="text-sm sm:text-base text-slate-500">
-          كل تقييم يمر على مراجعة الإدارة لضمان المصداقية وتوثيق تجربة حقيقية خالية من التقييمات المزيفة.
+          كل تقييم بنراجعه قبل النشر عشان نضمن المصداقية وتكون كل الآراء حقيقية 100%.
         </p>
       </div>
 
@@ -143,7 +143,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ reviews, onRefreshRevi
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
               <span className="text-[11px] text-slate-400 flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-orange-500" />
-                <span>سيتم مراجعة التقييم واعتماده من قبل الإدارة قبل ظهوره علناً بالموقع.</span>
+                <span>رح نراجع التقييم ونعتمده قبل ما ينزل ع الموقع.</span>
               </span>
 
               <button
@@ -151,7 +151,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ reviews, onRefreshRevi
                 disabled={isSubmitting}
                 className="w-full sm:w-auto px-8 py-3.5 min-h-[48px] rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold text-sm shadow-md transition-all active:scale-95"
               >
-                {isSubmitting ? 'جارٍ الإرسال...' : 'إرسال التقييم'}
+                {isSubmitting ? 'بنرسل التقييم...' : 'إرسال التقييم'}
               </button>
             </div>
           </form>
@@ -168,10 +168,10 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ reviews, onRefreshRevi
           <div className="bg-white border border-orange-100 rounded-3xl p-12 text-center space-y-3 shadow-xs">
             <Star className="w-12 h-12 text-orange-300 mx-auto opacity-50" />
             <h4 className="text-lg font-bold text-slate-900 font-heading">
-              كن أول من يشاركنا رأيه
+              كون أول واحد يشاركنا رأيه
             </h4>
             <p className="text-xs text-slate-500">
-              لا توجد تقييمات منشورة حالياً بعد مراجعة الإدارة. شاركنا رأيك أعلاه ليظهر هنا!
+              لسه ما في تقييمات منشورة. اكتب رأيك فوق عشان يطلع هون!
             </p>
           </div>
         ) : (

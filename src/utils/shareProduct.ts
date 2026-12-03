@@ -9,6 +9,6 @@ export async function shareProduct(name: string, id: string) {
     return 'تم نسخ رابط الصنف';
   } catch (error) {
     if (error instanceof DOMException && error.name === 'AbortError') return '';
-    return 'تعذرت المشاركة. افتح صفحة الصنف لنسخ رابطها.';
+    return 'ما زبطت المشاركة. افتح صفحة الصنف وانسخ رابطها.';
   }
 }

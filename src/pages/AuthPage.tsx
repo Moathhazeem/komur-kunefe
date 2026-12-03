@@ -127,7 +127,7 @@ function BrandHeader() {
       </div>
       <h1 className="text-2xl font-black tracking-wide text-[#211814]">كُومُر كُونافيه</h1>
       <p className="mt-1.5 text-xs font-semibold text-[#75675C]">
-        مرحباً بك في عالم الكنافة على الفحم الأصيلة
+        أهلاً فيك بعالم الكنافة ع الفحم الأصيلة
       </p>
     </div>
   );
@@ -150,8 +150,8 @@ function LoginForm({ onSwitch, onSuccess }: LoginFormProps) {
 
   const validate = () => {
     const e: typeof errors = {};
-    if (!email.trim()) e.email = 'يرجى إدخال البريد الإلكتروني أو رقم الهاتف.';
-    if (!password) e.password = 'يرجى إدخال كلمة المرور.';
+    if (!email.trim()) e.email = 'اكتب الإيميل أو رقم التليفون لو سمحت.';
+    if (!password) e.password = 'اكتب كلمة السر لو سمحت.';
     return e;
   };
 
@@ -175,7 +175,7 @@ function LoginForm({ onSwitch, onSuccess }: LoginFormProps) {
         onSuccess();
       }, 400);
     } else {
-      setErrors({ form: result.error || 'تعذر تسجيل الدخول، يُرجى المحاولة مجدداً.' });
+      setErrors({ form: result.error || 'ما زبط تسجيل الدخول، جرّب كمان مرة.' });
     }
   };
 
@@ -196,7 +196,7 @@ function LoginForm({ onSwitch, onSuccess }: LoginFormProps) {
       {isSuccess && (
         <div role="status" className="flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs font-bold text-emerald-400">
           <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
-          <span>تم تسجيل الدخول بنجاح! جارٍ التوجيه للرئيسية...</span>
+          <span>سجّلت دخولك بنجاح! بنحوّلك ع الرئيسية...</span>
         </div>
       )}
 
@@ -206,7 +206,7 @@ function LoginForm({ onSwitch, onSuccess }: LoginFormProps) {
         type="email"
         value={email}
         onChange={setEmail}
-        placeholder="admin@gmail.com أو بريدك الخاص"
+        placeholder="admin@gmail.com أو إيميلك الخاص"
         autoComplete="email"
         icon={<Mail className="h-4 w-4" />}
         error={errors.email}
@@ -230,12 +230,12 @@ function LoginForm({ onSwitch, onSuccess }: LoginFormProps) {
           onClick={handleFillAdmin}
           className="text-[11px] font-bold text-[#C7652D] hover:text-[#A94E20] underline underline-offset-4 cursor-pointer"
         >
-          تجربة حساب المسؤول تلقائياً
+          جرّب حساب المسؤول تلقائي
         </button>
         <button
           type="button"
           className="text-xs text-[#75675C] transition-colors hover:text-[#C7652D] cursor-pointer"
-          onClick={() => alert('يمكنك تسجيل الدخول مباشرة بأي بريد وكلمة مرور، أو تجربة حساب المسؤول: admin@gmail.com')}
+          onClick={() => alert('بتقدر تسجّل دخول مباشرة بأي إيميل وكلمة سر، أو تجرب حساب المسؤول: admin@gmail.com')}
         >
           نسيت كلمة المرور؟
         </button>
@@ -258,12 +258,12 @@ function LoginForm({ onSwitch, onSuccess }: LoginFormProps) {
         {loading ? (
           <>
             <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" aria-hidden="true" />
-            <span>جارٍ التحقق والتوجيه…</span>
+            <span>بنتأكد وبنحوّلك…</span>
           </>
         ) : isSuccess ? (
           <>
             <CheckCircle2 className="h-4 w-4" />
-            <span>تم بنجاح! مرحباً بك</span>
+            <span>تمام! أهلاً فيك</span>
           </>
         ) : (
           <span>تسجيل الدخول</span>
@@ -272,13 +272,13 @@ function LoginForm({ onSwitch, onSuccess }: LoginFormProps) {
 
       <div className="pt-1 text-center">
         <p className="text-xs text-[#75675C]">
-          ليس لديك حساب؟{' '}
+          ما عندك حساب؟{' '}
           <button
             type="button"
             onClick={onSwitch}
             className="font-black text-[#C7652D] transition-colors hover:text-[#A94E20] cursor-pointer mr-1"
           >
-            أنشئ حساباً جديداً
+            اعمل حساب جديد
           </button>
         </p>
       </div>
@@ -314,10 +314,10 @@ function SignUpForm({ onSwitch, onSuccess }: SignUpFormProps) {
 
   const validate = () => {
     const e: typeof errors = {};
-    if (!name.trim()) e.name = 'يرجى إدخال الاسم الكامل.';
-    if (!email.trim()) e.email = 'يرجى إدخال البريد الإلكتروني.';
-    if (!password || password.length < 4) e.password = 'يجب أن تتكوّن كلمة المرور من 4 خانات على الأقل.';
-    if (confirm !== password) e.confirm = 'كلمتا المرور غير متطابقتين.';
+    if (!name.trim()) e.name = 'اكتب اسمك الكامل لو سمحت.';
+    if (!email.trim()) e.email = 'اكتب الإيميل لو سمحت.';
+    if (!password || password.length < 4) e.password = 'كلمة السر لازم تكون 4 خانات ع الأقل.';
+    if (confirm !== password) e.confirm = 'كلمتين السر مش متطابقتين.';
     return e;
   };
 
@@ -341,7 +341,7 @@ function SignUpForm({ onSwitch, onSuccess }: SignUpFormProps) {
         onSuccess();
       }, 400);
     } else {
-      setErrors({ form: result.error || 'تعذر إنشاء الحساب، يُرجى المحاولة مجدداً.' });
+      setErrors({ form: result.error || 'ما زبط إنشاء الحساب، جرّب كمان مرة.' });
     }
   };
 
@@ -356,7 +356,7 @@ function SignUpForm({ onSwitch, onSuccess }: SignUpFormProps) {
       {isSuccess && (
         <div role="status" className="flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs font-bold text-emerald-400">
           <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
-          <span>تم إنشاء الحساب بنجاح! جارٍ الانتقال للرئيسية...</span>
+          <span>عملت حسابك بنجاح! بنحوّلك ع الرئيسية...</span>
         </div>
       )}
 
@@ -424,12 +424,12 @@ function SignUpForm({ onSwitch, onSuccess }: SignUpFormProps) {
         {loading ? (
           <>
             <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" aria-hidden="true" />
-            <span>جارٍ إنشاء الحساب…</span>
+            <span>بنعمل بالحساب…</span>
           </>
         ) : isSuccess ? (
           <>
             <CheckCircle2 className="h-4 w-4" />
-            <span>تم إنشاء حسابك بنجاح!</span>
+            <span>انعمل حسابك بنجاح!</span>
           </>
         ) : (
           <span>إنشاء الحساب</span>
@@ -438,7 +438,7 @@ function SignUpForm({ onSwitch, onSuccess }: SignUpFormProps) {
 
       <div className="pt-1 text-center">
         <p className="text-xs text-[#75675C]">
-          لديك حساب بالفعل؟{' '}
+          عندك حساب من قبل؟{' '}
           <button
             type="button"
             onClick={onSwitch}
@@ -489,7 +489,7 @@ export default function AuthPage({ onSuccess, onClose, initialMode = 'login' }: 
           onClick={onClose}
           className="fixed top-5 left-5 z-20 flex items-center gap-1.5 rounded-full border border-[rgba(53,36,26,0.12)] bg-white/80 px-3.5 py-2 text-xs font-bold text-[#4A3B32] shadow-sm backdrop-blur-md hover:border-[#C7652D]/40 hover:text-[#C7652D] cursor-pointer"
         >
-          <span>العودة للمتجر</span>
+          <span>رجوع للمتجر</span>
           <ArrowRight className="h-3.5 w-3.5 rotate-180" />
         </button>
       )}

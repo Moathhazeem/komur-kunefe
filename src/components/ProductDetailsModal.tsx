@@ -190,7 +190,7 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
         {showShareToast && (
           <div className="absolute top-16 left-4 z-40 bg-slate-900 text-white text-xs font-bold py-1.5 px-3 rounded-lg shadow-lg flex items-center gap-1.5 animate-soft-fade">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-            <span>تم نسخ رابط الصنف بنجاح!</span>
+            <span>اننسخ رابط الصنف بنجاح!</span>
           </div>
         )}
 
@@ -212,7 +212,7 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
               <span className="text-base font-bold text-white font-heading">
                 كنافة نابلسية على الفحم
               </span>
-              <span className="text-xs text-stone-300 mt-1">تُخبز طازجة على جمر الفحم الطبيعي</span>
+              <span className="text-xs text-stone-300 mt-1">بتنخبز طازة ع جمر الفحم الطبيعي</span>
             </div>
           )}
 
@@ -238,7 +238,7 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
             {product.isInitialPrice && (
               <div
                 className="bg-white/95 backdrop-blur-md text-[#DD6B20] text-xs font-bold px-3 py-1.5 rounded-xl border border-[#DD6B20]/25 flex items-center gap-1.5 shadow-sm"
-                title="سعر السوق التقديري - يخضع لمراجعة المحل"
+                title="سعر تقديري للسوق - قابل للمراجعة من المحل"
               >
                 <Tag className="w-3.5 h-3.5 text-[#DD6B20]" />
                 <span>سعر تقديري</span>
@@ -254,7 +254,7 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
             </div>
 
             <p className="text-xs sm:text-sm text-stone-200 leading-relaxed font-medium hidden sm:block">
-              تُعد وتُحمر على الجمر الهادئ لحظة بلحظة مع الجبنة البلدية النابلسية الفاخرة والسمن البلدي الأصيل.
+              بتتحضّر وبتتحمّر ع الجمر الهادي أول بأول مع الجبنة البلدية النابلسية الفاخرة والسمن البلدي الأصيل.
             </p>
 
             <div className="flex items-center gap-4 text-xs text-stone-300 pt-1">
@@ -282,11 +282,11 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
                 </span>
                 {product.isAvailable ? (
                   <span className="text-xs font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
-                    متوفر الآن
+                    متوفر هسا
                   </span>
                 ) : (
                   <span className="text-xs font-medium text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200">
-                    غير متوفر حاليًا
+                    مش متوفر حالياً
                   </span>
                 )}
               </div>
@@ -337,7 +337,7 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
               <div className="flex items-center justify-between">
                 <label className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#DD6B20]" />
-                  <span>اختر الحجم المناسب:</span>
+                  <span>اختار الحجم اللي بناسبك:</span>
                 </label>
                 <span className="text-xs text-slate-500 font-medium">
                   {product.variants.length > 1
@@ -407,7 +407,7 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
             <div className="pt-2 flex items-center justify-between bg-stone-50/80 p-4 rounded-2xl border border-stone-200/80">
               <div>
                 <span className="text-sm font-bold text-slate-800 block">تحديد الكمية</span>
-                <span className="text-xs text-slate-500">اختر عدد الصحون أو السدور</span>
+                <span className="text-xs text-slate-500">اختار عدد الصحون أو السدور</span>
               </div>
 
               <div className="flex items-center gap-3 bg-white border border-stone-200 rounded-xl p-1 shadow-xs">

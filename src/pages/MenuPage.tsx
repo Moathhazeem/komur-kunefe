@@ -181,12 +181,12 @@ export function MenuPage({ products, filters, onFilterChange, onNavigateToProduc
                 <div className="km3-menu__purchase">
                   <button className="km3-menu__cta" type="button" disabled={!selected.isAvailable}
                     onClick={() => onNavigateToProduct(selected.id)}>
-                    <span>{selected.isAvailable ? 'اختيار الحجم والطلب' : 'غير متوفر حاليًا'}</span>
+                    <span>{selected.isAvailable ? 'اختار الحجم واطلب' : 'مش متوفر هسا'}</span>
                     <ArrowLeft size={21} aria-hidden="true" />
                   </button>
                   <span className="km3-menu__price"><small>يبدأ من</small><strong><bdi>{startingPrice}</bdi> <em>₪</em></strong></span>
                 </div>
-              </motion.div> : <div className="km3-menu__not-found"><h1 id="km3-title">لم نعثر على الصنف</h1><p>جرّب كلمة أخرى أو تصفّح جميع الأصناف.</p>
+              </motion.div> : <div className="km3-menu__not-found"><h1 id="km3-title">ما لقينا الصنف</h1><p>جرّب كلمة تانية أو تصفّح كل الأصناف.</p>
                 <button type="button" className="km3-menu__cta" onClick={() => onFilterChange({ category: 'all', query: '' })}>عرض كل الأصناف</button>
               </div>}
             </AnimatePresence>
@@ -218,7 +218,7 @@ export function MenuPage({ products, filters, onFilterChange, onNavigateToProduc
         <div className="km3-menu__bottom">
           {searchOpen && <div className="km3-menu__search">
             <Search size={18} aria-hidden="true" />
-            <input ref={searchRef} type="search" value={filters.query} placeholder="ابحث عن صنفك المفضل..."
+            <input ref={searchRef} type="search" value={filters.query} placeholder="دوّر ع صنفك المفضل..."
               aria-label="البحث في المنيو" onChange={event => onFilterChange({ ...filters, query: event.target.value })} />
             {filters.query && <button type="button" aria-label="مسح البحث" onClick={() => onFilterChange({ ...filters, query: '' })}><X size={18} /></button>}
           </div>}
@@ -248,8 +248,8 @@ export function MenuPage({ products, filters, onFilterChange, onNavigateToProduc
             </div>
           </>}
           <div className="km3-menu__footnote">
-            <span>الاستلام من فرع رفيديا · بعض صور الحلويات توضيحية وقد يختلف التقديم الفعلي</span>
-            <button type="button" onClick={onOpenDeliverySurvey}>سجّل اهتمامك بالتوصيل <ArrowLeft size={16} /></button>
+            <span>الاستلام من فرع رفيديا · بعض الصور توضيحية وممكن يختلف التقديم شوي ع الواقع</span>
+            <button type="button" onClick={onOpenDeliverySurvey}>سجّل منطقتك للتوصيل <ArrowLeft size={16} /></button>
           </div>
         </div>
       </div>

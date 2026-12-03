@@ -175,8 +175,8 @@ export const NeighborhoodsBarChart: React.FC<NeighborhoodsBarChartProps> = ({
           <Info className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
           <div className="leading-relaxed">
             <span className="font-bold">مؤشر التوسع الجغرافي: </span>
-            تتصدر منطقة <strong className="text-amber-800">"{topArea.area}"</strong> الطلب بنسبة{' '}
-            <strong className="font-mono text-amber-800">{topArea.percentage}%</strong>. يُوصى بتركيز خط التوصيل السريع والدراجات النارية في هذا المحور لتقليل وقت الوصول وضمان وصول الكنافة بجبنتها الساخنة ومقرمشة.
+            منطقة <strong className="text-amber-800">"{topArea.area}"</strong> متصدرة الطلب بنسبة{' '}
+            <strong className="font-mono text-amber-800">{topArea.percentage}%</strong>. بننصح نركّز التوصيل السريع والدراجات ع هاد الخط عشان نقلّل وقت الوصول وتوصل الكنافة سخنة ومقرمشة.
           </div>
         </div>
       )}

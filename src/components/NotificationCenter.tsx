@@ -36,24 +36,24 @@ function saveStoredReadIds(ids: Set<string>) {
 }
 
 function formatNotificationTime(isoString?: string): string {
-  if (!isoString) return 'الآن';
+  if (!isoString) return 'هسا';
   try {
     const timeMs = new Date(isoString).getTime();
-    if (isNaN(timeMs)) return 'الآن';
+    if (isNaN(timeMs)) return 'هسا';
     const diffMs = Date.now() - timeMs;
     const diffSec = Math.floor(diffMs / 1000);
     const diffMin = Math.floor(diffSec / 60);
     const diffHour = Math.floor(diffMin / 60);
     const diffDay = Math.floor(diffHour / 24);
 
-    if (diffSec < 45) return 'الآن';
-    if (diffMin < 60) return `منذ ${diffMin} دقيقة`;
-    if (diffHour < 24) return `منذ ${diffHour} ساعة`;
-    if (diffDay === 1) return 'أمس';
-    if (diffDay < 7) return `منذ ${diffDay} أيام`;
+    if (diffSec < 45) return 'هسا';
+    if (diffMin < 60) return `قبل ${diffMin} دقيقة`;
+    if (diffHour < 24) return `قبل ${diffHour} ساعة`;
+    if (diffDay === 1) return 'إمبارح';
+    if (diffDay < 7) return `قبل ${diffDay} أيام`;
     return new Date(isoString).toLocaleDateString('ar-EG', { month: 'short', day: 'numeric' });
   } catch {
-    return 'الآن';
+    return 'هسا';
   }
 }
 
@@ -69,8 +69,8 @@ function orderToNotification(order: Order, readSet: Set<string>): NotificationIt
       return {
         id: notifId,
         kind: 'purchase',
-        title: `تم تأكيد الشراء • طلب #${order.orderNumber}`,
-        message: `تمت عملية الشراء بنجاح! طلبك (${itemsSummary}) بقيمة ${order.total} ₪ تم استلامه وبانتظار بدء التحضير على الجمر.`,
+        title: `اتأكد طلبك • طلب #${order.orderNumber}`,
+        message: `تمام! استلمنا طلبك (${itemsSummary}) بقيمة ${order.total} ₪ وبنستنى نبلّش تحضيره ع الجمر.`,
         timestamp: formatNotificationTime(order.createdAt),
         read: isRead,
         orderId: order.id,
@@ -82,8 +82,8 @@ function orderToNotification(order: Order, readSet: Set<string>): NotificationIt
       return {
         id: notifId,
         kind: 'preparing',
-        title: `طلبك قيد التحضير • #${order.orderNumber}`,
-        message: `الكنافة تخبز الآن على جمر الفحم! نكهة الجمر الأصلية تفوح وسيكون طلبك جاهزاً قريباً.`,
+        title: `طلبك بتحضّر هسا • #${order.orderNumber}`,
+        message: `الكنافة هسا بتنخبز ع جمر الفحم! ريحة الجمر معبية المكان وطلبك بصير جاهز قريباً.`,
         timestamp: formatNotificationTime(order.createdAt),
         read: isRead,
         orderId: order.id,
@@ -95,8 +95,8 @@ function orderToNotification(order: Order, readSet: Set<string>): NotificationIt
       return {
         id: notifId,
         kind: 'ready',
-        title: `وصل الطلب وهو جاهز للاستلام • #${order.orderNumber}`,
-        message: `طلبك #${order.orderNumber} ساخن ومقرمش وجاهز للاستلام الآن من فرع رفيديا!`,
+        title: `طلبك صار جاهز للاستلام • #${order.orderNumber}`,
+        message: `طلبك #${order.orderNumber} سخن ومقرمش وجاهز تستلمه هسا من فرع رفيديا!`,
         timestamp: formatNotificationTime(order.createdAt),
         read: isRead,
         orderId: order.id,
@@ -109,7 +109,7 @@ function orderToNotification(order: Order, readSet: Set<string>): NotificationIt
         id: notifId,
         kind: 'completed',
         title: `تم تسليم الطلب • #${order.orderNumber}`,
-        message: `تم تسليم طلبك بنجاح. صحتين وألف عافية! شكراً لاختياركم كُومُر كُونافيه.`,
+        message: `استلمت طلبك بالسلامة. صحتين وألف عافية! شكراً إنك اخترت كُومُر كُونافيه.`,
         timestamp: formatNotificationTime(order.createdAt),
         read: isRead,
         orderId: order.id,
@@ -122,8 +122,8 @@ function orderToNotification(order: Order, readSet: Set<string>): NotificationIt
       return {
         id: notifId,
         kind: 'cancelled',
-        title: `تم إلغاء الطلب • #${order.orderNumber}`,
-        message: `تم إلغاء الطلب #${order.orderNumber}. نعتذر عن أي إزعاج ويسعدنا خدمتكم مجدداً.`,
+        title: `التغى الطلب • #${order.orderNumber}`,
+        message: `التغى الطلب #${order.orderNumber}. بنعتذر منك وبنسعد بخدمتك مرة تانية.`,
         timestamp: formatNotificationTime(order.createdAt),
         read: isRead,
         orderId: order.id,
@@ -180,7 +180,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({ onNaviga
               const offerCategories = (products || []).filter((product) => offer.includedProductNames?.some((name) => name.toLowerCase() === product.name.toLowerCase())).map((product) => product.category);
               const favorite = [...favorites].sort((a, b) => b.count - a.count).find((item) => offer.includedProductNames?.some((name) => name.toLowerCase() === item.name.toLowerCase()) || (!!item.category && offerCategories.some(category => category === item.category)));
               const deal = offer.type === 'coupon' && offer.couponCode ? `كوبون ${offer.couponCode} بخصم ${offer.discountPercent}%` : offer.description || 'استمتع بأقوى عروض الكنافة ع الفحم اليوم!';
-              return favorite ? `عرض يناسب طلباتك المتكررة من ${favorite.name}: ${deal}` : deal;
+              return favorite ? `عرض ع ذوقك وبناسب طلباتك من ${favorite.name}: ${deal}` : deal;
             })(),
             timestamp: 'عرض اليوم',
             read: currentReadIds.has(`offer-${offer.id}`),
@@ -369,8 +369,8 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({ onNaviga
                 <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#EFE5D6] text-[#A68F7E] mb-3">
                   <Bell className="h-5 w-5 opacity-60" />
                 </div>
-                <p className="text-xs font-bold text-[#35241A]">لا توجد إشعارات حالياً</p>
-                <p className="mt-1 text-[11px] text-[#8C7A6E]">ستصلك هنا إشعارات فورية لمتابعة حالة طلباتك والعروض الحصرية</p>
+                <p className="text-xs font-bold text-[#35241A]">ما في إشعارات هسا</p>
+                <p className="mt-1 text-[11px] text-[#8C7A6E]">هون رح توصلك إشعارات أول بأول تتابع فيها حالة طلباتك والعروض الحصرية</p>
               </div>
             ) : (
               <ul className="max-h-[min(65vh,24rem)] overflow-y-auto p-3 space-y-2.5">

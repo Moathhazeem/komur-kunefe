@@ -136,13 +136,13 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
   const saveCustomerProfile = () => {
     const result = updateProfile({ name, email, phone: profile.phone.trim() });
     if (!result.ok) {
-      setProfileMessage(result.error || 'تعذر حفظ البيانات.');
+      setProfileMessage(result.error || 'ما قدرنا نحفظ البيانات.');
       return;
     }
     try {
       localStorage.setItem(profileKey(email), JSON.stringify(profile));
     } catch { }
-    setProfileMessage('تم حفظ معلومات الحساب بنجاح.');
+    setProfileMessage('انحفظت معلومات الحساب بنجاح.');
   };
 
   /**
@@ -153,9 +153,9 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
   const savePreferences = () => {
     try {
       localStorage.setItem(profileKey(user.email), JSON.stringify(profile));
-      setProfileMessage('تم حفظ العناوين والتفضيلات بنجاح.');
+      setProfileMessage('انحفظت العناوين والتفضيلات بنجاح.');
     } catch {
-      setProfileMessage('تعذر الحفظ على هذا الجهاز.');
+      setProfileMessage('ما قدرنا نحفظ ع هاد الجهاز.');
     }
   };
 
@@ -166,7 +166,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
    */
   const submitPasswordChange = () => {
     const result = changePassword(currentPassword, newPassword);
-    setPasswordMessage(result.ok ? 'تم تغيير كلمة المرور بنجاح.' : result.error || 'تعذر تغيير كلمة المرور.');
+    setPasswordMessage(result.ok ? 'اتغيّرت كلمة السر بنجاح.' : result.error || 'ما قدرنا نغيّر كلمة السر.');
     if (result.ok) {
       setCurrentPassword('');
       setNewPassword('');
@@ -186,9 +186,9 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
     setSettingsMessage('');
     try {
       await onSaveSettings(settingsForm);
-      setSettingsMessage('تم حفظ إعدادات الفرع بنجاح.');
+      setSettingsMessage('انحفظت إعدادات الفرع بنجاح.');
     } catch {
-      setSettingsMessage('تعذر الحفظ. يرجى المحاولة مرة أخرى.');
+      setSettingsMessage('ما قدرنا نحفظ. جرّب كمان مرة.');
     } finally {
       setSavingSettings(false);
     }
@@ -232,7 +232,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
             <p className="mt-2 text-sm text-[#75675C]">
               {isAdmin
                 ? 'لوحة تحكم المتجر بتجمعلك كل أدوات الإدارة بمكان واحد؛ تحكّم بأوقات الدوام، واستقبال الطلبات، والأقسام، وطاقم العمل بكل سهولة وسلاسة.'
-                : `أهلاً ${user.name}، يمكنك هنا تعديل بياناتك الشخصية، العناوين، وسجل طلبات الكنافة.`}
+                : `أهلاً ${user.name}، هون بتقدر تعدّل بياناتك الشخصية، عناوينك، وتشوف سجل طلباتك.`}
             </p>
           </div>
           {isAdmin && (
@@ -366,7 +366,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                           </span>
                         </div>
                         <p className="text-xs text-[#75675C]">
-                          عند تعطيل هذا الخيار، سيظهر تنبيه لطيف للزبائن بأن المتجر مغلق ولن يتم استقبال طلبات جديدة.
+                          بس تطفّي هاد الخيار، بطلع تنبيه لطيف للزبائن إنو المحل مسكّر وما بنستقبل طلبات جديدة.
                         </p>
                       </div>
 
@@ -480,7 +480,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                         className="inline-flex items-center gap-2 rounded-xl bg-[#C7652D] px-6 py-3 text-sm font-black text-white shadow-md shadow-[#C7652D]/20 transition-all duration-200 hover:bg-[#A94E20] active:scale-[0.98] disabled:opacity-60"
                       >
                         <Save className="h-4 w-4" />
-                        {savingSettings ? 'جارٍ حفظ الإعدادات…' : 'حفظ إعدادات الفرع'}
+                        {savingSettings ? 'بنحفظ الإعدادات…' : 'حفظ إعدادات الفرع'}
                       </button>
 
                       {settingsMessage && (
@@ -839,7 +839,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                   </span>
                   <div>
                     <h2 className="font-black text-[#211814]">دفتر العناوين المحفوظة</h2>
-                    <p className="mt-0.5 text-xs text-[#75675C]">احفظ عناوين منزلك أو عملك في نابلس لتسهيل الطلب السريع.</p>
+                    <p className="mt-0.5 text-xs text-[#75675C]">احفظ عناوين بيتك أو شغلك بنابلس عشان تطلب ع السريع.</p>
                   </div>
                 </div>
 
@@ -936,13 +936,13 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                 ) : (
                   <div className="rounded-2xl border border-dashed border-[rgba(53,36,26,0.18)] bg-[#FAF7F2]/60 px-4 py-8 text-center">
                     <PackageCheck className="mx-auto h-8 w-8 text-[#9E8E81]" />
-                    <p className="mt-3 text-sm font-bold text-[#4A3B32]">لا توجد طلبات سابقة مرتبطة بحسابك بعد</p>
+                    <p className="mt-3 text-sm font-bold text-[#4A3B32]">ما في طلبات قبل هيك مرتبطة بحسابك لسه</p>
                     <button
                       type="button"
                       onClick={() => onNavigate('menu')}
                       className="mt-3 text-xs font-black text-[#C7652D] hover:text-[#A94E20] transition-colors"
                     >
-                      تصفح المنيو واطلب الآن ←
+                      شوف المنيو واطلب هسا ←
                     </button>
                   </div>
                 )}
@@ -950,7 +950,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                 {openOrders.length > 0 && (
                   <p className="mt-4 flex items-center gap-2 text-xs font-bold text-[#C7652D]">
                     <Clock3 className="h-4 w-4" />
-                    لديك {openOrders.length} طلبات قيد التجهيز أو الاستلام في الفرع.
+                    لديك {openOrders.length} طلبات قيد التجهيز أو جاهزة للاستلام بالفرع.
                   </p>
                 )}
               </section>
@@ -968,7 +968,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                   </span>
                   <div>
                     <h2 className="font-black text-[#211814]">التفضيلات الغذائية</h2>
-                    <p className="mt-0.5 text-xs text-[#75675C]">ملاحظات مخصصة تهم شيف التحضير.</p>
+                    <p className="mt-0.5 text-xs text-[#75675C]">ملاحظات خاصة لشيف التحضير.</p>
                   </div>
                 </div>
 
@@ -982,7 +982,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                   />
                 </label>
                 <p className="mt-2 text-[11px] leading-5 text-[#8C7D72]">
-                  تطبق هذه الملاحظات تلقائياً عند طلبك من الموقع.
+                  هاي الملاحظات بتنحط تلقائي بس تطلب من الموقع.
                 </p>
 
                 {/* (Backend) API Integration: PUT /api/users/preferences */}
@@ -1045,7 +1045,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                 <div className="flex items-start gap-3">
                   <Check className="h-5 w-5 text-[#C7652D] shrink-0 mt-0.5" />
                   <p className="text-xs leading-6 text-[#75675C]">
-                    نحفظ تفضيلاتك وعناوينك في جلسة آمنة لتوفير تجربة طلب سريعة وسلسة لكنافة كُومُر في كل مرة.
+                    بنحفظ تفضيلاتك وعناوينك بشكل آمن عشان نسهّل عليك الطلب من كُومُر كل مرة.
                   </p>
                 </div>
               </div>

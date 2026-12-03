@@ -36,7 +36,7 @@ export const DeliverySurveyModal: React.FC<DeliverySurveyModalProps> = ({ isOpen
         setNotes('');
       }, 2500);
     } catch (err: any) {
-      alert(err.message || 'حدث خطأ أثناء إرسال طلبك');
+      alert(err.message || 'صار خطأ وإحنا بنبعت طلبك');
     } finally {
       setLoading(false);
     }
@@ -64,7 +64,7 @@ export const DeliverySurveyModal: React.FC<DeliverySurveyModalProps> = ({ isOpen
               شكراً لمشاركتك معنا!
             </h3>
             <p className="text-sm text-slate-600 leading-relaxed">
-              سجّلنا منطقتك في خطتنا القادمة. سنبلغك فور إطلاق خدمة التوصيل في حيك بنابلس!
+              سجّلنا منطقتك بخطتنا الجاي. رح نخبرك أول ما نفتح التوصيل ع حارتك بنابلس!
             </p>
           </div>
         ) : (
@@ -75,10 +75,10 @@ export const DeliverySurveyModal: React.FC<DeliverySurveyModalProps> = ({ isOpen
               </div>
               <div>
                 <h3 className="text-lg font-bold text-slate-900 font-heading">
-                  هل تود أن نوفر التوصيل إلى منطقتك؟
+                  بدك نوفر التوصيل لمنطقتك؟
                 </h3>
                 <p className="text-xs text-slate-500">
-                  نوفر حالياً الاستلام من فرع رفيديا فقط، وندرس رغبات الزبائن لتفعيل خدمة التوصيل قريباً.
+                  حالياً الاستلام من فرع رفيديا بس، وبندرس طلبات الزبائن عشان نفعّل التوصيل قريباً.
                 </p>
               </div>
             </div>
@@ -86,7 +86,7 @@ export const DeliverySurveyModal: React.FC<DeliverySurveyModalProps> = ({ isOpen
             <div className="pt-2 space-y-3 text-sm">
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">
-                  منطقتك أو حيّك في نابلس <span className="text-orange-500">*</span>
+                  منطقتك أو حارتك بنابلس <span className="text-orange-500">*</span>
                 </label>
                 <input
                   type="text"
@@ -100,7 +100,7 @@ export const DeliverySurveyModal: React.FC<DeliverySurveyModalProps> = ({ isOpen
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">
-                  رقم هاتفك أو الواتساب (اختياري، لإبلاغك فور بدء الخدمة)
+                  رقم تليفونك أو الواتساب (اختياري، عشان نخبرك أول ما تبدأ الخدمة)
                 </label>
                 <input
                   type="tel"
@@ -117,7 +117,7 @@ export const DeliverySurveyModal: React.FC<DeliverySurveyModalProps> = ({ isOpen
                 </label>
                 <textarea
                   rows={2}
-                  placeholder="مثال: نأمل توفير التوصيل المسائي، أو التوصيل إلى سكنات الجامعة..."
+                  placeholder="مثال: يا ريت يكون في توصيل بالمسا، أو توصيل لسكنات الجامعة..."
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   className="w-full min-h-[64px] bg-white border border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-100 rounded-xl px-3.5 py-2 text-slate-800 placeholder-slate-400 focus:outline-none transition-all text-sm"
@@ -132,7 +132,7 @@ export const DeliverySurveyModal: React.FC<DeliverySurveyModalProps> = ({ isOpen
                 className="flex-1 min-h-[48px] py-3 px-4 rounded-xl font-bold text-sm bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white shadow-md flex items-center justify-center gap-2 transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
               >
                 <Send className="w-4 h-4" />
-                <span>{loading ? 'جارٍ الإرسال...' : 'سجّل رغبتك بالتوصيل'}</span>
+                <span>{loading ? 'بنبعت...' : 'سجّل رغبتك بالتوصيل'}</span>
               </button>
               <button
                 type="button"

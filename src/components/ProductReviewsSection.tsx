@@ -48,17 +48,17 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
 
     // Validate rating, comment, and guest full name.
     if (rating === 0) {
-      setError('يرجى تحديد تقييم بالنجوم من 1 إلى 5.');
+      setError('لو سمحت اختار تقييم بالنجوم من 1 لـ 5.');
       return;
     }
 
     if (!comment.trim()) {
-      setError('يرجى كتابة تعليقك أو تجربتك مع هذا الصنف.');
+      setError('اكتب تعليقك أو تجربتك مع هاد الصنف.');
       return;
     }
 
     if (!user && userName.trim().split(/\s+/).filter(Boolean).length < 2) {
-      setError('يرجى كتابة الاسم الكامل (الاسم الأول واسم العائلة).');
+      setError('اكتب اسمك الكامل لو سمحت (الاسم الأول والعيلة).');
       return;
     }
 
@@ -89,7 +89,7 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
         setSuccess(false);
       }, 3500);
     } catch (err) {
-      setError('حدث خطأ أثناء حفظ التقييم. حاول مرة أخرى.');
+      setError('صار خطأ وإحنا بنحفظ التقييم. جرّب كمان مرة.');
     } finally {
       setIsSubmitting(false);
     }
@@ -104,7 +104,7 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
         year: 'numeric',
       }).format(date);
     } catch {
-      return 'مؤخراً';
+      return 'قبل شوي';
     }
   };
 
@@ -131,7 +131,7 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
           className="inline-flex min-h-[44px] items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-bold rounded-xl bg-stone-900 hover:bg-stone-800 text-white transition-all shadow-sm active:scale-95 cursor-pointer"
         >
           <MessageSquarePlus className="w-4 h-4 text-amber-400" />
-          <span>{showForm ? 'إخفاء نموذج التقييم' : 'أضف تقييمك الآن'}</span>
+          <span>{showForm ? 'إخفاء نموذج التقييم' : 'ضيف تقييمك هسا'}</span>
         </button>
       </div>
 
@@ -145,9 +145,9 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
           <div className="flex items-center justify-between pb-3 border-b border-stone-200/70">
             <div>
               <h4 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
-                <span>أضف رأيك وتجربتك عن هذا الصنف</span>
+                <span>شاركنا رأيك وتجربتك بهاد الصنف</span>
               </h4>
-              <p className="text-xs text-stone-500 mt-0.5">مشاركتك تساعدنا على تقديم الأفضل دائماً</p>
+              <p className="text-xs text-stone-500 mt-0.5">مشاركتك بتساعدنا نقدّم الأفضل دايماً</p>
             </div>
             <span className="text-[11px] text-stone-400 font-medium hidden sm:inline">* مطلوب التقييم والتعليق</span>
           </div>
@@ -162,7 +162,7 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
           {success && (
             <div className="flex items-center gap-2.5 p-3.5 text-xs sm:text-sm font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl">
               <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
-              <span>شكرًا لك! تم حفظ ونشر تقييمك بنجاح.</span>
+              <span>يسلمو! انحفظ تقييمك وانتشر بنجاح.</span>
             </div>
           )}
 
@@ -184,7 +184,7 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
                 {rating === 3 && 'جيد 🙂 (3 نجوم)'}
                 {rating === 2 && 'مقبول 😐 (نجمتان)'}
                 {rating === 1 && 'سيء 😞 (نجمة واحدة)'}
-                {rating === 0 && 'انقر على النجوم لتحديد التقييم'}
+                {rating === 0 && 'اكبس ع النجوم عشان تحدد التقييم'}
               </span>
             </div>
           </div>
@@ -220,7 +220,7 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               rows={3}
-              placeholder="اكتب تفاصيل تجربتك، القرمشة، طعم الفحم، والسمن البلدي..."
+              placeholder="احكيلنا عن تجربتك، القرمشة، طعم الفحم، والسمن البلدي..."
               className="w-full min-h-[80px] p-3.5 text-xs sm:text-sm bg-white border border-stone-200 rounded-xl focus:ring-2 focus:ring-[#DD6B20]/30 focus:border-[#DD6B20] outline-hidden transition resize-none"
             />
           </div>
@@ -251,8 +251,8 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
         {activeReviews.length === 0 ? (
           <div className="text-center py-10 px-4 rounded-3xl bg-stone-50 border border-dashed border-stone-200">
             <Star className="w-9 h-9 text-amber-300 mx-auto mb-2.5 opacity-60" />
-            <p className="text-sm sm:text-base font-bold text-slate-700">لا توجد تقييمات لهذا الصنف حتى الآن</p>
-            <p className="text-xs text-slate-500 mt-1">كن أول من يشارك رأيه وتجربته مع كنافة الفحم!</p>
+            <p className="text-sm sm:text-base font-bold text-slate-700">لسه ما في تقييمات لهاي الصنف</p>
+            <p className="text-xs text-slate-500 mt-1">كون أول واحد يشارك رأيه وتجربته مع كنافة الفحم!</p>
           </div>
         ) : (
           activeReviews.map((rev) => (

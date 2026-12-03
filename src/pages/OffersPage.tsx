@@ -23,7 +23,7 @@ export const OffersPage: React.FC<OffersPageProps> = ({ offers, onNavigate }) =>
           العروض والمناسبات الخاصة
         </h1>
         <p className="text-sm sm:text-base text-slate-500">
-          دلّلوا حالكم بأشهى باقات وصواني الكنافة المخبوزة على الفحم، واستمتعوا بتشكيلة نواشف مع خصومات حصرية وباقات عائلية مميزة تناسب جمعتكم        </p>
+          دلّلوا حالكم بأشهى باقات وصواني الكنافة المخبوزة ع الفحم، وتشكيلة نواشف مع خصومات حلوة وباقات عائلية بتناسب جمعتكم        </p>
       </div>
 
       {/* Offers Grid */}
@@ -31,16 +31,16 @@ export const OffersPage: React.FC<OffersPageProps> = ({ offers, onNavigate }) =>
         <div className="bg-white border border-orange-100 rounded-3xl p-12 text-center space-y-3 max-w-lg mx-auto shadow-xs">
           <Tag className="w-10 h-10 text-orange-400 mx-auto" />
           <h3 className="text-lg font-bold text-slate-900 font-heading">
-            لا توجد عروض موسمية نشطة حالياً
+            ما في عروض موسمية شغّالة هسا
           </h3>
           <p className="text-xs text-slate-500">
-            تابعونا باستمرار أو تفقدوا حسابنا على الإنستغرام لإعلانات عروض الأعياد والمناسبات القادمة.
+            تابعونا أول بأول ع الإنستغرام عشان ما يروح عليكم عروض الأعياد والمناسبات الجاية.
           </p>
           <button
             onClick={() => onNavigate('menu')}
             className="mt-2 px-6 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs transition-colors"
           >
-            تصفح المنيو الأساسي
+            شوف المنيو
           </button>
         </div>
       ) : (
@@ -94,14 +94,14 @@ export const OffersPage: React.FC<OffersPageProps> = ({ offers, onNavigate }) =>
               <div className="pt-6 border-t border-slate-100 mt-6 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-1.5 text-xs text-slate-400">
                   <Calendar className="w-3.5 h-3.5 text-orange-500" />
-                  <span>ساري حتى نهاية الموسم</span>
+                  <span>شغّال لنهاية الموسم</span>
                 </div>
 
                 <button
                   onClick={() => onNavigate('menu')}
                   className="px-6 py-2.5 min-h-[44px] rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold text-xs shadow-md flex items-center justify-center gap-1.5 transition-transform hover:scale-105 active:scale-95"
                 >
-                  <span>اطلب العرض الآن</span>
+                  <span>اطلب العرض هسا</span>
                   <ArrowLeft className="w-3.5 h-3.5" />
                 </button>
               </div>

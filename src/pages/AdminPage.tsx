@@ -131,7 +131,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   const [aiChatMessages, setAiChatMessages] = useState<Array<{ role: 'user' | 'assistant'; text: string }>>([
     {
       role: 'assistant',
-      text: 'مرحباً بك! أنا "مساعد كُومُر الذكي"، مساعدك لتحليل أعمال المحل والمبيعات والمنافسين والتسويق. اسألني عن بيانات المحل أو المنافسين أو منصات التواصل الاجتماعي، وسأساعدك بتحليل واضح وتوصيات عملية.'
+      text: 'أهلاً فيك! أنا "مساعد كُومُر الذكي"، بساعدك تحلّل شغل المحل والمبيعات والمنافسين والتسويق. اسألني أي شي عن بيانات المحل أو المنافسين أو السوشال ميديا، وبعطيك تحليل واضح وتوصيات عملية.'
     }
   ]);
   const [aiInput, setAiInput] = useState('');
@@ -242,7 +242,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       setSession(sess);
       localStorage.setItem('komur_admin_session', JSON.stringify(sess));
     } catch (err: any) {
-      setLoginError(err.message || 'بيانات الدخول غير صحيحة');
+      setLoginError(err.message || 'بيانات الدخول غلط');
     }
   };
 
@@ -257,18 +257,18 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       await api.updateOrderStatus(orderId, newStatus);
       loadOrders();
     } catch (e: any) {
-      alert(e.message || 'فشل تحديث حالة الطلب');
+      alert(e.message || 'ما زبط تحديث حالة الطلب');
     }
   };
 
   const handleSaveManualOrder = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!manualOrderForm.customerName.trim() || !manualOrderForm.customerPhone.trim() || manualOrderItems.length === 0) {
-      alert('أدخل اسم الزبون ورقم هاتفه وأضف صنفاً واحداً على الأقل.');
+      alert('اكتب اسم الزبون ورقم تليفونه وضيف صنف واحد ع الأقل.');
       return;
     }
     if (manualOrderForm.fulfillment === 'delivery' && !manualOrderForm.deliveryAddress.trim()) {
-      alert('أدخل عنوان التوصيل.');
+      alert('اكتب عنوان التوصيل.');
       return;
     }
     setIsSavingManualOrder(true);
@@ -281,7 +281,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       setManualVariantId('');
       await loadOrders();
     } catch (error: any) {
-      alert(error.message || 'تعذر حفظ الطلب اليدوي.');
+      alert(error.message || 'ما قدرنا نحفظ الطلب اليدوي.');
     } finally {
       setIsSavingManualOrder(false);
     }
@@ -302,12 +302,12 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       setEditingProduct(null);
       loadProducts();
     } catch (e: any) {
-      alert(e.message || 'فشل حفظ الصنف');
+      alert(e.message || 'ما زبط حفظ الصنف');
     }
   };
 
   const handleDeleteProduct = async (id: string) => {
-    if (!confirm('هل أنت متأكد من حذف هذا الصنف من المنيو؟')) return;
+    if (!confirm('متأكد بدك تحذف هاد الصنف من المنيو؟')) return;
     try {
       await api.deleteProduct(id);
       loadProducts();
@@ -327,7 +327,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   };
 
   const handleDeleteReview = async (id: string) => {
-    if (!confirm('حذف هذا التقييم نهائياً؟')) return;
+    if (!confirm('تحذف هاد التقييم نهائياً؟')) return;
     try {
       await api.deleteReview(id);
       loadReviews();
@@ -337,11 +337,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   };
 
   const handleClearDemoReviews = async () => {
-    if (!confirm('سيتم حذف جميع التقييمات التجريبية الخاصة بالمعاينة، والإبقاء فقط على تقييمات الزبائن الحقيقيين. هل توافق؟')) return;
+    if (!confirm('رح ينحذفوا كل التقييمات التجريبية الخاصة بالمعاينة، ويضلّوا تقييمات الزبائن الحقيقيين بس. موافق؟')) return;
     try {
       await api.clearDemoReviews();
       loadReviews();
-      alert('تم حذف التقييمات التجريبية بنجاح!');
+      alert('انحذفوا التقييمات التجريبية بنجاح!');
     } catch (e: any) {
       alert(e.message);
     }
@@ -352,7 +352,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     e.preventDefault();
     if (!editingOffer?.title) return;
     if (editingOffer.type === 'coupon' && (!editingOffer.couponCode?.trim() || !editingOffer.discountPercent || editingOffer.discountPercent < 1 || editingOffer.discountPercent > 100)) {
-      alert('أدخل رمز كوبون ونسبة خصم بين 1 و100');
+      alert('اكتب رمز كوبون ونسبة خصم بين 1 و 100');
       return;
     }
     try {
@@ -371,7 +371,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   };
 
   const handleDeleteOffer = async (id: string) => {
-    if (!confirm('حذف هذا العرض؟')) return;
+    if (!confirm('تحذف هاد العرض؟')) return;
     try {
       await api.deleteOffer(id);
       loadOffers();
@@ -387,7 +387,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     try {
       await api.updateSettings(settingsForm);
       onRefreshGlobalSettings();
-      alert('تم حفظ إعدادات المحل بنجاح!');
+      alert('انحفظت إعدادات المحل بنجاح!');
     } catch (e: any) {
       alert(e.message);
     }
@@ -395,11 +395,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({
 
   // Reset demo store data
   const handleResetSampleData = async () => {
-    if (!confirm('هل تريد إعادة تعيين بيانات المتجر والمبيعات الافتراضية؟')) return;
+    if (!confirm('بدك ترجّع بيانات المتجر والمبيعات الافتراضية؟')) return;
     try {
       await api.resetSampleData();
       await loadAllAdminData();
-      alert('تمت استعادة البيانات الافتراضية بنجاح!');
+      alert('رجّعنا البيانات الافتراضية بنجاح!');
     } catch (e: any) {
       alert(e.message);
     }
@@ -420,7 +420,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     } catch (err: any) {
       setAiChatMessages((prev) => [
         ...prev,
-        { role: 'assistant', text: 'حدث خطأ أثناء التواصل مع نموذج الذكاء الاصطناعي. يرجى المحاولة لاحقاً.' },
+        { role: 'assistant', text: 'صار خطأ وإحنا بنتواصل مع نموذج الذكاء الاصطناعي. جرّب كمان شوي.' },
       ]);
     } finally {
       setIsAiLoading(false);
@@ -434,7 +434,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       const res = await api.generateAiReport(dateRange, customFrom, customTo);
       setGeneratedReport(res.report);
     } catch (e: any) {
-      alert(e.message || 'فشل توليد التقرير');
+      alert(e.message || 'ما زبط توليد التقرير');
     } finally {
       setIsAiLoading(false);
     }
@@ -761,7 +761,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
           {/* Orders Table */}
           {orders.length === 0 ? (
             <div className="bg-white border border-amber-100 rounded-2xl p-12 text-center text-slate-400 shadow-sm">
-              لا توجد طلبات تطابق هذا الفلتر حالياً.
+              ما في طلبات بتطابق هاد الفلتر هسا.
             </div>
           ) : (
             <div className="space-y-4">
@@ -1379,11 +1379,11 @@ export const AdminPage: React.FC<AdminPageProps> = ({
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <span className="text-xs font-bold text-slate-400">أسئلة مقترحة:</span>
               {[
-                'ما أقل منتج مبيعاً هذا الشهر، وما نصيحتك لتحسين مبيعاته؟',
-                'ما أكثر منتج مبيعاً في المحل؟',
-                'متى ساعات الذروة في رفيديا وكيف أستعد لها؟',
-                'ما مستوى اهتمام الزبائن بالتوصيل، وما المناطق الأكثر طلباً؟',
-                'كيف أرفع مبيعات نواشف العيد والمشروبات؟',
+                'شو أقل منتج مبيعاً هاد الشهر، وشو نصيحتك عشان نحسّن مبيعاته؟',
+                'شو أكتر منتج مبيعاً بالمحل؟',
+                'متى ساعات الذروة برفيديا وكيف نستعد إلها؟',
+                'كيف إقبال الزبائن ع التوصيل، وشو أكتر المناطق طلباً؟',
+                'كيف نرفع مبيعات نواشف العيد والمشروبات؟',
               ].map((chip, idx) => (
                 <button
                   key={idx}
@@ -1422,7 +1422,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
               {isAiLoading && (
                 <div className="flex items-center gap-2 text-xs text-amber-600">
                   <span className="w-3 h-3 border-2 border-amber-400 border-t-transparent rounded-full animate-spin" />
-                  <span>المساعد الذكي يحلل بيانات المبيعات الحالية...</span>
+                  <span>المساعد الذكي بحلّل ببيانات المبيعات هسا...</span>
                 </div>
               )}
             </div>
@@ -1431,7 +1431,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
             <div className="flex items-center gap-3">
               <input
                 type="text"
-                placeholder="اسأل المساعد الذكي عن أي تحليل تجاري في المحل..."
+                placeholder="اسأل المساعد الذكي عن أي تحليل لشغل المحل..."
                 value={aiInput}
                 onChange={(e) => setAiInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleAskAi()}

@@ -39,7 +39,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ settings, onNavigate }
               {settings?.branch || 'رفيديا - الشارع الرئيسي، نابلس، فلسطين'}
             </p>
             <span className="text-xs text-slate-400 block">
-              بجانب المحلات التجارية الرئيسية والمطاعم في رفيديا.
+              جنب المحلات الرئيسية والمطاعم برفيديا.
             </span>
           </div>
 
@@ -54,7 +54,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ settings, onNavigate }
                 {settings?.phone || '+970 562 606 061'}
               </span>
               <p className="text-xs text-slate-400">
-                متاح يومياً للمكالمات والرسائل وحجز السدور.
+                موجودين كل يوم للمكالمات والرسائل وحجز السدور.
               </p>
             </div>
             <div className="pt-1">
@@ -65,7 +65,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ settings, onNavigate }
                 className="w-full py-2.5 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold text-xs flex items-center justify-center gap-2 transition-colors"
               >
                 <MessageSquare className="w-4 h-4" />
-                <span>مراسلة واتساب فورية</span>
+                <span>راسلنا ع الواتساب هسا</span>
               </a>
             </div>
           </div>
@@ -80,7 +80,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ settings, onNavigate }
               {settings?.hours || 'يوميًا من 2:00 ظهرًا وحتى 12:00 منتصف الليل'}
             </p>
             <span className="text-xs text-slate-400 block">
-              نستقبلكم يومياً من الساعة 2:00 ظهراً وحتى 12:00 منتصف الليل، وفي العطل والمناسبات حتى الساعة 1:00 بعد منتصف الليل.
+              بنستقبلكم كل يوم من 2:00 الظهر لـ 12:00 بالليل، وبالمناسبات والعطل لـ 1:00 بعد نص الليل.
             </span>
           </div>
 

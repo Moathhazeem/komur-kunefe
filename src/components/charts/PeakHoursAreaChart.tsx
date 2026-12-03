@@ -301,7 +301,7 @@ export const PeakHoursAreaChart: React.FC<PeakHoursAreaChartProps> = ({
         <Flame className="w-4 h-4 text-orange-600 shrink-0 mt-0.5" />
         <div className="leading-relaxed">
           <strong className="text-amber-900">نصيحة التشغيل وفرن الفحم: </strong>
-          تتركز ذروة الطلب في رفيديا بنابلس بين <strong className="text-amber-800">الساعة 6:00 مساءً وحتى 11:00 مساءً</strong>. ننصح بتجهيز كميات إضافية من جمر الفحم الطبيعي وصواني الجبنة البلدية المحلاة قبل الساعة 5:30 مساءً لضمان سرعة إخراج الطلبات الساخنة دون تأخير.
+          ذروة الطلب برفيديا بنابلس بتكون بين <strong className="text-amber-800">الساعة 6:00 المسا لـ 11:00 بالليل</strong>. بننصح نجهّز كمية زيادة من جمر الفحم وصواني الجبنة البلدية المحلاة قبل الساعة 5:30 المسا عشان تطلع الطلبات سخنة ع السريع بدون تأخير.
         </div>
       </div>
     </div>

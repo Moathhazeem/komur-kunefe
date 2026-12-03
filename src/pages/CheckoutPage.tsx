@@ -63,9 +63,9 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
     const code = couponCode.trim().toUpperCase();
     const today = new Date().toISOString().slice(0, 10);
     const offer = offers.find((item) => item.type === 'coupon' && item.isActive && item.couponCode?.toUpperCase() === code && item.discountPercent > 0 && item.discountPercent <= 100 && (!item.startDate || item.startDate <= today) && (!item.endDate || item.endDate >= today));
-    if (!offer) { setAppliedCoupon(null); setCouponMessage('الكوبون غير صالح أو غير متاح حالياً'); return; }
+    if (!offer) { setAppliedCoupon(null); setCouponMessage('الكوبون مش شغّال أو مش متاح هسا'); return; }
     setAppliedCoupon(offer);
-    setCouponMessage(`تم تطبيق خصم ${offer.discountPercent}%`);
+    setCouponMessage(`اتطبّق خصم ${offer.discountPercent}%`);
   };
 
   // Detect UTM source from URL query parameter
@@ -81,7 +81,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
   const handleOpenPayment = (e: React.FormEvent) => {
     e.preventDefault();
     if ((!user && customerName.trim().split(/\s+/).filter(Boolean).length < 2) || !customerPhone.trim()) {
-      alert(!user && customerName.trim().split(/\s+/).filter(Boolean).length < 2 ? 'يرجى كتابة الاسم الكامل ورقم الهاتف للمتابعة' : 'يرجى كتابة رقم الهاتف للمتابعة');
+      alert(!user && customerName.trim().split(/\s+/).filter(Boolean).length < 2 ? 'اكتب اسمك الكامل ورقم التليفون عشان نكمل' : 'اكتب رقم التليفون عشان نكمل');
       return;
     }
     setShowPaymentModal(true);
@@ -124,7 +124,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
       setFulfillment('pickup');
       onClearCart();
     } catch (err: any) {
-      alert(err.message || 'حدث خطأ أثناء حفظ الطلب. يرجى المحاولة مرة أخرى.');
+      alert(err.message || 'صار خطأ وإحنا بنحفظ الطلب. جرّب كمان مرة.');
     } finally {
       setIsSubmitting(false);
     }
@@ -162,10 +162,10 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
               <CheckCircle2 className="w-10 h-10" />
             </div>
             <h1 className="text-2xl sm:text-4xl font-black text-slate-900 font-heading">
-              تم استلام طلبك بنجاح!
+              وصلنا طلبك بنجاح!
             </h1>
             <p className="text-sm sm:text-base text-slate-600">
-              شكراً لاختيارك <span className="text-[#C7652D] font-bold">Kömür Künefe — كنافة ع الفحم</span>.
+              شكراً إنك اخترت <span className="text-[#C7652D] font-bold">Kömür Künefe — كنافة ع الفحم</span>.
             </p>
             <div className="pt-2">
               <span className="inline-block bg-[#F0E8DC] text-[#C7652D] border border-[#DAB775]/60 px-5 py-2 rounded-2xl text-xl font-black tracking-wider">
@@ -268,7 +268,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
               className="w-full py-3.5 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-xs"
             >
               <MessageCircle className="w-5 h-5 text-emerald-600" />
-              <span>إرسال تفاصيل الطلب عبر واتساب المحل (+970 562 606 061)</span>
+              <span>ابعت تفاصيل الطلب ع واتساب المحل (+970 562 606 061)</span>
             </a>
 
             <div className="flex items-center gap-3">
@@ -287,7 +287,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                 }}
                 className="py-3 px-6 rounded-xl bg-slate-100 text-slate-600 hover:text-slate-900 text-xs font-bold transition-colors"
               >
-                طلب صنف آخر
+                طلب صنف تاني
               </button>
             </div>
           </div>
@@ -313,15 +313,15 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
           <ShoppingBag className="w-10 h-10" />
         </div>
         <h2 className="text-2xl font-bold text-slate-900 font-heading">
-          سلة الطلبات فارغة حالياً
+          سلتك فاضية هسا
         </h2>
         <p className="text-sm text-slate-500">
-          تصفّحوا المنيو واختاروا اللي بتشتهيه قلوبكم من أشهى أصناف الكنافة النابلسية، المخبوزة على الفحم لتستمتعوا بالطعم الأصيل!        </p>
+          تصفّح المنيو واختار اللي بشتهيه قلبك من أطيب أصناف الكنافة النابلسية المخبوزة ع الفحم!        </p>
         <button
           onClick={() => onNavigate('menu')}
           className="mt-4 px-8 py-3.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-white font-bold text-sm shadow-md hover:scale-105 transition-all"
         >
-          تصفح المنيو الآن
+          شوف المنيو هسا
         </button>
       </div>
     );
@@ -337,14 +337,14 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
             سلة الطلب والدفع
           </h1>
           <p className="text-xs sm:text-sm text-slate-500">
-            طريقة الاستلام: {fulfillment === 'delivery' ? 'توصيل للعنوان الذي ستدخله أدناه' : 'استلام من الفرع (رفيديا)'}
+            طريقة الاستلام: {fulfillment === 'delivery' ? 'توصيل ع العنوان اللي رح تكتبه تحت' : 'استلام من الفرع (رفيديا)'}
           </p>
         </div>
         <button
           onClick={() => onNavigate('menu')}
           className="text-xs font-bold text-orange-600 hover:underline flex items-center gap-1"
         >
-          <span>إضافة المزيد من الأصناف</span>
+          <span>ضيف كمان أصناف</span>
           <ArrowLeft className="w-3.5 h-3.5" />
         </button>
       </div>
@@ -365,7 +365,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                 <strong className="text-sm font-black text-[#C7652D]">15 ₪ للطلب</strong>
               </label>
             </div>
-            <p className="mt-3 text-xs text-slate-500">تُضاف رسوم التوصيل مرة واحدة على الطلب بالكامل.</p>
+            <p className="mt-3 text-xs text-slate-500">رسوم التوصيل بتنضاف مرة وحدة ع الطلب كامل.</p>
           </fieldset>
 
           {/* Cart Items List */}
@@ -519,7 +519,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
               <div>
                 <strong className="text-slate-900">طريقة الاستلام: </strong>
                 <span>
-                  {fulfillment === 'delivery' ? 'سيتم توصيل الطلب بالكامل، ورسوم التوصيل محسوبة مرة واحدة.' : 'استلام من المحل (فرع رفيديا - الشارع الرئيسي). سيتم تحمير الكنافة على الفحم لتكون في أوج سخونتها وقرمشتها عند وصولك.'}
+                  {fulfillment === 'delivery' ? 'رح نوصّل الطلب كامل، ورسوم التوصيل محسوبة مرة وحدة.' : 'استلام من المحل (فرع رفيديا - الشارع الرئيسي). رح نحمّرلك الكنافة ع الفحم عشان تكون بأعلى سخونة وقرمشة أول ما توصل.'}
                 </span>
               </div>
             </div>
@@ -572,8 +572,8 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
               </button>
 
               <div className="text-center text-[11px] text-slate-400 space-y-1">
-                <p>لا نطلب بيانات بطاقة في النسخة التجريبية</p>
-                <p>{fulfillment === 'delivery' ? 'رسوم التوصيل تُحسب مرة واحدة للطلب' : 'الدفع عند الاستلام من فرع رفيديا'}</p>
+                <p>ما بنطلب بيانات بطاقة بالنسخة التجريبية</p>
+                <p>{fulfillment === 'delivery' ? 'رسوم التوصيل بتنحسب مرة وحدة للطلب' : 'الدفع عند الاستلام من فرع رفيديا'}</p>
               </div>
             </div>
 

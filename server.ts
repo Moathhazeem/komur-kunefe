@@ -258,14 +258,14 @@ async function startServer() {
   app.post('/api/orders', (req, res) => {
     try {
       if (db.getSettings().isStoreOpen === false) {
-        return res.status(409).json({ success: false, error: 'المحل مغلق حالياً ولا يستقبل الطلبات.' });
+        return res.status(409).json({ success: false, error: 'المحل مسكّر هسا وما بنستقبل طلبات.' });
       }
       const { customerName, customerPhone, items, fulfillment, deliveryAddress, pickupTime, notes, paymentMethod, source } = req.body;
       if (!customerName || !customerPhone || !items || items.length === 0) {
-        return res.status(400).json({ success: false, error: 'يرجى إدخال الاسم ورقم الهاتف واختيار الأصناف' });
+        return res.status(400).json({ success: false, error: 'اكتب الاسم ورقم التليفون واختار الأصناف لو سمحت' });
       }
       if (fulfillment === 'delivery' && !String(deliveryAddress || '').trim()) {
-        return res.status(400).json({ success: false, error: 'يرجى إدخال عنوان التوصيل' });
+        return res.status(400).json({ success: false, error: 'اكتب عنوان التوصيل لو سمحت' });
       }
 
       const orderFulfillment = fulfillment === 'delivery' ? 'delivery' : 'pickup';
@@ -274,7 +274,7 @@ async function startServer() {
       const couponCode = String(req.body.couponCode || '').trim().toUpperCase();
       const now = new Date().toISOString().slice(0, 10);
       const coupon = couponCode ? db.getOffers().find(o => o.type === 'coupon' && o.isActive && o.couponCode?.toUpperCase() === couponCode && o.discountPercent > 0 && o.discountPercent <= 100 && (!o.startDate || o.startDate <= now) && (!o.endDate || o.endDate >= now)) : undefined;
-      if (couponCode && !coupon) return res.status(400).json({ success: false, error: 'الكوبون غير صالح أو منتهي الصلاحية' });
+      if (couponCode && !coupon) return res.status(400).json({ success: false, error: 'الكوبون مش شغّال أو منتهي' });
       const discountAmount = coupon ? Math.round(subtotal * coupon.discountPercent) / 100 : 0;
       const trackingToken = randomBytes(32).toString('base64url');
       const normalizedItems = items.map((item: any) => {
@@ -431,7 +431,7 @@ async function startServer() {
       res.status(201).json({
         success: true,
         review,
-        message: 'شكراً لمشاركتك! سيظهر تقييمك بعد مراجعة الإدارة.'
+        message: 'يسلمو ع مشاركتك! تقييمك رح ينزل بعد ما تراجعه الإدارة.'
       });
     } catch (err: any) {
       res.status(500).json({ success: false, error: err.message });
@@ -483,13 +483,13 @@ async function startServer() {
     try {
       const { area, customerPhone, notes } = req.body;
       if (!area) {
-        return res.status(400).json({ success: false, error: 'يرجى كتابة منطقتك أو حيك في نابلس' });
+        return res.status(400).json({ success: false, error: 'اكتب منطقتك أو حارتك بنابلس لو سمحت' });
       }
       const record = db.addDeliveryInterest(area, customerPhone || '', notes || '');
       res.status(201).json({
         success: true,
         record,
-        message: 'تم تسجيل رغبتك بنجاح! سنعمل على توفير التوصيل لمنطقتك قريباً.'
+        message: 'سجّلنا طلبك بنجاح! رح نشتغل ع توفير التوصيل لمنطقتك قريباً.'
       });
     } catch (err: any) {
       res.status(500).json({ success: false, error: err.message });
@@ -687,7 +687,7 @@ async function startServer() {
       console.error('[/api/chat] Chatbot error:', err?.message || err);
       // Always return a friendly Arabic message — never expose a raw 500 error
       return res.status(200).json({
-        reply: 'عذراً، نواجه ضغطاً على الخدمة حالياً. يرجى المحاولة مجدداً أو التواصل معنا على واتساب: 0562-606-061 💛',
+        reply: 'عذراً، في ضغط ع الخدمة هسا. جرّب كمان شوي أو راسلنا ع الواتساب: 0562-606-061 💛',
       });
     }
   });
@@ -721,7 +721,7 @@ async function startServer() {
         token: 'token-staff-komur-331'
       });
     }
-    return res.status(401).json({ success: false, error: 'اسم المستخدم أو كلمة المرور غير صحيحة' });
+    return res.status(401).json({ success: false, error: 'اسم المستخدم أو كلمة السر غلط' });
   });
 
   // Frontend Integration: Vite dev mode or static files in production

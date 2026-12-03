@@ -27,7 +27,7 @@ export const ReceiptPrintModal: React.FC<ReceiptPrintModalProps> = ({ order, set
     const printWindow = window.open('', '_blank');
     if (!printWindow) {
       printLock.current = false;
-      window.alert('تعذر فتح نافذة الطباعة. اسمح بالنوافذ المنبثقة ثم حاول مجدداً.');
+      window.alert('ما قدرنا نفتح شاشة الطباعة. اسمح للنوافذ المنبثقة وجرّب كمان مرة.');
       return;
     }
 
@@ -119,7 +119,7 @@ export const ReceiptPrintModal: React.FC<ReceiptPrintModalProps> = ({ order, set
           </section>
 
           {order.notes && <p className="mt-5 border-t border-slate-200 pt-4 text-sm"><strong>ملاحظات الطلب: </strong>{order.notes}</p>}
-          <footer className="mt-10 border-t border-slate-200 pt-4 text-center text-xs text-slate-500"><p className="font-bold text-slate-700">شكراً لاختياركم Kömür Künefe</p><p className="mt-1">نتمنى لكم وقتاً طيباً وبالهناء والعافية</p></footer>
+          <footer className="mt-10 border-t border-slate-200 pt-4 text-center text-xs text-slate-500"><p className="font-bold text-slate-700">شكراً إنكم اخترتوا Kömür Künefe</p><p className="mt-1">صحتين وألف عافية ع قلوبكم</p></footer>
         </article>
       </div>
     </div>

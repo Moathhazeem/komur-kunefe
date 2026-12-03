@@ -106,7 +106,7 @@ export const api = {
       body: JSON.stringify(order),
     });
     const data = await res.json();
-    if (!data.success) throw new Error(data.error || 'فشل إنشاء الطلب');
+    if (!data.success) throw new Error(data.error || 'ما زبط إنشاء الطلب');
     
     if (typeof window !== 'undefined') {
       try {
@@ -150,14 +150,14 @@ export const api = {
     items: Array<{ productId: string; variantId: string; quantity: number }>;
   }): Promise<Order> {
     const token = this.getAdminToken();
-    if (!token) throw new Error('يجب تسجيل الدخول بصفة مسؤول لإضافة طلب يدوي');
+    if (!token) throw new Error('لازم تسجّل دخول كمسؤول عشان تضيف طلب يدوي');
     const res = await fetch('/api/orders/manual', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
       body: JSON.stringify(order),
     });
     const data = await res.json();
-    if (!res.ok || !data.success) throw new Error(data.error || 'تعذر حفظ الطلب');
+    if (!res.ok || !data.success) throw new Error(data.error || 'ما قدرنا نحفظ الطلب');
     return data.order;
   },
 
@@ -399,16 +399,16 @@ export const api = {
       });
 
       if (!response.ok) {
-        throw new Error('فشل الاتصال بمساعد كنافة على الفحم');
+        throw new Error('ما زبط الاتصال بمساعد كنافة ع الفحم');
       }
 
       const data = await response.json();
 
       // نرجع نص الرد الناتج من الـ AI Agent
-      return data.reply || data.output || 'أهلاً بك! لم أستطع فهم الطلب بالكامل، هل يمكنك إعادة التوضيح؟';
+      return data.reply || data.output || 'أهلاً فيك! ما قدرت أفهم الطلب منيح، ممكن توضّح أكتر؟';
     } catch (error) {
       console.error('AI Agent Error:', error);
-      return 'عذراً، حدث خطأ في الاتصال بالمساعد الذكي حالياً.';
+      return 'عذراً، في مشكلة بالاتصال بالمساعد الذكي هسا.';
     }
   },
 
@@ -420,7 +420,7 @@ export const api = {
       body: JSON.stringify(credentials),
     });
     const data = await res.json();
-    if (!data.success) throw new Error(data.error || 'فشل تسجيل الدخول');
+    if (!data.success) throw new Error(data.error || 'ما زبط تسجيل الدخول');
     return { ...data.user, token: data.token };
   }
 };

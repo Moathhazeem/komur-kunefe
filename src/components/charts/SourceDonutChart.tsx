@@ -342,7 +342,7 @@ export const SourceDonutChart: React.FC<SourceDonutChartProps> = ({
           {/* Channel Insight */}
           <div className="text-[11px] text-slate-500 bg-amber-50/50 p-2.5 rounded-lg border border-amber-100 flex items-center justify-between">
             <span>
-              💡 <strong>ملاحظة تسويقية:</strong> تستحوذ منصات التواصل على الحصة الكبرى من الطلبات، ويُعد إنستغرام وواتساب القنوات الأسرع تحويلاً للزبائن.
+              💡 <strong>ملاحظة تسويقية:</strong> منصات التواصل ماخدة الحصة الأكبر من الطلبات، والإنستغرام والواتساب هم أسرع قنوات بتجيب زبائن.
             </span>
           </div>
         </div>

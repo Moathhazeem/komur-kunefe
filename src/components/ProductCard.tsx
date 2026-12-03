@@ -5,11 +5,11 @@ import { Droplets, Flame, Share2, ShoppingBag, Sparkles, Star, Tag } from 'lucid
 import { Product } from '../types';
 import { calculateProductRating, getReviewsByProductId } from '../utils/reviewsStorage';
 const CHARCOAL_SUBTITLES = [
-  'مخبوزة على جمر الفحم',
+  'مخبوزة ع جمر الفحم',
   'جبنة نابلسية أصيلة',
   'سمن بلدي فاخر',
   'قرمشة ذهبية كل مرة',
-  'كنافة طازجة على الفحم',
+  'كنافة طازة ع الفحم',
 ];
 
 const getProductSubtitle = (product: Product) => {
@@ -19,9 +19,9 @@ const getProductSubtitle = (product: Product) => {
     return CHARCOAL_SUBTITLES[productIndex % CHARCOAL_SUBTITLES.length];
   }
   if (product.category === 'nutella') return 'شوكولاتة غنية مع جمر الفحم';
-  if (product.category === 'oriental') return 'حلوى شرقية بطابع أصيل';
-  if (product.category === 'beverages') return 'مشروب منعش يكمل طلبك';
-  return 'تحضير طازج بمكونات مختارة';
+  if (product.category === 'oriental') return 'حلو شرقي بطعم أصيل';
+  if (product.category === 'beverages') return 'مشروب منعش بيكمّل طلبك';
+  return 'بتتحضّر طازة بمكونات مختارة';
 };
 
 interface ProductCardProps {
@@ -48,7 +48,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
 
   const share = (platform: 'whatsapp' | 'copy') => {
     const url = `${window.location.origin}/product/${product.id}`;
-    const message = `جرب ${product.name} من كُومُر كُونافيه — يبدأ من ${minPrice} شيكل.\n${url}`;
+    const message = `جرّب ${product.name} من كُومُر كُونافيه — ببلّش من ${minPrice} شيكل.\n${url}`;
     if (platform === 'whatsapp') window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
     else navigator.clipboard?.writeText(url);
     setShareOpen(false);
@@ -71,14 +71,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
         ) : (
           <div className="flex h-full flex-col items-center justify-center gap-2 bg-[#35241A] text-center text-[#F7F0E5]">
             {product.id === 'healthy-syrup' ? <Droplets className="h-10 w-10 text-[#DAB775]" /> : <Flame className="h-10 w-10 text-[#DAB775]" />}
-            <span className="text-sm font-bold">{product.id === 'healthy-syrup' ? 'قطر صحي بأحجام متعددة' : 'تُخبز على جمر الفحم'}</span>
+            <span className="text-sm font-bold">{product.id === 'healthy-syrup' ? 'قطر صحي بأحجام متعددة' : 'بتنخبز ع جمر الفحم'}</span>
           </div>
         )}
         <div className="absolute inset-x-0 top-0 flex items-start justify-between p-3">
           <button type="button" aria-expanded={shareOpen} onClick={(event) => { event.stopPropagation(); setShareOpen((open) => !open); }} aria-label="مشاركة الصنف" className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-[#17120F]/70 text-white backdrop-blur-sm hover:bg-[#C7652D] active:scale-95 transition-all"><Share2 className="h-4 w-4" /></button>
           <div className="flex flex-col items-end gap-1.5">
             {product.featured && <span className="flex items-center gap-1 rounded-full bg-[#DAB775] px-2.5 py-1 text-[10px] font-black text-[#35241A]"><Sparkles className="h-3 w-3" /> اختيارنا</span>}
-            {!product.isAvailable && <span className="rounded-full bg-[#17120F]/80 px-2.5 py-1 text-[10px] font-bold text-white">غير متوفر الآن</span>}
+            {!product.isAvailable && <span className="rounded-full bg-[#17120F]/80 px-2.5 py-1 text-[10px] font-bold text-white">مش متوفر هسا</span>}
           </div>
         </div>
         {product.isInitialPrice && <span className="absolute bottom-3 right-3 flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold text-[#C7652D] backdrop-blur-sm"><Tag className="h-3 w-3" /> سعر تقديري</span>}
@@ -95,7 +95,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
         </div>
         <div className="flex items-end justify-between gap-3 border-t border-[#35241A]/10 pt-4">
           <div><span className="block text-[10px] font-medium text-[#75675C]">يبدأ من</span><span className="text-xl sm:text-2xl font-black text-[#C7652D]">{minPrice}<small className="mr-1 text-xs text-[#75675C]">₪</small></span></div>
-          <button type="button" onClick={(event) => { event.stopPropagation(); onOpenDetails(product); }} disabled={!product.isAvailable} className="flex min-h-[44px] items-center gap-2 rounded-full bg-[#17120F] px-4 py-2.5 text-xs font-black text-white hover:bg-[#C7652D] active:scale-95 transition-all disabled:cursor-not-allowed disabled:bg-[#D9D0C7]"><ShoppingBag className="h-4 w-4" /> {product.isAvailable ? 'اختيار الحجم' : 'غير متوفر'}</button>
+          <button type="button" onClick={(event) => { event.stopPropagation(); onOpenDetails(product); }} disabled={!product.isAvailable} className="flex min-h-[44px] items-center gap-2 rounded-full bg-[#17120F] px-4 py-2.5 text-xs font-black text-white hover:bg-[#C7652D] active:scale-95 transition-all disabled:cursor-not-allowed disabled:bg-[#D9D0C7]"><ShoppingBag className="h-4 w-4" /> {product.isAvailable ? 'اختيار الحجم' : 'مش متوفر'}</button>
         </div>
       </div>
     </article>
