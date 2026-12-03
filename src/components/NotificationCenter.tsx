@@ -96,7 +96,7 @@ function orderToNotification(order: Order, readSet: Set<string>): NotificationIt
         id: notifId,
         kind: 'ready',
         title: `وصل الطلب وهو جاهز للاستلام • #${order.orderNumber}`,
-        message: `طلبك #${order.orderNumber} ساخن ومقرمش وجاهز للاستلام الآن من فرع رافدية!`,
+        message: `طلبك #${order.orderNumber} ساخن ومقرمش وجاهز للاستلام الآن من فرع رفيديا!`,
         timestamp: formatNotificationTime(order.createdAt),
         read: isRead,
         orderId: order.id,

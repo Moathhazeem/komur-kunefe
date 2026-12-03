@@ -348,7 +348,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                         </div>
                       </div>
                       <span className="text-xs text-[#75675C] bg-[#F5ECE0] px-3 py-1.5 rounded-xl border border-[rgba(53,36,26,0.1)] w-fit">
-                        فرع رافدية – نابلس
+                        فرع رفيديا – نابلس
                       </span>
                     </div>
 
@@ -424,7 +424,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                           className={inputClass}
                           value={settingsForm.branch}
                           onChange={(e) => setSettingsForm({ ...settingsForm, branch: e.target.value })}
-                          placeholder="شارع رافدية الرئيسي، بجانب مجمع الميدان، نابلس"
+                          placeholder="شارع رفيديا الرئيسي، بجانب مجمع الميدان، نابلس"
                         />
                         <span className="mt-1 block text-[11px] text-[#8C7D72]">عنوان استلام الطلبات والتوجيه للزبائن.</span>
                       </div>
@@ -511,7 +511,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                       </div>
                       <h3 className="mt-4 text-base font-black text-[#211814]">إدارة المنيو والأسعار</h3>
                       <p className="mt-1 text-xs text-[#75675C] leading-relaxed">
-                        تعديل أسعار الكنافة، إضافة أحجام جديدة، تفعيل أو إيقاف توفر الأصناف في رافدية.
+                        تعديل أسعار الكنافة، إضافة أحجام جديدة، تفعيل أو إيقاف توفر الأصناف في رفيديا.
                       </p>
                     </div>
                     <div className="mt-4 flex items-center justify-between border-t border-[rgba(53,36,26,0.1)] pt-3 text-xs font-bold text-[#C7652D]">
@@ -535,7 +535,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                       </div>
                       <h3 className="mt-4 text-base font-black text-[#211814]">لوحة التحليلات الذكية والتقارير</h3>
                       <p className="mt-1 text-xs text-[#75675C] leading-relaxed">
-                        متابعة المبيعات اليومية، أوقات الذروة في رافدية، وتحليل الأصناف الأكثر طلباً ومصادر الزبائن.
+                        متابعة المبيعات اليومية، أوقات الذروة في رفيديا، وتحليل الأصناف الأكثر طلباً ومصادر الزبائن.
                       </p>
                     </div>
                     <div className="mt-4 flex items-center justify-between border-t border-[rgba(53,36,26,0.1)] pt-3 text-xs font-bold text-[#C7652D]">
@@ -632,7 +632,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                   <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[rgba(53,36,26,0.1)] pb-5">
                     <div>
                       <h3 className="text-lg font-black text-[#211814]">معاينة واجهة أعضاء الفريق والورديات</h3>
-                      <p className="mt-1 text-xs text-[#75675C]">هيكل الصلاحيات المقترح لطاقم متجر كُومُر في رافدية.</p>
+                      <p className="mt-1 text-xs text-[#75675C]">هيكل الصلاحيات المقترح لطاقم متجر كُومُر في رفيديا.</p>
                     </div>
 
                     {/* Disabled action button with note */}

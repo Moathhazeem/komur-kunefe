@@ -36,10 +36,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({ settings, onNavigate }
               <h3 className="text-base font-bold text-slate-900 font-heading">عنوان المحل</h3>
             </div>
             <p className="text-sm text-slate-600 leading-relaxed">
-              {settings?.branch || 'رافدية - الشارع الرئيسي، نابلس، فلسطين'}
+              {settings?.branch || 'رفيديا - الشارع الرئيسي، نابلس، فلسطين'}
             </p>
             <span className="text-xs text-slate-400 block">
-              بجانب المحلات التجارية الرئيسية والمطاعم في رافدية.
+              بجانب المحلات التجارية الرئيسية والمطاعم في رفيديا.
             </span>
           </div>
 
@@ -135,7 +135,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ settings, onNavigate }
           {/* Embedded Google Map Iframe */}
           <div className="aspect-16/10 rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 relative">
             <iframe
-              title="موقع كُومُر كُونافيه في رافدية - نابلس"
+              title="موقع كُومُر كُونافيه في رفيديا - نابلس"
               width="100%"
               height="100%"
               style={{ border: 0 }}

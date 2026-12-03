@@ -21,7 +21,7 @@ export const StoryPage: React.FC<StoryPageProps> = ({ settings, onNavigate }) =>
           حكاية كُومُر كُونافيه — كنافة على الفحم
         </h1>
         <p className="text-sm sm:text-base text-slate-500">
-          قصة شغف عائلي بإحياء الطريقة الكلاسيكية العريقة في قلب رافدية
+          قصة شغف عائلي بإحياء الطريقة الكلاسيكية العريقة في قلب رفيديا
         </p>
       </div>
 
@@ -42,7 +42,7 @@ export const StoryPage: React.FC<StoryPageProps> = ({ settings, onNavigate }) =>
           </p>
 
           <p>
-            في مدينة نابلس عاصمة الحلويات الشرقية، توارثت العائلة أسرار صناعة الكنافة النابلسية أباً عن جد. وحين قررنا افتتاح فرعنا في <strong>شارع رافدية الرئيسي</strong>، اتخذنا قراراً حاسماً: لن نعتمد على أفران الغاز السريعة التجارية، بل سنصنع كل صنف وكل سدر بالطريقة البطيئة الأصيلة على جمر الفحم الطبيعي المشتعل بحرارة متوازنة.
+            في مدينة نابلس عاصمة الحلويات الشرقية، توارثت العائلة أسرار صناعة الكنافة النابلسية أباً عن جد. وحين قررنا افتتاح فرعنا في <strong>شارع رفيديا الرئيسي</strong>، اتخذنا قراراً حاسماً: لن نعتمد على أفران الغاز السريعة التجارية، بل سنصنع كل صنف وكل سدر بالطريقة البطيئة الأصيلة على جمر الفحم الطبيعي المشتعل بحرارة متوازنة.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4">
@@ -78,7 +78,7 @@ export const StoryPage: React.FC<StoryPageProps> = ({ settings, onNavigate }) =>
           </div>
 
           <p className="pt-2">
-            واليوم، أصبح محل كُومُر كُونافيه في رافدية محطة لعشاق الكنافة الأصلية الباحثين عن الطعم الحقيقي دون تصنّع، إلى جانب ابتكاراتنا المحبوبة مثل <strong>كنافة النوتيلا على الفحم</strong> و<strong>نواشف العيد الموسمية</strong> المصنوعة بالسمن البلدي الصافي.
+            واليوم، أصبح محل كُومُر كُونافيه في رفيديا محطة لعشاق الكنافة الأصلية الباحثين عن الطعم الحقيقي دون تصنّع، إلى جانب ابتكاراتنا المحبوبة مثل <strong>كنافة النوتيلا على الفحم</strong> و<strong>نواشف العيد الموسمية</strong> المصنوعة بالسمن البلدي الصافي.
           </p>
         </div>
 
@@ -86,7 +86,7 @@ export const StoryPage: React.FC<StoryPageProps> = ({ settings, onNavigate }) =>
         <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-xs text-orange-600 font-bold">
             <MapPin className="w-4 h-4 text-orange-500" />
-            <span>رافِدية - الشارع الرئيسي، نابلس، فلسطين</span>
+            <span>رفيديا - الشارع الرئيسي، نابلس، فلسطين</span>
           </div>
 
           <button

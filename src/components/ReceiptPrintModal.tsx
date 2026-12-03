@@ -86,7 +86,7 @@ export const ReceiptPrintModal: React.FC<ReceiptPrintModalProps> = ({ order, set
             <div>
               <p className="text-xs font-bold uppercase tracking-[.18em] text-orange-700">فاتورة تجارية</p>
               <h1 className="mt-2 text-3xl font-black tracking-tight">{settings?.storeName || 'Kömür Künefe — كنافة على الفحم'}</h1>
-              <p className="mt-2 text-sm text-slate-600">{settings?.branch || 'رافِدية - الشارع الرئيسي، نابلس'}</p>
+              <p className="mt-2 text-sm text-slate-600">{settings?.branch || 'رفيديا - الشارع الرئيسي، نابلس'}</p>
               <p className="text-sm text-slate-600">هاتف / واتساب: <span dir="ltr" className="inline-block">{settings?.phone || '+970 562 606 061'}</span></p>
               <p className="text-sm text-slate-600">الرقم الضريبي / VAT: {settings?.taxNumber || 'غير مسجل'}</p>
             </div>

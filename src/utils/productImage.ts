@@ -5,6 +5,7 @@ const localFoodPhotoPrefixes = [
   '/هاكثون سلوك المشتري/',
   '/media/menu-art/',
   '/media/product-photos/',
+  '/media/kunafa-pistachio-hero.webp',
 ];
 
 const BURGER_PHOTO_ENCODED = encodeURIComponent('هاي بدل البرغر.jpeg');

@@ -221,6 +221,7 @@ async function startServer() {
           price: Number(variant.price),
           quantity,
           category: product.category,
+          image: product.image,
         };
       });
       const orderFulfillment = fulfillment === 'delivery' ? 'delivery' : 'pickup';
@@ -276,10 +277,17 @@ async function startServer() {
       if (couponCode && !coupon) return res.status(400).json({ success: false, error: 'الكوبون غير صالح أو منتهي الصلاحية' });
       const discountAmount = coupon ? Math.round(subtotal * coupon.discountPercent) / 100 : 0;
       const trackingToken = randomBytes(32).toString('base64url');
+      const normalizedItems = items.map((item: any) => {
+        const catalogProduct = db.getProductById(String(item.productId || ''));
+        return {
+          ...item,
+          image: catalogProduct?.image || item.image,
+        };
+      });
       const newOrder = db.addOrder({
         customerName,
         customerPhone,
-        items,
+        items: normalizedItems,
         subtotal,
         discountAmount,
         couponCode: coupon?.couponCode,
@@ -614,7 +622,7 @@ async function startServer() {
       const restaurant_info = {
         name: settings.storeName || 'Kömür Künefe — كنافة ع الفحم',
         tagline: settings.tagline || 'المذاق النابلسي الأصيل على جمر الفحم الطبيعي',
-        branch: settings.branch || 'رافدية – الشارع الرئيسي، نابلس، فلسطين',
+        branch: settings.branch || 'رفيديا – الشارع الرئيسي، نابلس، فلسطين',
         hours: settings.hours || 'يوميًا: 2:00 ظهرًا – 12:00 منتصف الليل (وفي العطل والمناسبات حتى 1:00 بعد منتصف الليل)',
         contact: {
           phone: settings.phone || '+970 562 606 061',
@@ -709,7 +717,7 @@ async function startServer() {
     if (username === 'staff' && password === 'staff123') {
       return res.json({
         success: true,
-        user: { username: 'staff', role: 'staff', name: 'طاقم العمل - رافدية' },
+        user: { username: 'staff', role: 'staff', name: 'طاقم العمل - رفيديا' },
         token: 'token-staff-komur-331'
       });
     }

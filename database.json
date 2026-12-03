@@ -460,9 +460,7 @@
       "description": "",
       "basePrice": 13,
       "isInitialPrice": false,
-      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/K%C3%BCnefe_Pistachio.JPG/1280px-K%C3%BCnefe_Pistachio.JPG",
-      "imageCredit": "Benreis — CC BY 3.0",
-      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:K%C3%BCnefe_Pistachio.JPG",
+      "image": "/media/kunafa-pistachio-hero.webp",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -575,9 +573,7 @@
       "description": "",
       "basePrice": 12,
       "isInitialPrice": false,
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/K%C3%BCnefe_-_pistachio.jpg/1280px-K%C3%BCnefe_-_pistachio.jpg",
-      "imageCredit": "E4024 — CC BY-SA 4.0",
-      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:K%C3%BCnefe_-_pistachio.jpg",
+      "image": "/media/menu-art/cream-kunafa-hero.webp",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -980,9 +976,7 @@
       "description": "",
       "basePrice": 36,
       "isInitialPrice": false,
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/K%C3%BCnefe_-_pistachio.jpg/1280px-K%C3%BCnefe_-_pistachio.jpg",
-      "imageCredit": "E4024 — CC BY-SA 4.0",
-      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:K%C3%BCnefe_-_pistachio.jpg",
+      "image": "/media/menu-art/burma-rolls-hero.webp",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -2856,7 +2850,7 @@
       "id": "rev-2",
       "customerName": "ميساء عودة",
       "rating": 5,
-      "comment": "إسطنبولية بالشوكولاتة بتجنن، مقرمشة ومش مشبعة قطر كثير، متوازنة جدًا. بنصح الكل يجربها في رافدية.",
+      "comment": "إسطنبولية بالشوكولاتة بتجنن، مقرمشة ومش مشبعة قطر كثير، متوازنة جدًا. بنصح الكل يجربها في رفيديا.",
       "isApproved": true,
       "isDemo": true,
       "createdAt": "2026-10-27T18:15:00.000Z"
@@ -2966,8 +2960,8 @@
     "instagramUrl": "https://www.instagram.com/komurkunefe",
     "logoUrl": "",
     "announcementBanner": "المنيو صار جاهز!  اكتشفوا أشهى أصناف الكنافة والإسطنبولية على الفحم، وزيدوا متعتكم بإضافة بوظة لأي صنف بـ 3 شواكل فقط!  الطعم أحلى مع البوظة!",
-    "ourStory": "بدأت قصة \"كُومُر كُونافيه\" من إيماننا بأن سر الكنافة النابلسية الحقيقي لا يكتمل إلا مع حرارة جمر الفحم الهادئة. نستخدم أجود أنواع الجبنة البلدية النابلسية الطازجة مع السمن الأصيل، ونخبز كل صحن وسدر على الفحم لنوفر نكهة مدخنة خفيفة وقرمشة ذهبية لا تنسى. زورونا في رافدية لتتذوقوا الفرق بأنفسكم!",
+    "ourStory": "بدأت قصة \"كُومُر كُونافيه\" من إيماننا بأن سر الكنافة النابلسية الحقيقي لا يكتمل إلا مع حرارة جمر الفحم الهادئة. نستخدم أجود أنواع الجبنة البلدية النابلسية الطازجة مع السمن الأصيل، ونخبز كل صحن وسدر على الفحم لنوفر نكهة مدخنة خفيفة وقرمشة ذهبية لا تنسى. زورونا في رفيديا لتتذوقوا الفرق بأنفسكم!",
     "isStoryDraft": true,
-    "healthySyrupNote": "يوجد لدينا أصناف صحية، ويمكن استبدال القطر العادي بقطر صحي بأحجام متعددة وأسعار تبدأ من 2 شيكل."
+    "healthySyrupNote": "تتوفر لدينا أصناف صحية، ويمكن استبدال القطر العادي بقطر صحي بأحجام متعددة وبأسعار تبدأ من 2 شيكل."
   }
 }

@@ -1,14 +1,17 @@
 import React, { useState } from 'react';
 import { Search, Clock, Flame, MessageCircle } from 'lucide-react';
-import { Order, StoreSettings } from '../types';
+import { Order, Product, StoreSettings } from '../types';
 import { api } from '../services/api';
+import { MenuProductThumbnail } from '../components/MenuProductThumbnail';
+import { resolveOrderItemImage } from '../utils/menuArtwork';
 
 interface OrderTrackingPageProps {
+  products?: Product[];
   settings: StoreSettings | null;
   onNavigate: (tab: string) => void;
 }
 
-export const OrderTrackingPage: React.FC<OrderTrackingPageProps> = ({ settings }) => {
+export const OrderTrackingPage: React.FC<OrderTrackingPageProps> = ({ products, settings }) => {
   const isAdmin = !!api.getAdminToken();
   const [orderQuery, setOrderQuery] = useState(() => new URLSearchParams(window.location.search).get('order')?.trim() || '');
   const [openedFromNotification, setOpenedFromNotification] = useState(() => {
@@ -107,7 +110,7 @@ export const OrderTrackingPage: React.FC<OrderTrackingPageProps> = ({ settings }
     switch (status) {
       case 'new': return 'جديد - تم استلام الطلب وتأكيده';
       case 'preparing': return 'قيد التحضير - الكنافة تخبز الآن على جمر الفحم';
-      case 'ready': return 'جاهز للاستلام - تفضل لفرع رافدية لاستلام طلبك ساخناً!';
+      case 'ready': return 'جاهز للاستلام - تفضل لفرع رفيديا لاستلام طلبك ساخناً!';
       case 'completed': return 'تم التسليم - صحتين وألف عافية';
       case 'cancelled': return 'تم الإلغاء';
     }
@@ -174,7 +177,7 @@ export const OrderTrackingPage: React.FC<OrderTrackingPageProps> = ({ settings }
             className="inline-flex min-h-[44px] items-center gap-2 text-xs font-bold text-emerald-600 pt-2 hover:underline"
           >
             <MessageCircle className="w-4 h-4" />
-            <span>الاستفسار عبر واتساب رافدية</span>
+            <span>الاستفسار عبر واتساب رفيديا</span>
           </a>
         </div>
       )}
@@ -241,17 +244,25 @@ export const OrderTrackingPage: React.FC<OrderTrackingPageProps> = ({ settings }
             <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 space-y-1.5">
               <span className="text-slate-400 block">مكان الاستلام:</span>
               <span className="font-bold text-slate-900 block">محل كُومُر كُونافيه</span>
-              <span className="text-slate-600 block">{settings?.branch || 'رافدية - الشارع الرئيسي، نابلس، فلسطين'}</span>
+              <span className="text-slate-600 block">{settings?.branch || 'رفيديا - الشارع الرئيسي، نابلس، فلسطين'}</span>
               <span className="text-orange-600 font-bold block pt-1">موعد الاستلام المطلوب: {order.pickupTime}</span>
             </div>
 
             <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 space-y-1.5">
               <span className="text-slate-400 block">الأصناف المطلوبة:</span>
-              <div className="space-y-1 pt-1">
+              <div className="space-y-2 pt-1">
                 {order.items.map((it, idx) => (
-                  <div key={idx} className="flex justify-between text-slate-800">
-                    <span>{it.name} ({it.variantName}) × {it.quantity}</span>
-                    <span className="font-bold text-orange-600">{it.price * it.quantity} ₪</span>
+                  <div key={idx} className="flex items-center justify-between gap-2.5 text-slate-800">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <MenuProductThumbnail
+                        src={resolveOrderItemImage(it, products)}
+                        alt={it.name}
+                        isHealthySyrup={it.productId === 'healthy-syrup'}
+                        className="h-9 w-9 shrink-0 rounded-lg border border-[#35241A]/10 bg-[#F0E8DC]"
+                      />
+                      <span className="truncate">{it.name} ({it.variantName}) × {it.quantity}</span>
+                    </div>
+                    <span className="font-bold text-orange-600 shrink-0">{it.price * it.quantity} ₪</span>
                   </div>
                 ))}
               </div>

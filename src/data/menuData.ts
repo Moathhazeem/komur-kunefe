@@ -7,22 +7,11 @@ const iceCream = [{ name: 'إضافة بوظة', price: 4 }];
 const sauces = ['نوتيلا', 'لوتس', 'زبدة الفستق', 'شوكولاته بيضاء'].map((name) => ({ name, price: 4 }));
 
 const images = {
-  kunefePistachio: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/K%C3%BCnefe_Pistachio.JPG/1280px-K%C3%BCnefe_Pistachio.JPG',
-  nabulsiKnafeh: 'https://img-global.cpcdn.com/recipes/276d7237ed1de5a8/680x781cq80/%D8%A7%D9%84%D8%B5%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9-%D9%84%D9%88%D8%B5%D9%81%D8%A9%D9%83%D9%86%D8%A7%D9%81%D8%A9-%D9%86%D8%A7%D8%A8%D9%84%D8%B3%D9%8A%D8%A9-%D9%86%D8%A7%D8%B9%D9%85%D8%A9.jpg',
-  kunefeAshta: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/K%C3%BCnefe_-_pistachio.jpg/1280px-K%C3%BCnefe_-_pistachio.jpg',
-  burgerKunafa: 'https://img.ananinja.com/media/ninja-catalog-42/restaurants/shuqkz9369sm88dixqaq86ux48ls/69918cd794c5410346ece04f.jpg?q=75&w=1080',
-  chocolateKunefe: 'https://static.wixstatic.com/media/99649a_3ae3c95ff023440b84fd5ed1c7bfd877~mv2.jpg/v1/fill/w_980%2Ch_667%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_auto/99649a_3ae3c95ff023440b84fd5ed1c7bfd877~mv2.jpg',
   feteer: 'https://sceneeats.com/Content/Admin/Uploads/Articles/ArticleImages/4c8499ea-1027-4753-805e-344007eb5920.jpg',
   baklavaIceCream: 'https://d1w7312wesee68.cloudfront.net/zs8MP5aUHuJ4BTNjjlx5AIX_aRZPuBvx_oX_LPcoW0M/resize%3Afit%3A720%3A720/plain/s3%3A/toasttab/restaurants/restaurant-206988000000000000/menu/images/item-c9b0020c-30fe-457d-a053-f8a8d4b53546.jpg',
   bormaPistachio: 'https://sweetsjerusalem.com/cdn/shop/files/DSC03682.jpg?v=1745324737&width=1946',
-  creamRolls: 'https://www.zamanalwsl.net/CustomImage/get/700/500/365-fe1a53fb0c.jpg',
-  creamFingers: 'https://img.ananinja.com/media/ninja-catalog-42/restaurants/4zlelh8lj2pvnw6ttwh3l51nvbq1/3333881.jpg?q=75&w=1080',
   burmaCream: 'https://media.zid.store/thumbs/909c78da-e62f-4a46-9c02-d266b83c09f3/054e3ba7-c1a1-4fb1-ba88-b1be64dcc91d-thumbnail-770x770-70.jpg',
   cheeseKunafa: 'https://images.deliveryhero.io/image/menu-import-gateway-prd/regions/ME/chains/HS-HMF/56cf4da9599c6835fd40f5514d0089aa.jpg?quality=75&webp=true&width=1440',
-  khodood: 'https://www.her-news.com/Upload/libfiles/14/8/650.jpg',
-  madlouqa: 'https://www.jabri.com.jo/sites/default/files/madlooa_2.jpg',
-  birdNest: 'https://cdn.salla.sa/ZwNrO/HoDSVP6l0p2E8Z8mTCfpRO6ATEXoVorx53LxVndt.jpg',
-  halawetJibn: 'https://cdn.tasteatlas.com/images/dishes/a1008d8c9b664b20a8fddda74ef7093c.jpg?h=560&w=1920',
   pistachioBurma: 'https://static.wixstatic.com/media/d21864_408b6b37d6a049008fd3b5d02ba37f60~mv2.jpg/v1/fill/w_480%2Ch_534%2Cal_c%2Cq_80%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/d21864_408b6b37d6a049008fd3b5d02ba37f60~mv2.jpg',
   trilece: 'https://www.ismailkaratas.com.tr/img/yenitarif/2285/trelice.jpg',
   feteerMilk: 'https://www.eldahan.com/foods/Milk_Cr%C3%A8me_Feteer.jpg',
@@ -34,7 +23,6 @@ const images = {
   cola: '/coca-cola.jpg',
   soda: 'https://www.ready2drink.de/cdn/shop/products/10227_r2d_Schweppes_SodaWater_1A_1080x1080px_230321_720x.png?v=1679399038',
   sprite: 'https://clickandcollect.scandipark.dk/media/image/product/9712/lg/sprite-05l-plus-pant.jpg',
-  assortedSweets: 'https://images.deliveryhero.io/image/menu-import-gateway-prd/regions/ME/chains/HS-HMF/56cf4da9599c6835fd40f5514d0089aa.jpg?quality=75&webp=true&width=1440',
   healthySyrup: 'https://herbal-dynasty.com/5697-large_default/%D8%AC%D9%88%D8%B3%D9%88%D9%8A%D8%AA-%D9%82%D8%B7%D8%B1-%D9%84%D9%84%D8%AD%D9%84%D9%88%D9%8A%D8%A7%D8%AA-%D8%AF%D9%88%D9%86-%D8%B3%D9%83%D8%B1-500-%D9%85%D9%84.webp',
 };
 
@@ -45,13 +33,13 @@ const productImages: Record<string, string> = {
   'كنافة اسطنبولية فستق أكسترا': hackathonPhoto('هاي بدل كنافة اسطنبولية فستق اكسترا.jpeg'),
   'كنافة نابلسية ناعمة': hackathonPhoto('هاي بدل كنافة ناعمة.jpeg'),
   'كنافة اسطنبولية محيرة': hackathonPhoto('هاي بدل كنافة اسطنبولية محيرة.jpeg'),
-  'اسطنبولية بحشوة الجبن والفستق الحلبي': images.kunefePistachio,
-  'اسطنبولية بالقشطة': images.kunefeAshta,
+  'اسطنبولية بحشوة الجبن والفستق الحلبي': '/media/kunafa-pistachio-hero.webp',
+  'اسطنبولية بالقشطة': '/media/menu-art/cream-kunafa-hero.webp',
   'كنافة برغر': hackathonPhoto('هاي بدل البرغر.jpeg'),
   'كنافة اسطنبولية بالشوكولاته': hackathonPhoto('هاي بدل كنافة اسطنبولية بالشكولاتة.jpeg'),
   'فطير السلطان': hackathonPhoto('هاي بدل فطير السلطان.jpeg'),
   'بقلاوة بالبوظة': images.baklavaIceCream,
-  'كنافة برمة بالجبنة': images.kunefeAshta,
+  'كنافة برمة بالجبنة': '/media/menu-art/burma-rolls-hero.webp',
   'بصله فستق': images.bormaPistachio,
   'بين نارين': images.cheeseKunafa,
   'خدود': hackathonPhoto('عندي هدول التنتين بدل الخدود لانو يلي حاطتها غلط.jpeg'),
@@ -74,20 +62,16 @@ const productImages: Record<string, string> = {
   'سبرايت': images.sprite,
 };
 
-const imageFields = (name: string, fallback: string) => {
-  const image = productImages[name] ?? fallback;
-  const isPistachioKunefe = image === images.kunefePistachio;
-  const isKaymakKunefe = image === images.kunefeAshta;
+const imageFields = (name: string) => {
+  const image = productImages[name] ?? '';
   const isLocalCola = image === images.cola;
-  const isLocalFoodPhoto = image.startsWith('/هاكثون%20سلوك%20المشتري/') || image.startsWith('/media/menu-art/') || image.startsWith('/media/product-photos/');
+  const isLocalAsset = !image || image.startsWith('/هاكثون%20سلوك%20المشتري/') || image.startsWith('/media/');
   return {
     image,
-    imageCredit: isLocalFoodPhoto ? undefined : isPistachioKunefe ? 'Benreis — CC BY 3.0'
-      : isKaymakKunefe ? 'E4024 — CC BY-SA 4.0'
+    imageCredit: isLocalAsset ? undefined
       : isLocalCola ? 'Ossewa — CC BY-SA 4.0'
       : `Image source: ${new URL(image).hostname}`,
-    imageCreditUrl: isLocalFoodPhoto ? undefined : isPistachioKunefe ? 'https://commons.wikimedia.org/wiki/File:K%C3%BCnefe_Pistachio.JPG'
-      : isKaymakKunefe ? 'https://commons.wikimedia.org/wiki/File:K%C3%BCnefe_-_pistachio.jpg'
+    imageCreditUrl: isLocalAsset ? undefined
       : isLocalCola ? 'https://commons.wikimedia.org/wiki/File:Coca-Cola_330ml_can.jpg'
       : image,
   };
@@ -128,13 +112,13 @@ export const OFFICIAL_PRODUCTS: Product[] = [
     }));
     return {
       id: `menu-${index + 1}`, name, category, description: '', basePrice: variants[0].price,
-      isInitialPrice: false, ...imageFields(name, images.nabulsiKnafeh), isAvailable: true, featured: false, variants, addOns,
+      isInitialPrice: false, ...imageFields(name), isAvailable: true, featured: false, variants, addOns,
       addOnGroups: name === 'قطر صحي' ? [] : [healthySyrupAddOnGroup],
     };
   }),
   ...fixed.map(([name, price, category]: any, index) => ({
     id: `menu-fixed-${index + 1}`, name, category, description: '', basePrice: price,
-    isInitialPrice: false, ...imageFields(name, images.assortedSweets), isAvailable: true, featured: false,
+    isInitialPrice: false, ...imageFields(name), isAvailable: true, featured: false,
     variants: [{ id: `menu-fixed-${index + 1}-single`, name: 'حجم واحد', price, dineInPrice: price, isDefault: true }],
     addOnGroups: [healthySyrupAddOnGroup],
   })),

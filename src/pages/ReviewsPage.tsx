@@ -72,7 +72,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ reviews, onRefreshRevi
               شاركنا تجربتك ورأيك
             </h3>
             <p className="text-xs text-slate-500">
-              جربت الكنافة ع الفحم في رافدية؟ اكتب رأيك وشارك محبي الكنافة انطباعك
+              جربت الكنافة ع الفحم في رفيديا؟ اكتب رأيك وشارك محبي الكنافة انطباعك
             </p>
           </div>
         </div>
@@ -132,7 +132,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ reviews, onRefreshRevi
                 <textarea
                   required
                   rows={3}
-                  placeholder="كيف كانت قرمشة الكنافة ع الفحم ومطة الجبنة؟ وسرعة استلام الطلب في رافدية؟"
+                  placeholder="كيف كانت قرمشة الكنافة ع الفحم ومطة الجبنة؟ وسرعة استلام الطلب في رفيديا؟"
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                   className="w-full min-h-[80px] bg-white border border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-100 rounded-xl px-3.5 py-2.5 text-slate-800 placeholder-slate-400 focus:outline-none transition-all text-sm"

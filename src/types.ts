@@ -52,6 +52,7 @@ export interface OrderItem {
   price: number;
   quantity: number;
   category?: string;
+  image?: string;
 }
 
 export interface Order {

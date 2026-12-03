@@ -21,6 +21,8 @@ import {
   addReview as saveNewReview,
   calculateProductRating,
 } from '../utils/reviewsStorage';
+import { getMenuArtwork } from '../utils/menuArtwork';
+import { productImageFitClass } from '../utils/productImage';
 
 export interface ProductDetailsModalProps {
   product: Product | null;
@@ -38,7 +40,7 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
   const [selectedVariant, setSelectedVariant] = useState<ProductVariant | null>(null);
   const [quantity, setQuantity] = useState<number>(1);
   const [justAdded, setJustAdded] = useState<boolean>(false);
-  const [imageError, setImageError] = useState<boolean>(false);
+  const [failedSources, setFailedSources] = useState<string[]>([]);
   const [showShareToast, setShowShareToast] = useState<boolean>(false);
   const [reviews, setReviews] = useState<Review[]>([]);
 
@@ -55,7 +57,7 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
       setSelectedVariant(defaultVariant);
       setQuantity(1);
       setJustAdded(false);
-      setImageError(false);
+      setFailedSources([]);
       // Fetch reviews for this product
       setReviews(getReviewsByProductId(product.id));
     }
@@ -97,6 +99,10 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
   if (!isOpen || !product) {
     return null;
   }
+
+  const artwork = getMenuArtwork(product, 'hero');
+  const displayImage = failedSources.includes(artwork.src) ? product.image : artwork.src;
+  const hasUsableImage = !!displayImage && !failedSources.includes(displayImage);
 
   const currentVariant =
     selectedVariant ||
@@ -191,12 +197,12 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
         {/* 1. Hero Media Column (Right in RTL desktop, Top on mobile) */}
         <div className="relative w-full md:w-5/12 lg:w-1/2 h-44 sm:h-60 md:h-full bg-stone-900 shrink-0 overflow-hidden flex flex-col justify-between">
           {/* Main Product Image */}
-          {product.image && !imageError ? (
+          {hasUsableImage ? (
             <img
-              src={product.image}
+              src={displayImage}
               alt={product.name}
-              className="absolute inset-0 w-full h-full object-cover"
-              onError={() => setImageError(true)}
+              className={`absolute inset-0 w-full h-full ${productImageFitClass(displayImage)}`}
+              onError={() => setFailedSources((prev) => (prev.includes(displayImage) ? prev : [...prev, displayImage]))}
             />
           ) : (
             <div className="absolute inset-0 w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#DD6B20]/15 via-stone-900 to-black text-center p-6">
@@ -258,7 +264,7 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
               </span>
               <span className="flex items-center gap-1">
                 <MapPin className="w-3.5 h-3.5 text-amber-400" />
-                <span>فرع رافدية</span>
+                <span>فرع رفيديا</span>
               </span>
             </div>
           </div>

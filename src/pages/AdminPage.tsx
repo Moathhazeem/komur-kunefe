@@ -453,7 +453,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
               لوحة تحكم كُومُر كُونافيه
             </h1>
             <p className="text-xs text-slate-500">
-              دخول صاحب المحل وطاقم العمل في رافدية
+              دخول صاحب المحل وطاقم العمل في رفيديا
             </p>
           </div>
 
@@ -539,7 +539,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
               </span>
             </div>
             <p className="text-xs text-slate-500">
-              مرحباً {session.name} ({session.role === 'owner' ? 'صلاحيات المالك الكاملة' : 'طاقم العمل'}) | إدارة فرع رافدية – نابلس
+              مرحباً {session.name} ({session.role === 'owner' ? 'صلاحيات المالك الكاملة' : 'طاقم العمل'}) | إدارة فرع رفيديا – نابلس
             </p>
           </div>
         </div>
@@ -1381,7 +1381,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
               {[
                 'ما أقل منتج مبيعاً هذا الشهر، وما نصيحتك لتحسين مبيعاته؟',
                 'ما أكثر منتج مبيعاً في المحل؟',
-                'متى ساعات الذروة في رافدية وكيف أستعد لها؟',
+                'متى ساعات الذروة في رفيديا وكيف أستعد لها؟',
                 'ما مستوى اهتمام الزبائن بالتوصيل، وما المناطق الأكثر طلباً؟',
                 'كيف أرفع مبيعات نواشف العيد والمشروبات؟',
               ].map((chip, idx) => (
@@ -1487,7 +1487,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
 
           <div className="bg-white border border-amber-100 rounded-3xl p-6 sm:p-8 space-y-6 shadow-md">
             <h2 className="text-xl font-bold text-slate-700 font-heading border-b border-slate-100 pb-3">
-              إعدادات المحل والهوية (فرع رافدية - نابلس)
+              إعدادات المحل والهوية (فرع رفيديا - نابلس)
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">

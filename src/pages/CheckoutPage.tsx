@@ -1,13 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { ShoppingBag, ArrowLeft, Trash2, Plus, Minus, MapPin, CheckCircle2, MessageCircle, Printer, User } from 'lucide-react';
-import { CartItem, Order, Offer, StoreSettings } from '../types';
+import { CartItem, Order, Offer, Product, StoreSettings } from '../types';
 import { api } from '../services/api';
 import { PaymentModal, PaymentResult } from '../components/PaymentModal';
 import { ReceiptPrintModal } from '../components/ReceiptPrintModal';
+import { MenuProductThumbnail } from '../components/MenuProductThumbnail';
+import { resolveMenuProductImage, resolveOrderItemImage } from '../utils/menuArtwork';
 import { useAuth } from '../contexts/AuthContext';
 
 interface CheckoutPageProps {
   cart: CartItem[];
+  products?: Product[];
   settings: StoreSettings | null;
   onUpdateQuantity: (index: number, quantity: number) => void;
   onRemoveItem: (index: number) => void;
@@ -17,6 +20,7 @@ interface CheckoutPageProps {
 
 export const CheckoutPage: React.FC<CheckoutPageProps> = ({
   cart,
+  products,
   settings,
   onUpdateQuantity,
   onRemoveItem,
@@ -104,6 +108,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
           variantName: i.variant.name,
           price: i.variant.price,
           quantity: i.quantity,
+          image: resolveMenuProductImage(i.product, products),
         })),
         total,
         subtotal,
@@ -139,7 +144,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
       `*المجموع النهائي:* ${ord.total} شيكل`,
       `*طريقة الدفع:* عند استلام الطلب`,
       ord.notes ? `*ملاحظات:* ${ord.notes}` : '',
-      ord.fulfillment === 'delivery' ? `*عنوان التوصيل:* ${ord.deliveryAddress || ''} · رسوم التوصيل: ${ord.deliveryFee || 0} شيكل` : `\nاستلام من فرع رافدية - الشارع الرئيسي، نابلس`,
+      ord.fulfillment === 'delivery' ? `*عنوان التوصيل:* ${ord.deliveryAddress || ''} · رسوم التوصيل: ${ord.deliveryFee || 0} شيكل` : `\nاستلام من فرع رفيديا - الشارع الرئيسي، نابلس`,
     ].filter(Boolean);
 
     return `https://wa.me/${settings?.whatsapp || '970562606061'}?text=${encodeURIComponent(lines.join('\n'))}`;
@@ -215,8 +220,8 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
             <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 space-y-1.5">
               <span className="text-slate-400 block">طريقة الاستلام:</span>
-              <span className="font-bold text-slate-900 text-sm block">{placedOrder.fulfillment === 'delivery' ? 'توصيل' : 'استلام من المحل (فرع رافدية)'}</span>
-              {placedOrder.fulfillment === 'delivery' ? <span className="text-slate-600 block">العنوان: {placedOrder.deliveryAddress}</span> : <span className="text-slate-600 block">{settings?.branch || 'رافدية - الشارع الرئيسي، نابلس، فلسطين'}</span>}
+              <span className="font-bold text-slate-900 text-sm block">{placedOrder.fulfillment === 'delivery' ? 'توصيل' : 'استلام من المحل (فرع رفيديا)'}</span>
+              {placedOrder.fulfillment === 'delivery' ? <span className="text-slate-600 block">العنوان: {placedOrder.deliveryAddress}</span> : <span className="text-slate-600 block">{settings?.branch || 'رفيديا - الشارع الرئيسي، نابلس، فلسطين'}</span>}
               <span className="text-orange-600 font-bold block pt-1">موعد الطلب: {placedOrder.pickupTime}</span>
             </div>
 
@@ -227,6 +232,30 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                 طريقة الدفع: الدفع عند استلام الطلب
               </span>
               <span className="text-emerald-700 font-bold block pt-1">الاسم: {placedOrder.customerName} ({placedOrder.customerPhone})</span>
+            </div>
+          </div>
+
+          {/* Ordered Items Summary */}
+          <div className="bg-white p-4 rounded-xl border border-[#35241A]/10 space-y-2.5 text-xs">
+            <span className="text-slate-500 font-bold block">الأصناف المطلوبة ({placedOrder.items.length}):</span>
+            <div className="divide-y divide-slate-100">
+              {placedOrder.items.map((item, idx) => (
+                <div key={`${item.productId}-${item.variantId}-${idx}`} className="py-2 first:pt-0 last:pb-0 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <MenuProductThumbnail
+                      src={resolveOrderItemImage(item, products)}
+                      alt={item.name}
+                      isHealthySyrup={item.productId === 'healthy-syrup'}
+                      className="h-11 w-11 shrink-0 rounded-xl border border-[#35241A]/10 bg-[#F0E8DC]"
+                    />
+                    <div className="min-w-0">
+                      <span className="font-bold text-slate-900 block truncate">{item.name}</span>
+                      <span className="text-[11px] text-slate-500 block">{item.variantName} × {item.quantity}</span>
+                    </div>
+                  </div>
+                  <span className="font-bold text-orange-600 shrink-0">{item.price * item.quantity} ₪</span>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -308,7 +337,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
             سلة الطلب والدفع
           </h1>
           <p className="text-xs sm:text-sm text-slate-500">
-            طريقة الاستلام: {fulfillment === 'delivery' ? 'توصيل للعنوان الذي ستدخله أدناه' : 'استلام من الفرع (رافدية)'}
+            طريقة الاستلام: {fulfillment === 'delivery' ? 'توصيل للعنوان الذي ستدخله أدناه' : 'استلام من الفرع (رفيديا)'}
           </p>
         </div>
         <button
@@ -354,13 +383,21 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
             <div className="divide-y divide-slate-100 space-y-3 pt-1">
               {cart.map((item, idx) => (
                 <div key={idx} className="pt-3 first:pt-0 flex items-center justify-between gap-3">
-                  <div className="space-y-0.5">
-                    <h4 className="text-sm font-bold text-slate-800 font-heading">
-                      {item.product.name}
-                    </h4>
-                    <span className="text-xs text-orange-600 font-medium block">
-                      {item.variant.name} ({item.variant.price} ₪)
-                    </span>
+                  <div className="flex items-center gap-3 min-w-0">
+                    <MenuProductThumbnail
+                      src={resolveMenuProductImage(item.product, products)}
+                      alt={item.product.name}
+                      isHealthySyrup={item.product.id === 'healthy-syrup'}
+                      className="h-14 w-14 shrink-0 rounded-xl border border-[#35241A]/10 bg-[#F0E8DC]"
+                    />
+                    <div className="space-y-0.5 min-w-0">
+                      <h4 className="text-sm font-bold text-slate-800 font-heading truncate">
+                        {item.product.name}
+                      </h4>
+                      <span className="text-xs text-orange-600 font-medium block">
+                        {item.variant.name} ({item.variant.price} ₪)
+                      </span>
+                    </div>
                   </div>
 
                   <div className="flex items-center gap-2 sm:gap-3">
@@ -482,7 +519,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
               <div>
                 <strong className="text-slate-900">طريقة الاستلام: </strong>
                 <span>
-                  {fulfillment === 'delivery' ? 'سيتم توصيل الطلب بالكامل، ورسوم التوصيل محسوبة مرة واحدة.' : 'استلام من المحل (فرع رافدية - الشارع الرئيسي). سيتم تحمير الكنافة على الفحم لتكون في أوج سخونتها وقرمشتها عند وصولك.'}
+                  {fulfillment === 'delivery' ? 'سيتم توصيل الطلب بالكامل، ورسوم التوصيل محسوبة مرة واحدة.' : 'استلام من المحل (فرع رفيديا - الشارع الرئيسي). سيتم تحمير الكنافة على الفحم لتكون في أوج سخونتها وقرمشتها عند وصولك.'}
                 </span>
               </div>
             </div>
@@ -536,7 +573,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
 
               <div className="text-center text-[11px] text-slate-400 space-y-1">
                 <p>لا نطلب بيانات بطاقة في النسخة التجريبية</p>
-                <p>{fulfillment === 'delivery' ? 'رسوم التوصيل تُحسب مرة واحدة للطلب' : 'الدفع عند الاستلام من فرع رافدية'}</p>
+                <p>{fulfillment === 'delivery' ? 'رسوم التوصيل تُحسب مرة واحدة للطلب' : 'الدفع عند الاستلام من فرع رفيديا'}</p>
               </div>
             </div>
 

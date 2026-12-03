@@ -78,7 +78,7 @@ export const DeliverySurveyModal: React.FC<DeliverySurveyModalProps> = ({ isOpen
                   هل تود أن نوفر التوصيل إلى منطقتك؟
                 </h3>
                 <p className="text-xs text-slate-500">
-                  نوفر حالياً الاستلام من فرع رافدية فقط، وندرس رغبات الزبائن لتفعيل خدمة التوصيل قريباً.
+                  نوفر حالياً الاستلام من فرع رفيديا فقط، وندرس رغبات الزبائن لتفعيل خدمة التوصيل قريباً.
                 </p>
               </div>
             </div>

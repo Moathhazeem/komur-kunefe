@@ -1,5 +1,6 @@
 import { shareProduct } from '../utils/shareProduct';
-import { productImageSources } from '../utils/productImage';
+import { productImageFitClass, productImageSources } from '../utils/productImage';
+import { getMenuArtwork } from '../utils/menuArtwork';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Clock3, Droplets, Flame, MapPin, Minus, Plus, Share2, ShoppingBag, Sparkles } from 'lucide-react';
 import { Product, ProductVariant, Review } from '../types';
@@ -24,7 +25,7 @@ export const ProductDetailsPage: React.FC<ProductDetailsPageProps> = ({ productI
   const [quantity, setQuantity] = useState(1);
   const [justAdded, setJustAdded] = useState(false);
   const [shareNotice, setShareNotice] = useState('');
-  const [imageError, setImageError] = useState(false);
+  const [failedSources, setFailedSources] = useState<string[]>([]);
   const [reviews, setReviews] = useState<Review[]>([]);
 
   useEffect(() => {
@@ -34,7 +35,7 @@ export const ProductDetailsPage: React.FC<ProductDetailsPageProps> = ({ productI
     setSelectedAddOns([]);
     setSelectedAddOnOptions({});
     setJustAdded(false);
-    setImageError(false);
+    setFailedSources([]);
     setShareNotice('');
     setReviews(getReviewsByProductId(product.id));
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -70,6 +71,9 @@ export const ProductDetailsPage: React.FC<ProductDetailsPageProps> = ({ productI
   const total = cartVariant.price * quantity;
   const rating = calculateProductRating(reviews);
   const related = products.filter((item) => item.id !== product.id && (item.category === product.category || item.featured)).slice(0, 3);
+  const artwork = getMenuArtwork(product, 'hero');
+  const displayImage = failedSources.includes(artwork.src) ? product.image : artwork.src;
+  const hasUsableImage = !!displayImage && !failedSources.includes(displayImage);
 
   const addToCart = () => {
     if (!product.isAvailable) return;
@@ -89,16 +93,16 @@ export const ProductDetailsPage: React.FC<ProductDetailsPageProps> = ({ productI
         <div className="grid items-start gap-10 lg:grid-cols-[.92fr_1.08fr] lg:gap-16">
           <div className="space-y-5 lg:sticky lg:top-28">
             <div className="relative aspect-[.95] overflow-hidden rounded-[30px] bg-[#35241A] shadow-2xl shadow-[#35241A]/15">
-              {product.image && !imageError ? <img decoding="async" srcSet={productImageSources(product.image)} sizes="(min-width: 1024px) 50vw, 100vw" src={product.image} alt={product.name} onError={() => setImageError(true)} className="h-full w-full object-cover" /> : <div className="flex h-full flex-col items-center justify-center gap-3 text-[#DAB775]">{product.id === 'healthy-syrup' ? <Droplets className="h-16 w-16" /> : <Flame className="h-16 w-16" />}<span className="font-bold">{product.id === 'healthy-syrup' ? 'قطر صحي بأحجام متعددة' : 'كنافة تُخبز على الجمر'}</span></div>}
+              {hasUsableImage ? <img decoding="async" srcSet={displayImage === product.image ? productImageSources(displayImage) : undefined} sizes="(min-width: 1024px) 50vw, 100vw" src={displayImage} alt={product.name} onError={() => setFailedSources((prev) => (prev.includes(displayImage) ? prev : [...prev, displayImage]))} className={`h-full w-full ${productImageFitClass(displayImage)}`} /> : <div className="flex h-full flex-col items-center justify-center gap-3 text-[#DAB775]">{product.id === 'healthy-syrup' ? <Droplets className="h-16 w-16" /> : <Flame className="h-16 w-16" />}<span className="font-bold">{product.id === 'healthy-syrup' ? 'قطر صحي بأحجام متعددة' : 'كنافة تُخبز على الجمر'}</span></div>}
               <div className="absolute inset-0 bg-gradient-to-t from-[#17120F]/65 via-transparent to-[#17120F]/20" />
               {product.featured && <span className="absolute right-4 top-4 flex items-center gap-1 rounded-full bg-[#DAB775] px-3 py-1.5 text-xs font-black text-[#35241A]"><Sparkles className="h-3.5 w-3.5" /> اختيارنا</span>}
               <div className="absolute bottom-5 right-5 text-white"><span className="text-xs text-[#DAB775]">{product.id === 'healthy-syrup' ? 'بديل صحي' : 'تُحضّر عند الطلب'}</span><p className="mt-1 text-lg font-black">{product.id === 'healthy-syrup' ? 'اختر الحجم المناسب' : 'ساخنة من الفحم إلى يدك'}</p></div>
             </div>
-            {product.id !== 'healthy-syrup' && <div className="rounded-[24px] border border-[#DAB775]/30 bg-[#F0E8DC] p-5"><div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#C7652D] text-white"><Flame className="h-5 w-5" /></span><div><h3 className="text-sm font-black text-[#211814]">حكاية الجمر</h3><p className="mt-1 text-xs text-[#75675C]">قرمشة ذهبية من رافدية</p></div></div><p className="mt-4 text-xs leading-7 text-[#75675C]">نجهّزها لحظة وصول الطلب على جمر الفحم الطبيعي لتصلك ساخنة كما تحب.</p></div>}
+            {product.id !== 'healthy-syrup' && <div className="rounded-[24px] border border-[#DAB775]/30 bg-[#F0E8DC] p-5"><div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#C7652D] text-white"><Flame className="h-5 w-5" /></span><div><h3 className="text-sm font-black text-[#211814]">حكاية الجمر</h3><p className="mt-1 text-xs text-[#75675C]">قرمشة ذهبية من رفيديا</p></div></div><p className="mt-4 text-xs leading-7 text-[#75675C]">نجهّزها لحظة وصول الطلب على جمر الفحم الطبيعي لتصلك ساخنة كما تحب.</p></div>}
           </div>
 
           <div className="space-y-8"><div><div className="flex flex-wrap items-center gap-2 text-xs font-bold"><span className="rounded-full bg-[#F0E8DC] px-3 py-1.5 text-[#C7652D]">{product.category === 'charcoal' ? 'على الفحم' : 'من المنيو'}</span><span className={`rounded-full px-3 py-1.5 ${product.isAvailable ? 'bg-[#E3F3EA] text-[#1B7C4B]' : 'bg-[#FCE6E2] text-[#A94434]'}`}>{product.isAvailable ? 'متوفر الآن' : 'غير متوفر مؤقتاً'}</span></div><h1 className="mt-4 text-3xl font-black leading-tight text-[#211814] sm:text-5xl lg:text-6xl">{product.name}</h1><div className="mt-4 flex items-center gap-3"><StarRating rating={Math.round(rating.averageRating)} size="sm" /><span className="text-sm font-black text-[#211814]">{rating.averageRating.toFixed(1)}</span><span className="text-xs text-[#75675C]">({rating.totalReviews} تقييم)</span></div><p className="mt-5 max-w-2xl text-base leading-8 text-[#75675C]">{product.description}</p></div>
-            <div className="grid grid-cols-3 border-y border-[#35241A]/10 py-5 text-center"><div><span className="block text-[10px] text-[#75675C]">الخبز</span><strong className="mt-1 block text-xs text-[#C7652D]">جمر الفحم</strong></div><div className="border-x border-[#35241A]/10"><span className="block text-[10px] text-[#75675C]">الاستلام</span><strong className="mt-1 block text-xs text-[#C7652D]">رافدية</strong></div><div><span className="block text-[10px] text-[#75675C]">التحضير</span><strong className="mt-1 block text-xs text-[#C7652D]">10–15 دقيقة</strong></div></div>
+            <div className="grid grid-cols-3 border-y border-[#35241A]/10 py-5 text-center"><div><span className="block text-[10px] text-[#75675C]">الخبز</span><strong className="mt-1 block text-xs text-[#C7652D]">جمر الفحم</strong></div><div className="border-x border-[#35241A]/10"><span className="block text-[10px] text-[#75675C]">الاستلام</span><strong className="mt-1 block text-xs text-[#C7652D]">رفيديا</strong></div><div><span className="block text-[10px] text-[#75675C]">التحضير</span><strong className="mt-1 block text-xs text-[#C7652D]">10–15 دقيقة</strong></div></div>
             {product.addOnGroups?.map((group) => (
               <section key={group.name}>
                 <h2 className="mb-3 text-lg font-black text-[#211814]">{group.name} <span className="text-xs font-bold text-[#75675C]">(اختياري)</span></h2>
@@ -130,7 +134,7 @@ export const ProductDetailsPage: React.FC<ProductDetailsPageProps> = ({ productI
             <ProductReviewsSection productId={product.id} productName={product.name} reviews={reviews} onAddReview={addReview} initiallyOpenForm={true} />
           </div>
         </div>
-        {related.length > 0 && <section className="mt-20 border-t border-[#35241A]/10 pt-10"><div className="flex items-end justify-between"><div><span className="text-xs font-black text-[#C7652D]">قد ينال إعجابك أيضاً</span><h2 className="mt-2 text-2xl font-black text-[#211814]">نكهات من نفس النار</h2></div><button type="button" onClick={() => onNavigate('menu')} className="hidden items-center gap-2 text-xs font-black text-[#C7652D] sm:flex">كل المنيو <ArrowLeft className="h-4 w-4" /></button></div><div className="mt-6 grid gap-5 md:grid-cols-3">{related.map((item) => <button key={item.id} type="button" onClick={() => onNavigateToProduct(item.id)} className="group overflow-hidden rounded-[22px] border border-[#35241A]/10 bg-white text-right"><div className="aspect-[1.4] overflow-hidden bg-[#F0E8DC]"><img decoding="async" srcSet={productImageSources(item.image)} sizes="(min-width: 768px) 33vw, 100vw" src={item.image} alt={item.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" /></div><div className="p-4"><strong className="text-sm font-black text-[#211814]">{item.name}</strong><span className="mt-2 block text-xs font-bold text-[#C7652D]">يبدأ من {Math.min(...item.variants.map((v) => v.price))} ₪</span></div></button>)}</div></section>}
+        {related.length > 0 && <section className="mt-20 border-t border-[#35241A]/10 pt-10"><div className="flex items-end justify-between"><div><span className="text-xs font-black text-[#C7652D]">قد ينال إعجابك أيضاً</span><h2 className="mt-2 text-2xl font-black text-[#211814]">نكهات من نفس النار</h2></div><button type="button" onClick={() => onNavigate('menu')} className="hidden items-center gap-2 text-xs font-black text-[#C7652D] sm:flex">كل المنيو <ArrowLeft className="h-4 w-4" /></button></div><div className="mt-6 grid gap-5 md:grid-cols-3">{related.map((item) => { const relatedArtwork = getMenuArtwork(item, 'hero'); const relatedSrc = failedSources.includes(relatedArtwork.src) ? item.image : relatedArtwork.src; return <button key={item.id} type="button" onClick={() => onNavigateToProduct(item.id)} className="group overflow-hidden rounded-[22px] border border-[#35241A]/10 bg-white text-right"><div className="aspect-[1.4] overflow-hidden bg-[#F0E8DC]"><img decoding="async" srcSet={relatedSrc === item.image ? productImageSources(relatedSrc) : undefined} sizes="(min-width: 768px) 33vw, 100vw" src={relatedSrc} alt={item.name} loading="lazy" onError={() => setFailedSources((prev) => (prev.includes(relatedSrc) ? prev : [...prev, relatedSrc]))} className={`h-full w-full ${productImageFitClass(relatedSrc)} transition-transform duration-500 group-hover:scale-105`} /></div><div className="p-4"><strong className="text-sm font-black text-[#211814]">{item.name}</strong><span className="mt-2 block text-xs font-bold text-[#C7652D]">يبدأ من {Math.min(...item.variants.map((v) => v.price))} ₪</span></div></button>; })}</div></section>}
       </div>
     </div>
   );

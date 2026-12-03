@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Product, ProductVariant, CartItem, Offer, Review, StoreSettings } from './types';
 import { OFFICIAL_PRODUCTS } from './data/menuData';
+import { withMenuProductImage } from './utils/menuArtwork';
 import { api } from './services/api';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
@@ -55,6 +56,7 @@ function AppInner() {
         const hadDeliveryFee = name.includes('توصيل');
         return {
           ...item,
+          product: item.product ? withMenuProductImage(item.product, OFFICIAL_PRODUCTS) : item.product,
           variant: {
             ...item.variant,
             name: name.replace(/\s*·\s*(توصيل|استلام من الفرع)/g, '').trim(),
@@ -142,6 +144,23 @@ function AppInner() {
     } catch {}
   }, [cart]);
 
+  // Keep cart item images synced with the latest Menu catalog source of truth
+  useEffect(() => {
+    setCart((prevCart) => {
+      let changed = false;
+      const next = prevCart.map((item) => {
+        if (!item.product) return item;
+        const normalizedProduct = withMenuProductImage(item.product, products);
+        if (normalizedProduct !== item.product) {
+          changed = true;
+          return { ...item, product: normalizedProduct };
+        }
+        return item;
+      });
+      return changed ? next : prevCart;
+    });
+  }, [products]);
+
   // Load backend data
   useEffect(() => {
     loadAllData();
@@ -166,16 +185,17 @@ function AppInner() {
 
   // Cart operations
   const handleAddToCart = (product: Product, variant: ProductVariant, quantity: number) => {
+    const normalizedProduct = withMenuProductImage(product, products);
     setCart((prevCart) => {
       const existingIndex = prevCart.findIndex(
-        (item) => item.product.id === product.id && item.variant.id === variant.id && item.variant.name === variant.name && item.variant.price === variant.price
+        (item) => item.product.id === normalizedProduct.id && item.variant.id === variant.id && item.variant.name === variant.name && item.variant.price === variant.price
       );
       if (existingIndex >= 0) {
         const updated = [...prevCart];
-        updated[existingIndex] = { ...updated[existingIndex], quantity: updated[existingIndex].quantity + quantity };
+        updated[existingIndex] = { ...updated[existingIndex], product: normalizedProduct, quantity: updated[existingIndex].quantity + quantity };
         return updated;
       } else {
-        return [...prevCart, { product, variant, quantity }];
+        return [...prevCart, { product: normalizedProduct, variant, quantity }];
       }
     });
   };
@@ -312,6 +332,7 @@ function AppInner() {
         {currentTab === 'checkout' && (
           <CheckoutPage
             cart={cart}
+            products={products}
             settings={settings}
             onUpdateQuantity={handleUpdateQuantity}
             onRemoveItem={handleRemoveItem}
@@ -322,6 +343,7 @@ function AppInner() {
 
         {currentTab === 'track' && (
           <OrderTrackingPage
+            products={products}
             settings={settings}
             onNavigate={handleNavigate}
           />

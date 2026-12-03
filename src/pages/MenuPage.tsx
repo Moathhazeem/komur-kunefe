@@ -248,7 +248,7 @@ export function MenuPage({ products, filters, onFilterChange, onNavigateToProduc
             </div>
           </>}
           <div className="km3-menu__footnote">
-            <span>الاستلام من فرع رافدية · بعض صور الحلويات توضيحية وقد يختلف التقديم الفعلي</span>
+            <span>الاستلام من فرع رفيديا · بعض صور الحلويات توضيحية وقد يختلف التقديم الفعلي</span>
             <button type="button" onClick={onOpenDeliverySurvey}>سجّل اهتمامك بالتوصيل <ArrowLeft size={16} /></button>
           </div>
         </div>
