@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type TouchEve
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
 import { ArrowLeft, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import type { Product, ProductVariant } from '../types';
-import { isBurgerProductPhoto, isCleanMenuPhoto, productImageSources } from '../utils/productImage';
+import { isBurgerProductPhoto, isCleanMenuPhoto, isRaisedProductPhoto, productImageSources } from '../utils/productImage';
 import { getMenuArtwork } from '../utils/menuArtwork';
 import './menu-showcase.css';
 
@@ -52,6 +52,7 @@ function ProductVisual({ product, mode }: { product: Product; mode: 'hero' | 'th
       loading={mode === 'hero' ? 'eager' : 'lazy'}
       decoding="async"
       className={isCleanMenuPhoto(src) ? `km3-local-menu-photo${isBurgerProductPhoto(src) ? ' km3-local-menu-photo--burger' : ''}` : undefined}
+      style={isRaisedProductPhoto(src) ? { objectPosition: 'center 75%' } : undefined}
       onError={() => setFailedSources(previous => previous.includes(src) ? previous : [...previous, src])}
     />
   ) : <span className="km3-product-fallback" role="img" aria-label={product.name}>{product.name}</span>;

@@ -9,6 +9,15 @@ const localFoodPhotoPrefixes = [
 ];
 
 const BURGER_PHOTO_ENCODED = encodeURIComponent('هاي بدل البرغر.jpeg');
+const RAISED_PRODUCT_PHOTOS = [
+  encodeURIComponent('فطير بالحليب.jpeg'),
+  encodeURIComponent('بصله الفستق.jpeg'),
+];
+
+/** Products whose source photos need a slightly lower object-position to raise the visible food. */
+export function isRaisedProductPhoto(src?: string) {
+  return !!src && RAISED_PRODUCT_PHOTOS.some(photo => src.endsWith(`/${photo}`));
+}
 
 export function isCleanMenuPhoto(src?: string) {
   return !!src && localFoodPhotoPrefixes.some(prefix => src.startsWith(prefix));
@@ -23,7 +32,8 @@ export function isBurgerProductPhoto(src?: string) {
   );
 }
 export function productImageFitClass(src?: string, fallback = 'object-cover') {
-  return isCleanMenuPhoto(src) ? 'object-cover object-center' : fallback;
+  if (isCleanMenuPhoto(src)) return `object-cover ${isRaisedProductPhoto(src) ? 'object-[center_75%]' : 'object-center'}`;
+  return isRaisedProductPhoto(src) ? `${fallback} object-[center_75%]` : fallback;
 }
 
 export function productImageSources(src?: string) {

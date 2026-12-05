@@ -258,8 +258,8 @@ export const Header: React.FC<HeaderProps> = ({
                 key={link.id}
                 type="button"
                 onClick={() => navigate(link.id)}
-                className={`flex min-h-[44px] w-full items-center justify-between rounded-2xl px-4 py-3 text-right text-sm font-bold cursor-pointer ${
-                  isActive(link.id) ? 'bg-[#ff7b00]/15 text-[#ff7b00]' : 'text-[#D5C7B9] hover:bg-white/5'
+                className={`flex min-h-[44px] w-full items-center justify-between rounded-2xl border px-4 py-3 text-right text-sm font-bold transition-colors cursor-pointer ${
+                  isActive(link.id) ? 'border-[#DAB775]/80 bg-[#DAB775]/10 text-[#ffb45f]' : 'border-[#DAB775]/15 text-[#D5C7B9] hover:border-[#DAB775]/75 hover:bg-white/5 active:border-[#DAB775]'
                 }`}
               >
                 <span>{link.label}</span>

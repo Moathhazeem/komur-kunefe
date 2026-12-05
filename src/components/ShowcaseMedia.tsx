@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Product } from '../types';
-import { productImageSources } from '../utils/productImage';
+import { isRaisedProductPhoto, productImageSources } from '../utils/productImage';
 import { getMenuArtwork } from '../utils/menuArtwork';
 
 export function ShowcaseMedia({ product, hero = false }: { product: Product; hero?: boolean }) {
@@ -12,6 +12,7 @@ export function ShowcaseMedia({ product, hero = false }: { product: Product; her
     {available ? <img src={displayImage} srcSet={displayImage === product.image ? productImageSources(displayImage) : undefined}
       sizes={hero ? '(min-width: 900px) 48vw, 90vw' : '110px'}
       alt={hero ? product.name : ''} loading={hero ? 'eager' : 'lazy'} decoding="async"
+      style={isRaisedProductPhoto(displayImage) ? { objectPosition: 'center 75%' } : undefined}
       onError={() => setFailedSources((prev) => (prev.includes(displayImage) ? prev : [...prev, displayImage]))} />
       : <span className="showcase-media-fallback">{hero ? 'صورة الصنف غير متاحة' : product.name}</span>}
     {hero && available && product.imageCredit && <span className="showcase-credit">

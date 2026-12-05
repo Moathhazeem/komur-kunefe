@@ -10,12 +10,16 @@
 .home-header {
   position: relative;
   z-index: 40;
+  width: 100%;
+  background: rgba(20, 14, 10, .9);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
 }
-/* On non-home pages: sticky positioning, outer container stays transparent */
+/* On non-home pages, keep the full-width backdrop attached to the sticky nav. */
 .home-header.is-sticky {
   position: sticky;
   top: 0;
-  background: transparent;
+  background: rgba(20, 14, 10, .9);
 }
 .home-announcement {
   position: relative;
@@ -46,9 +50,9 @@
   min-height: var(--home-header-height);
   height: auto;
   /* w-fit + max-w already in JSX; CSS adds the pill styling */
-  border: 1px solid var(--home-rule);
+  border: 0;
   border-radius: 48px;
-  background: #100e0ded;
+  background: transparent;
   /* Note: overflow intentionally NOT hidden to allow cart badge & dropdowns to escape */
 }
 .home-header .header-wordmark { color: #e9dfd2; letter-spacing: .12em; }
@@ -66,12 +70,15 @@
   min-height: 36px;
   align-items: center;
   gap: .4rem;
-  border: 1px solid transparent;
+  border: 1px solid rgba(218, 183, 117, .15);
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
 }
+.home-header .header-link:hover { border-color: rgba(218, 183, 117, .75); }
+.home-header .header-link:active { border-color: rgba(218, 183, 117, .9); }
 .home-header .header-link[aria-current="page"] {
-  border-color: var(--home-rule);
+  border-color: rgba(218, 183, 117, .8);
   color: var(--home-accent);
-  background: #241910;
+  background: rgba(218, 183, 117, .12);
 }
 .home-header .header-cart, .home-order {
   color: #1d1108;

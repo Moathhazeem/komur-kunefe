@@ -5,6 +5,7 @@ const healthySyrupOptions = sizes.map((name, index) => ({ name, price: (index + 
 const healthySyrupAddOnGroup = { name: 'استبدال القطر العادي بقطر صحي', options: healthySyrupOptions };
 const iceCream = [{ name: 'إضافة بوظة', price: 4 }];
 const sauces = ['نوتيلا', 'لوتس', 'زبدة الفستق', 'شوكولاته بيضاء'].map((name) => ({ name, price: 4 }));
+const burgerAddOns = [...sauces, { name: 'إضافة شوكولاتة', price: 3 }];
 
 const images = {
   feteer: 'https://sceneeats.com/Content/Admin/Uploads/Articles/ArticleImages/4c8499ea-1027-4753-805e-344007eb5920.jpg',
@@ -66,7 +67,7 @@ const sized = [
   ['كنافة اسطنبولية محيرة', 'charcoal', [10, 20, 40, 60, 85, 110, 120, 140], [null, 30, 48, 70, 95, 120, 130, 150], iceCream],
   ['اسطنبولية بحشوة الجبنة والفستق الحلبي', 'charcoal', [13, 25, 52, 75, 100, 130, 155, 180], [null, null, 60, 85, 110, 140, 165, 190], iceCream],
   ['كنافة اسطنبولية بالقشطة', 'charcoal', [12, 25, 50, 75, 95, 125, 150, 175], [null, null, 58, 85, 105, 135, 160, 185], [{ name: 'حشوة بالفستق', price: 3 }, ...iceCream]],
-  ['كنافة برغر منقدر نضيف شكولاتة', 'charcoal', [15, 35], [null, null], sauces, ['XS', 'S']],
+  ['كنافة برغر منقدر نضيف شكولاتة', 'charcoal', [15, 35], [null, null], burgerAddOns, ['XS', 'S']],
   ['كنافة اسطنبولية بالشكولاتة', 'nutella', [12, 25], [null, null], sauces, ['XS', 'S']],
 ];
 
@@ -96,7 +97,7 @@ export const OFFICIAL_PRODUCTS: Product[] = [
     return {
       id: productId, name, category, description: '', basePrice: variants[0].price,
       isInitialPrice: false, ...imageFields(name), isAvailable: true, featured: false, variants, addOns,
-      addOnGroups: [healthySyrupAddOnGroup],
+      addOnGroups: category === 'beverages' ? [] : [healthySyrupAddOnGroup],
     };
   }),
   ...fixed.map(([name, price, category]: any, index) => {
@@ -105,7 +106,7 @@ export const OFFICIAL_PRODUCTS: Product[] = [
       id: productId, name, category, description: '', basePrice: price,
       isInitialPrice: false, ...imageFields(name), isAvailable: true, featured: false,
       variants: [{ id: `${productId}-single`, name: 'حجم واحد', price, dineInPrice: price, isDefault: true }],
-      addOnGroups: [healthySyrupAddOnGroup],
+      addOnGroups: category === 'beverages' ? [] : [healthySyrupAddOnGroup],
     };
   }),
 ];
