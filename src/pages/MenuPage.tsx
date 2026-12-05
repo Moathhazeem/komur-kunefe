@@ -159,10 +159,6 @@ export function MenuPage({ products, filters, onFilterChange, onNavigateToProduc
             <span className="km3-top__subtitle" lang="en" dir="ltr">THE SIGNATURE ATELIER</span>
           </div>
           <button type="button" className="km3-top__studio-btn" onClick={onOpenStudio}>✦ صمّم صينيتك</button>
-          <button type="button" className="km3-top__search-trigger" onClick={() => setSearchOpen(value => !value)}
-            aria-label={searchOpen ? 'إغلاق البحث' : 'البحث عن صنف'} aria-expanded={searchOpen}>
-            {searchOpen ? <X size={22} /> : <Search size={22} />}
-          </button>
         </div>
 
         <div className="km3-menu__layout">
@@ -216,6 +212,13 @@ export function MenuPage({ products, filters, onFilterChange, onNavigateToProduc
         </div>
 
         <div className="km3-menu__bottom">
+          <div className="km3-menu__bottom-toolbar">
+            <span>تصفّح المنيو</span>
+            <button type="button" className="km3-top__search-trigger" onClick={() => setSearchOpen(value => !value)}
+              aria-label={searchOpen ? 'إغلاق البحث' : 'البحث عن صنف'} aria-expanded={searchOpen}>
+              {searchOpen ? <X size={20} /> : <Search size={20} />}<span>{searchOpen ? 'إغلاق' : 'بحث'}</span>
+            </button>
+          </div>
           {searchOpen && <div className="km3-menu__search">
             <Search size={18} aria-hidden="true" />
             <input ref={searchRef} type="search" value={filters.query} placeholder="دوّر ع صنفك المفضل..."
