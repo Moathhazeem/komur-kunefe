@@ -1,4 +1,4 @@
-const localWidths: Record<string, number> = { '/coca-cola.jpg': 1280 };
+const localWidths: Record<string, number> = {};
 
 const localFoodPhotoPrefixes = [
   '/هاكثون%20سلوك%20المشتري/',

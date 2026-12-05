@@ -142,9 +142,10 @@
 .km3-menu[data-category="beverages"] .km3-menu__hero-media img,
 .km3-menu[data-category="beverages"] .km3-menu__hero-media--framed img,
 .km3-menu[data-category="beverages"] .km3-menu__hero-media--photo img {
-  object-fit: contain;
-  padding: 14%;
-  background: #b88759;
+  object-fit: cover;
+  object-position: center;
+  padding: 0;
+  background: transparent;
 }
 .km3-product-fallback { display: grid; place-items: center; width: 100%; height: 100%; padding: 18px; background: #6a4126; color: #fff1d6; text-align: center; font-size: 13px; font-weight: 700; border-radius: 50%; }
 .km3-menu__visual-caption {

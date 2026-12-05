@@ -258,7 +258,7 @@ async function startServer() {
   app.post('/api/orders', (req, res) => {
     try {
       if (db.getSettings().isStoreOpen === false) {
-        return res.status(409).json({ success: false, error: 'المحل مسكّر هسا وما بنستقبل طلبات.' });
+        return res.status(409).json({ success: false, error: 'المحل مسكّر الآن وما بنستقبل طلبات.' });
       }
       const { customerName, customerPhone, items, fulfillment, deliveryAddress, pickupTime, notes, paymentMethod, source } = req.body;
       if (!customerName || !customerPhone || !items || items.length === 0) {
@@ -687,7 +687,7 @@ async function startServer() {
       console.error('[/api/chat] Chatbot error:', err?.message || err);
       // Always return a friendly Arabic message — never expose a raw 500 error
       return res.status(200).json({
-        reply: 'عذراً، في ضغط ع الخدمة هسا. جرّب كمان شوي أو راسلنا ع الواتساب: 0562-606-061 💛',
+        reply: 'عذراً، في ضغط ع الخدمة الآن. جرّب كمان شوي أو راسلنا ع الواتساب: 0562-606-061 💛',
       });
     }
   });

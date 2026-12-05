@@ -187,7 +187,7 @@ export function StudioPage({ products, settings, onAddToCart, onNavigate }: Stud
                   <span className="ks-product__label">{p.name}</span>
                   <span className="ks-product__check">{primary?.id === p.id ? <Check size={15}/> : <Plus size={15}/>}</span>
                 </button>)}
-              </div> : <p className="ks-warning">ما في أصناف كنافة متوفرة هسا. راجع المنيو بعد ما يتحدّث.</p>}
+              </div> : <p className="ks-warning">ما في أصناف كنافة متوفرة الآن. راجع المنيو بعد ما يتحدّث.</p>}
               {kind === 'duo' && <div className="ks-duo">
                 <label htmlFor="ks-second-type">النوع التاني لنصف الصينية</label>
                 <select id="ks-second-type" value={secondary?.id || ''} onChange={event => setSecondaryId(event.target.value)}>

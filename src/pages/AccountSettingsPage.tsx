@@ -942,7 +942,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                       onClick={() => onNavigate('menu')}
                       className="mt-3 text-xs font-black text-[#C7652D] hover:text-[#A94E20] transition-colors"
                     >
-                      شوف المنيو واطلب هسا ←
+                      شوف المنيو واطلب الآن ←
                     </button>
                   </div>
                 )}

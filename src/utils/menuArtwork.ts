@@ -4,13 +4,11 @@ import type { OrderItem, Product } from '../types';
  * Deliberately separate from the Product model and API prices/inventory.
  */
 const artwork: Readonly<Record<string, string>> = {
-  'كنافة اسطنبولية بالفستق الناعم': 'istanbul-pistachio',
-  'كنافة اسطنبولية فستق اكسترا': 'pistachio-extra',
   'كنافة نابلسية ناعمة': 'nabulsi-soft',
   'كنافة اسطنبولية محيرة': 'istanbul-mhayara',
-  'اسطنبولية بحشوة الجبن والفستق الحلبي': 'istanbul-pistachio',
-  'اسطنبولية بالقشطة': 'cream-kunafa',
-  'كنافة اسطنبولية بالشوكولاته': 'chocolate-kunafa',
+  'اسطنبولية بحشوة الجبنة والفستق الحلبي': 'istanbul-pistachio',
+  'كنافة اسطنبولية بالقشطة': 'cream-kunafa',
+  'كنافة اسطنبولية بالشكولاتة': 'chocolate-kunafa',
   'كنافة برمة بالجبنة': 'burma-rolls',
 };
 

@@ -168,7 +168,7 @@ const ChatbotWidget: React.FC = () => {
         {
           id: uid(),
           role: 'assistant',
-          text: 'عذراً، شكله في مشكلة بالاتصال هسا. جرّب كمان مرة، أو تواصل معنا مباشرة ع الواتساب ع الرقم: 0562-606-061 💛',
+          text: 'عذراً، شكله في مشكلة بالاتصال الآن. جرّب كمان مرة، أو تواصل معنا مباشرة ع الواتساب ع الرقم: 0562-606-061 💛',
           timestamp: new Date(),
         },
       ]);
@@ -209,7 +209,7 @@ const ChatbotWidget: React.FC = () => {
                 <p className="chatbot-header__title">جمرة | مساعد كُومُر</p>
                 <p className="chatbot-header__status">
                   <span className="chatbot-status-dot" aria-hidden="true" />
-                  متصل هسا
+                  متصل الآن
                 </p>
               </div>
             </div>

@@ -1,232 +1,6 @@
 {
   "products": [
     {
-      "id": "menu-1",
-      "name": "كنافة اسطنبولية بالفستق الناعم",
-      "category": "charcoal",
-      "description": "",
-      "basePrice": 15,
-      "isInitialPrice": false,
-      "image": "/هاكثون%20سلوك%20المشتري/%D9%83%D9%86%D8%A7%D9%81%D8%A9%20%D8%A7%D8%B3%D8%B7%D9%86%D8%A8%D9%88%D9%84%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D9%81%D8%B3%D8%AA%D9%82%20%D8%A7%D9%84%D9%86%D8%A7%D8%B9%D9%85.jpeg",
-      "isAvailable": true,
-      "featured": false,
-      "variants": [
-        {
-          "id": "menu-1-XS",
-          "name": "حجم XS",
-          "price": 15,
-          "dineInPrice": 15,
-          "isDefault": true
-        },
-        {
-          "id": "menu-1-S",
-          "name": "حجم S",
-          "price": 30,
-          "dineInPrice": 30
-        },
-        {
-          "id": "menu-1-M",
-          "name": "حجم M",
-          "price": 55,
-          "dineInPrice": 55,
-          "takeawayPrice": 63
-        },
-        {
-          "id": "menu-1-L",
-          "name": "حجم L",
-          "price": 80,
-          "dineInPrice": 80,
-          "takeawayPrice": 90
-        },
-        {
-          "id": "menu-1-XL",
-          "name": "حجم XL",
-          "price": 100,
-          "dineInPrice": 100,
-          "takeawayPrice": 110
-        },
-        {
-          "id": "menu-1-2-5",
-          "name": "حجم 2.5",
-          "price": 135,
-          "dineInPrice": 135,
-          "takeawayPrice": 145
-        },
-        {
-          "id": "menu-1-3",
-          "name": "حجم 3",
-          "price": 165,
-          "dineInPrice": 165,
-          "takeawayPrice": 175
-        },
-        {
-          "id": "menu-1-3-5",
-          "name": "حجم 3.5",
-          "price": 190,
-          "dineInPrice": 190,
-          "takeawayPrice": 200
-        }
-      ],
-      "addOns": [
-        {
-          "name": "إضافة بوظة",
-          "price": 4
-        }
-      ],
-      "addOnGroups": [
-        {
-          "name": "استبدال القطر العادي بقطر صحي",
-          "options": [
-            {
-              "name": "XS",
-              "price": 2
-            },
-            {
-              "name": "S",
-              "price": 4
-            },
-            {
-              "name": "M",
-              "price": 6
-            },
-            {
-              "name": "L",
-              "price": 8
-            },
-            {
-              "name": "XL",
-              "price": 10
-            },
-            {
-              "name": "2.5",
-              "price": 12
-            },
-            {
-              "name": "3",
-              "price": 14
-            },
-            {
-              "name": "3.5",
-              "price": 16
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "menu-2",
-      "name": "كنافة اسطنبولية فستق أكسترا",
-      "category": "charcoal",
-      "description": "",
-      "basePrice": 15,
-      "isInitialPrice": false,
-      "image": "/هاكثون%20سلوك%20المشتري/%D9%87%D8%A7%D9%8A%20%D8%A8%D8%AF%D9%84%20%D9%83%D9%86%D8%A7%D9%81%D8%A9%20%D8%A7%D8%B3%D8%B7%D9%86%D8%A8%D9%88%D9%84%D9%8A%D8%A9%20%D9%81%D8%B3%D8%AA%D9%82%20%D8%A7%D9%83%D8%B3%D8%AA%D8%B1%D8%A7.jpeg",
-      "isAvailable": true,
-      "featured": false,
-      "variants": [
-        {
-          "id": "menu-2-XS",
-          "name": "حجم XS",
-          "price": 15,
-          "dineInPrice": 15,
-          "isDefault": true
-        },
-        {
-          "id": "menu-2-S",
-          "name": "حجم S",
-          "price": 30,
-          "dineInPrice": 30
-        },
-        {
-          "id": "menu-2-M",
-          "name": "حجم M",
-          "price": 60,
-          "dineInPrice": 60,
-          "takeawayPrice": 68
-        },
-        {
-          "id": "menu-2-L",
-          "name": "حجم L",
-          "price": 85,
-          "dineInPrice": 85,
-          "takeawayPrice": 90
-        },
-        {
-          "id": "menu-2-XL",
-          "name": "حجم XL",
-          "price": 110,
-          "dineInPrice": 110,
-          "takeawayPrice": 110
-        },
-        {
-          "id": "menu-2-2-5",
-          "name": "حجم 2.5",
-          "price": 150,
-          "dineInPrice": 150,
-          "takeawayPrice": 160
-        },
-        {
-          "id": "menu-2-3",
-          "name": "حجم 3",
-          "price": 180,
-          "dineInPrice": 180,
-          "takeawayPrice": 190
-        },
-        {
-          "id": "menu-2-3-5",
-          "name": "حجم 3.5",
-          "price": 210,
-          "dineInPrice": 210,
-          "takeawayPrice": 220
-        }
-      ],
-      "addOns": [
-        {
-          "name": "إضافة بوظة",
-          "price": 4
-        }
-      ],
-      "addOnGroups": [
-        {
-          "name": "استبدال القطر العادي بقطر صحي",
-          "options": [
-            {
-              "name": "XS",
-              "price": 2
-            },
-            {
-              "name": "S",
-              "price": 4
-            },
-            {
-              "name": "M",
-              "price": 6
-            },
-            {
-              "name": "L",
-              "price": 8
-            },
-            {
-              "name": "XL",
-              "price": 10
-            },
-            {
-              "name": "2.5",
-              "price": 12
-            },
-            {
-              "name": "3",
-              "price": 14
-            },
-            {
-              "name": "3.5",
-              "price": 16
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "menu-3",
       "name": "كنافة نابلسية ناعمة",
       "category": "charcoal",
@@ -455,7 +229,7 @@
     },
     {
       "id": "menu-5",
-      "name": "اسطنبولية بحشوة الجبن والفستق الحلبي",
+      "name": "اسطنبولية بحشوة الجبنة والفستق الحلبي",
       "category": "charcoal",
       "description": "",
       "basePrice": 13,
@@ -568,7 +342,7 @@
     },
     {
       "id": "menu-6",
-      "name": "اسطنبولية بالقشطة",
+      "name": "كنافة اسطنبولية بالقشطة",
       "category": "charcoal",
       "description": "",
       "basePrice": 12,
@@ -685,7 +459,7 @@
     },
     {
       "id": "menu-7",
-      "name": "كنافة برغر",
+      "name": "كنافة برغر منقدر نضيف شكولاتة",
       "category": "charcoal",
       "description": "",
       "basePrice": 15,
@@ -768,7 +542,7 @@
     },
     {
       "id": "menu-8",
-      "name": "كنافة اسطنبولية بالشوكولاته",
+      "name": "كنافة اسطنبولية بالشكولاتة",
       "category": "nutella",
       "description": "",
       "basePrice": 12,
@@ -915,9 +689,9 @@
       "description": "",
       "basePrice": 15,
       "isInitialPrice": false,
-      "image": "https://d1w7312wesee68.cloudfront.net/zs8MP5aUHuJ4BTNjjlx5AIX_aRZPuBvx_oX_LPcoW0M/resize%3Afit%3A720%3A720/plain/s3%3A/toasttab/restaurants/restaurant-206988000000000000/menu/images/item-c9b0020c-30fe-457d-a053-f8a8d4b53546.jpg",
+      "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%A8%D9%82%D9%84%D8%A7%D9%88%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A8%D9%88%D8%B8%D8%A9.jpeg",
       "imageCredit": "Image source: d1w7312wesee68.cloudfront.net",
-      "imageCreditUrl": "https://d1w7312wesee68.cloudfront.net/zs8MP5aUHuJ4BTNjjlx5AIX_aRZPuBvx_oX_LPcoW0M/resize%3Afit%3A720%3A720/plain/s3%3A/toasttab/restaurants/restaurant-206988000000000000/menu/images/item-c9b0020c-30fe-457d-a053-f8a8d4b53546.jpg",
+      "imageCreditUrl": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%A8%D9%82%D9%84%D8%A7%D9%88%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A8%D9%88%D8%B8%D8%A9.jpeg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -976,7 +750,7 @@
       "description": "",
       "basePrice": 36,
       "isInitialPrice": false,
-      "image": "/media/menu-art/burma-rolls-hero.webp",
+      "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D9%83%D9%86%D8%A7%D9%81%D8%A9%20%D8%A8%D8%B1%D9%85%D8%A9%20%D8%A8%D8%A7%D9%84%D8%AC%D8%A8%D9%86%D8%A9.jpeg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -1030,14 +804,14 @@
     },
     {
       "id": "menu-fixed-4",
-      "name": "بصله فستق",
+      "name": "بصله الفستق",
       "category": "oriental",
       "description": "",
       "basePrice": 95,
       "isInitialPrice": false,
-      "image": "https://sweetsjerusalem.com/cdn/shop/files/DSC03682.jpg?v=1745324737&width=1946",
+      "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%A8%D8%B5%D9%84%D9%87%20%D8%A7%D9%84%D9%81%D8%B3%D8%AA%D9%82.jpeg",
       "imageCredit": "Image source: sweetsjerusalem.com",
-      "imageCreditUrl": "https://sweetsjerusalem.com/cdn/shop/files/DSC03682.jpg?v=1745324737&width=1946",
+      "imageCreditUrl": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%A8%D8%B5%D9%84%D9%87%20%D8%A7%D9%84%D9%81%D8%B3%D8%AA%D9%82.jpeg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -1096,9 +870,9 @@
       "description": "",
       "basePrice": 36,
       "isInitialPrice": false,
-      "image": "https://images.deliveryhero.io/image/menu-import-gateway-prd/regions/ME/chains/HS-HMF/56cf4da9599c6835fd40f5514d0089aa.jpg?quality=75&webp=true&width=1440",
+      "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%A8%D9%8A%D9%86%20%D9%86%D8%A7%D8%B1%D9%8A%D9%86.jpeg",
       "imageCredit": "Image source: images.deliveryhero.io",
-      "imageCreditUrl": "https://images.deliveryhero.io/image/menu-import-gateway-prd/regions/ME/chains/HS-HMF/56cf4da9599c6835fd40f5514d0089aa.jpg?quality=75&webp=true&width=1440",
+      "imageCreditUrl": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%A8%D9%8A%D9%86%20%D9%86%D8%A7%D8%B1%D9%8A%D9%86.jpeg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -1270,7 +1044,7 @@
     },
     {
       "id": "menu-fixed-8",
-      "name": "عش بلبل",
+      "name": "عش البلبل",
       "category": "oriental",
       "description": "",
       "basePrice": 55,
@@ -1329,7 +1103,7 @@
     },
     {
       "id": "menu-fixed-9",
-      "name": "حلاوة جبن",
+      "name": "حلاوة الجبن",
       "category": "oriental",
       "description": "",
       "basePrice": 40,
@@ -1393,9 +1167,9 @@
       "description": "",
       "basePrice": 95,
       "isInitialPrice": false,
-      "image": "https://static.wixstatic.com/media/d21864_408b6b37d6a049008fd3b5d02ba37f60~mv2.jpg/v1/fill/w_480%2Ch_534%2Cal_c%2Cq_80%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/d21864_408b6b37d6a049008fd3b5d02ba37f60~mv2.jpg",
+      "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D9%81%D8%B3%D8%AA%D9%82%20%D8%AF%D9%88%D9%84%D9%85%D8%A7.jpeg",
       "imageCredit": "Image source: static.wixstatic.com",
-      "imageCreditUrl": "https://static.wixstatic.com/media/d21864_408b6b37d6a049008fd3b5d02ba37f60~mv2.jpg/v1/fill/w_480%2Ch_534%2Cal_c%2Cq_80%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/d21864_408b6b37d6a049008fd3b5d02ba37f60~mv2.jpg",
+      "imageCreditUrl": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D9%81%D8%B3%D8%AA%D9%82%20%D8%AF%D9%88%D9%84%D9%85%D8%A7.jpeg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -1576,9 +1350,9 @@
       "description": "",
       "basePrice": 32,
       "isInitialPrice": false,
-      "image": "https://www.eldahan.com/foods/Milk_Cr%C3%A8me_Feteer.jpg",
+      "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D9%81%D8%B7%D9%8A%D8%B1%20%D8%A8%D8%A7%D9%84%D8%AD%D9%84%D9%8A%D8%A8.jpeg",
       "imageCredit": "Image source: www.eldahan.com",
-      "imageCreditUrl": "https://www.eldahan.com/foods/Milk_Cr%C3%A8me_Feteer.jpg",
+      "imageCreditUrl": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D9%81%D8%B7%D9%8A%D8%B1%20%D8%A8%D8%A7%D9%84%D8%AD%D9%84%D9%8A%D8%A8.jpeg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -1637,9 +1411,9 @@
       "description": "",
       "basePrice": 38,
       "isInitialPrice": false,
-      "image": "https://wholesale.herbsnbeans.co.uk/cdn/shop/files/abu-walad-sandwich-biscuits.jpg?v=1772104055&width=3840",
+      "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%A8%D8%B3%D9%83%D9%88%D8%AA%D8%A9%20%D8%A8%D8%A7%D9%84%D9%82%D8%B4%D8%B7%D8%A9.jpeg",
       "imageCredit": "Image source: wholesale.herbsnbeans.co.uk",
-      "imageCreditUrl": "https://wholesale.herbsnbeans.co.uk/cdn/shop/files/abu-walad-sandwich-biscuits.jpg?v=1772104055&width=3840",
+      "imageCreditUrl": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%A8%D8%B3%D9%83%D9%88%D8%AA%D8%A9%20%D8%A8%D8%A7%D9%84%D9%82%D8%B4%D8%B7%D8%A9.jpeg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -1757,9 +1531,9 @@
       "description": "",
       "basePrice": 40,
       "isInitialPrice": false,
-      "image": "https://falasteenifoodie.com/wp-content/uploads/2025/03/Middle-Eastern-Warbat-Bil-Ashta-1024x754.jpg",
+      "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D9%88%D8%B1%D8%A8%D8%A7%D8%AA%20%D8%A8%D8%A7%D9%84%D9%82%D8%B4%D8%B7%D8%A9.jpeg",
       "imageCredit": "Image source: falasteenifoodie.com",
-      "imageCreditUrl": "https://falasteenifoodie.com/wp-content/uploads/2025/03/Middle-Eastern-Warbat-Bil-Ashta-1024x754.jpg",
+      "imageCreditUrl": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D9%88%D8%B1%D8%A8%D8%A7%D8%AA%20%D8%A8%D8%A7%D9%84%D9%82%D8%B4%D8%B7%D8%A9.jpeg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -1813,14 +1587,14 @@
     },
     {
       "id": "menu-fixed-17",
-      "name": "برمه حلبي بالقشطة",
+      "name": "كنافة برمة بالقشطة",
       "category": "oriental",
       "description": "",
       "basePrice": 45,
       "isInitialPrice": false,
-      "image": "https://media.zid.store/thumbs/909c78da-e62f-4a46-9c02-d266b83c09f3/054e3ba7-c1a1-4fb1-ba88-b1be64dcc91d-thumbnail-770x770-70.jpg",
+      "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%A8%D8%B1%D9%85%D8%A9%20%D8%A8%D8%A7%D9%84%D9%82%D8%B4%D8%B7%D8%A9.jpeg",
       "imageCredit": "Image source: media.zid.store",
-      "imageCreditUrl": "https://media.zid.store/thumbs/909c78da-e62f-4a46-9c02-d266b83c09f3/054e3ba7-c1a1-4fb1-ba88-b1be64dcc91d-thumbnail-770x770-70.jpg",
+      "imageCreditUrl": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%A8%D8%B1%D9%85%D8%A9%20%D8%A8%D8%A7%D9%84%D9%82%D8%B4%D8%B7%D8%A9.jpeg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -1879,9 +1653,9 @@
       "description": "",
       "basePrice": 40,
       "isInitialPrice": false,
-      "image": "https://alsultanoglu.com/cdn/shop/files/1_0cbbf28e-63a2-4ad6-8c4c-0afd9966bfc8_1024x1024.png?v=1720509901",
+      "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D9%87%D8%B1%D9%8A%D8%B3%D8%A9%20%D8%A8%D8%A7%D9%84%D9%82%D8%B4%D8%B7%D8%A9.jpeg",
       "imageCredit": "Image source: alsultanoglu.com",
-      "imageCreditUrl": "https://alsultanoglu.com/cdn/shop/files/1_0cbbf28e-63a2-4ad6-8c4c-0afd9966bfc8_1024x1024.png?v=1720509901",
+      "imageCreditUrl": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D9%87%D8%B1%D9%8A%D8%B3%D8%A9%20%D8%A8%D8%A7%D9%84%D9%82%D8%B4%D8%B7%D8%A9.jpeg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -1935,14 +1709,14 @@
     },
     {
       "id": "menu-fixed-19",
-      "name": "مياه صغير",
+      "name": "مياه صغيرة",
       "category": "beverages",
       "description": "",
       "basePrice": 3,
       "isInitialPrice": false,
-      "image": "https://ik.imagekit.io/pimberly/595e406f0f15f30010780448/6e6a9e01/66788e6c4b07950019667018/NL10016_01.jpg?tr=w-600%2Ch-600%2Ccm-pad_resize%2Cbg-FFFFFF",
+      "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D9%85%D9%8A%D8%A7%D9%87%20%D8%B5%D8%BA%D9%8A%D8%B1%D9%89.jpeg",
       "imageCredit": "Image source: ik.imagekit.io",
-      "imageCreditUrl": "https://ik.imagekit.io/pimberly/595e406f0f15f30010780448/6e6a9e01/66788e6c4b07950019667018/NL10016_01.jpg?tr=w-600%2Ch-600%2Ccm-pad_resize%2Cbg-FFFFFF",
+      "imageCreditUrl": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D9%85%D9%8A%D8%A7%D9%87%20%D8%B5%D8%BA%D9%8A%D8%B1%D9%89.jpeg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -1996,14 +1770,14 @@
     },
     {
       "id": "menu-fixed-20",
-      "name": "مياه كبير",
+      "name": "مياه كبيرة",
       "category": "beverages",
       "description": "",
       "basePrice": 5,
       "isInitialPrice": false,
-      "image": "https://aqua-amore.com/cdn/shop/collections/Radnor-1500ml-Plastic-Bottl-247x300_large.jpg?v=1755596553",
+      "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D9%85%D9%8A%D8%A7%D9%87%20%D9%83%D8%A8%D9%8A%D8%B1%D8%A9.jpeg",
       "imageCredit": "Image source: aqua-amore.com",
-      "imageCreditUrl": "https://aqua-amore.com/cdn/shop/collections/Radnor-1500ml-Plastic-Bottl-247x300_large.jpg?v=1755596553",
+      "imageCreditUrl": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D9%85%D9%8A%D8%A7%D9%87%20%D9%83%D8%A8%D9%8A%D8%B1%D8%A9.jpeg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -2057,12 +1831,12 @@
     },
     {
       "id": "menu-fixed-21",
-      "name": "كوكا كولا",
+      "name": "كوكاكولا",
       "category": "beverages",
       "description": "",
       "basePrice": 3,
       "isInitialPrice": false,
-      "image": "/coca-cola.jpg",
+      "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D9%83%D9%88%D9%83%D9%88%D9%84%D8%A7.jpeg",
       "imageCredit": "Ossewa — CC BY-SA 4.0",
       "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Coca-Cola_330ml_can.jpg",
       "isAvailable": true,
@@ -2118,14 +1892,14 @@
     },
     {
       "id": "menu-fixed-22",
-      "name": "سودا",
+      "name": "صودا",
       "category": "beverages",
       "description": "",
       "basePrice": 3,
       "isInitialPrice": false,
-      "image": "https://www.ready2drink.de/cdn/shop/products/10227_r2d_Schweppes_SodaWater_1A_1080x1080px_230321_720x.png?v=1679399038",
+      "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%B5%D9%88%D8%AF%D8%A7.jpeg",
       "imageCredit": "Image source: www.ready2drink.de",
-      "imageCreditUrl": "https://www.ready2drink.de/cdn/shop/products/10227_r2d_Schweppes_SodaWater_1A_1080x1080px_230321_720x.png?v=1679399038",
+      "imageCreditUrl": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%B5%D9%88%D8%AF%D8%A7.jpeg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -2184,9 +1958,9 @@
       "description": "",
       "basePrice": 3,
       "isInitialPrice": false,
-      "image": "https://clickandcollect.scandipark.dk/media/image/product/9712/lg/sprite-05l-plus-pant.jpg",
+      "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%B3%D8%A8%D8%B1%D8%A7%D9%8A%D8%AA.jpeg",
       "imageCredit": "Image source: clickandcollect.scandipark.dk",
-      "imageCreditUrl": "https://clickandcollect.scandipark.dk/media/image/product/9712/lg/sprite-05l-plus-pant.jpg",
+      "imageCreditUrl": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%B3%D8%A8%D8%B1%D8%A7%D9%8A%D8%AA.jpeg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -2237,77 +2011,6 @@
           ]
         }
       ]
-    },
-    {
-      "id": "healthy-syrup",
-      "name": "قطر صحي",
-      "category": "other",
-      "description": "قطر صحي بديل للقطر العادي، متوفر بأحجام متعددة.",
-      "basePrice": 2,
-      "isInitialPrice": false,
-      "image": "https://herbal-dynasty.com/5697-large_default/%D8%AC%D9%88%D8%B3%D9%88%D9%8A%D8%AA-%D9%82%D8%B7%D8%B1-%D9%84%D9%84%D8%AD%D9%84%D9%88%D9%8A%D8%A7%D8%AA-%D8%AF%D9%88%D9%86-%D8%B3%D9%83%D8%B1-500-%D9%85%D9%84.webp",
-      "imageCredit": "Herbal Dynasty — جوسويت قطر للحلويات دون سكر",
-      "imageCreditUrl": "https://herbal-dynasty.com/%D8%B9%D8%B3%D9%84%D8%A7%D8%AA-%D9%88%D9%85%D8%AD%D9%84%D9%8A%D8%A7%D8%AA/1007-%D8%AC%D9%88%D8%B3%D9%88%D9%8A%D8%AA-%D9%82%D8%B7%D8%B1-%D9%84%D9%84%D8%AD%D9%84%D9%88%D9%8A%D8%A7%D8%AA-%D8%AF%D9%88%D9%86-%D8%B3%D9%83%D8%B1-500-%D9%85%D9%84",
-      "isAvailable": true,
-      "featured": false,
-      "variants": [
-        {
-          "id": "healthy-syrup-XS",
-          "name": "حجم XS",
-          "price": 2,
-          "dineInPrice": 2,
-          "isDefault": true
-        },
-        {
-          "id": "healthy-syrup-S",
-          "name": "حجم S",
-          "price": 4,
-          "dineInPrice": 4,
-          "isDefault": false
-        },
-        {
-          "id": "healthy-syrup-M",
-          "name": "حجم M",
-          "price": 6,
-          "dineInPrice": 6,
-          "isDefault": false
-        },
-        {
-          "id": "healthy-syrup-L",
-          "name": "حجم L",
-          "price": 8,
-          "dineInPrice": 8,
-          "isDefault": false
-        },
-        {
-          "id": "healthy-syrup-XL",
-          "name": "حجم XL",
-          "price": 10,
-          "dineInPrice": 10,
-          "isDefault": false
-        },
-        {
-          "id": "healthy-syrup-2-5",
-          "name": "حجم 2.5",
-          "price": 12,
-          "dineInPrice": 12,
-          "isDefault": false
-        },
-        {
-          "id": "healthy-syrup-3",
-          "name": "حجم 3",
-          "price": 14,
-          "dineInPrice": 14,
-          "isDefault": false
-        },
-        {
-          "id": "healthy-syrup-3-5",
-          "name": "حجم 3.5",
-          "price": 16,
-          "dineInPrice": 16,
-          "isDefault": false
-        }
-      ]
     }
   ],
   "orders": [
@@ -2317,7 +2020,7 @@
       "items": [
         {
           "productId": "menu-1",
-          "name": "كنافة اسطنبولية بالفستق الناعم",
+          "name": "اسطنبولية بحشوة الجبنة والفستق الحلبي",
           "category": "charcoal",
           "variantId": "menu-1-XS",
           "variantName": "حجم XS · استبدال القطر العادي بقطر صحي: XS",
@@ -2346,7 +2049,7 @@
       "items": [
         {
           "productId": "menu-1",
-          "name": "كنافة اسطنبولية بالفستق الناعم",
+          "name": "اسطنبولية بحشوة الجبنة والفستق الحلبي",
           "category": "charcoal",
           "variantId": "menu-1-XS",
           "variantName": "حجم XS · إضافة بوظة، استبدال القطر العادي بقطر صحي: 3",
@@ -2373,7 +2076,7 @@
       "items": [
         {
           "productId": "prod-6",
-          "name": "إسطنبولية بالشوكولاتة (نوتيلا، لوتس، زبدة الفستق، شوكولاتة بيضاء)",
+          "name": "كنافة اسطنبولية بالشكولاتة",
           "variantId": "v-6-xs",
           "variantName": "صحن شخصي (XS)",
           "price": 12,
@@ -2399,7 +2102,7 @@
       "items": [
         {
           "productId": "prod-1",
-          "name": "إسطنبولية بالقشطة",
+          "name": "كنافة اسطنبولية بالقشطة",
           "variantId": "v-1-m",
           "variantName": "حجم M (وسط)",
           "price": 50,
@@ -2407,7 +2110,7 @@
         },
         {
           "productId": "prod-5",
-          "name": "كنافة نابلسية ناعمة ع الفحم",
+          "name": "كنافة نابلسية ناعمة",
           "variantId": "v-5-xs",
           "variantName": "صحن شخصي (XS)",
           "price": 10,
@@ -2431,7 +2134,7 @@
       "items": [
         {
           "productId": "prod-2",
-          "name": "إسطنبولية محيرة",
+          "name": "كنافة اسطنبولية محيرة",
           "variantId": "v-2-l",
           "variantName": "حجم L (كبير)",
           "price": 60,
@@ -2455,7 +2158,7 @@
       "items": [
         {
           "productId": "prod-6",
-          "name": "إسطنبولية بالشوكولاتة (نوتيلا، لوتس، زبدة الفستق، شوكولاتة بيضاء)",
+          "name": "كنافة اسطنبولية بالشكولاتة",
           "variantId": "v-6-s",
           "variantName": "حجم صغير (S)",
           "price": 25,
@@ -2479,7 +2182,7 @@
       "items": [
         {
           "productId": "prod-3",
-          "name": "إسطنبولية بالفستق الحلبي المطحون ناعم",
+          "name": "اسطنبولية بحشوة الجبنة والفستق الحلبي",
           "variantId": "v-3-xl",
           "variantName": "حجم XL (عائلي فاخر)",
           "price": 100,
@@ -2487,7 +2190,7 @@
         },
         {
           "productId": "prod-8",
-          "name": "برجر كُومُر كُونافيه (Kömür Künefe Burger)",
+          "name": "كنافة برغر منقدر نضيف شكولاتة",
           "variantId": "v-8-s",
           "variantName": "حجم S",
           "price": 30,
@@ -2511,7 +2214,7 @@
       "items": [
         {
           "productId": "prod-4",
-          "name": "إسطنبولية إكسترا فستق حلبي",
+          "name": "اسطنبولية بحشوة الجبنة والفستق الحلبي",
           "variantId": "v-4-m",
           "variantName": "حجم M (وسط)",
           "price": 60,
@@ -2535,7 +2238,7 @@
       "items": [
         {
           "productId": "prod-5",
-          "name": "كنافة نابلسية ناعمة ع الفحم",
+          "name": "كنافة نابلسية ناعمة",
           "variantId": "v-5-3k",
           "variantName": "سدر مناسبات 3 كغم",
           "price": 110,
@@ -2559,7 +2262,7 @@
       "items": [
         {
           "productId": "prod-7",
-          "name": "إسطنبولية محشوة جبنة وفستق حلبي",
+          "name": "اسطنبولية بحشوة الجبنة والفستق الحلبي",
           "variantId": "v-7-s",
           "variantName": "حجم S (شخصي)",
           "price": 25,
@@ -2567,7 +2270,7 @@
         },
         {
           "productId": "prod-6",
-          "name": "إسطنبولية بالشوكولاتة (نوتيلا، لوتس، زبدة الفستق، شوكولاتة بيضاء)",
+          "name": "كنافة اسطنبولية بالشكولاتة",
           "variantId": "v-6-xs",
           "variantName": "صحن شخصي (XS)",
           "price": 12,
@@ -2591,7 +2294,7 @@
       "items": [
         {
           "productId": "prod-1",
-          "name": "إسطنبولية بالقشطة",
+          "name": "كنافة اسطنبولية بالقشطة",
           "variantId": "v-1-xl",
           "variantName": "حجم XL (عائلي فاخر)",
           "price": 95,
@@ -2615,7 +2318,7 @@
       "items": [
         {
           "productId": "prod-2",
-          "name": "إسطنبولية محيرة",
+          "name": "كنافة اسطنبولية محيرة",
           "variantId": "v-2-xs",
           "variantName": "حجم XS (صغير شخصي)",
           "price": 10,
@@ -2639,7 +2342,7 @@
       "items": [
         {
           "productId": "prod-3",
-          "name": "إسطنبولية بالفستق الحلبي المطحون ناعم",
+          "name": "اسطنبولية بحشوة الجبنة والفستق الحلبي",
           "variantId": "v-3-l",
           "variantName": "حجم L (كبير)",
           "price": 80,
@@ -2647,7 +2350,7 @@
         },
         {
           "productId": "prod-4",
-          "name": "إسطنبولية إكسترا فستق حلبي",
+          "name": "اسطنبولية بحشوة الجبنة والفستق الحلبي",
           "variantId": "v-4-xs",
           "variantName": "حجم XS (صغير شخصي)",
           "price": 15,
@@ -2671,7 +2374,7 @@
       "items": [
         {
           "productId": "prod-8",
-          "name": "برجر كُومُر كُونافيه (Kömür Künefe Burger)",
+          "name": "كنافة برغر منقدر نضيف شكولاتة",
           "variantId": "v-8-xs",
           "variantName": "حجم XS",
           "price": 13,
@@ -2695,7 +2398,7 @@
       "items": [
         {
           "productId": "prod-5",
-          "name": "كنافة نابلسية ناعمة ع الفحم",
+          "name": "كنافة نابلسية ناعمة",
           "variantId": "v-5-xl",
           "variantName": "حجم XL (سدر عائلي)",
           "price": 76,
@@ -2703,7 +2406,7 @@
         },
         {
           "productId": "prod-7",
-          "name": "إسطنبولية محشوة جبنة وفستق حلبي",
+          "name": "اسطنبولية بحشوة الجبنة والفستق الحلبي",
           "variantId": "v-7-xs",
           "variantName": "حجم XS (صغير شخصي)",
           "price": 13,
@@ -2727,7 +2430,7 @@
       "items": [
         {
           "productId": "prod-6",
-          "name": "إسطنبولية بالشوكولاتة (نوتيلا، لوتس، زبدة الفستق، شوكولاتة بيضاء)",
+          "name": "كنافة اسطنبولية بالشكولاتة",
           "variantId": "v-6-xs",
           "variantName": "صحن شخصي (XS)",
           "price": 12,
@@ -2735,7 +2438,7 @@
         },
         {
           "productId": "prod-1",
-          "name": "إسطنبولية بالقشطة",
+          "name": "كنافة اسطنبولية بالقشطة",
           "variantId": "v-1-s",
           "variantName": "حجم S (شخصي)",
           "price": 25,
@@ -2759,7 +2462,7 @@
       "items": [
         {
           "productId": "prod-5",
-          "name": "كنافة نابلسية ناعمة ع الفحم",
+          "name": "كنافة نابلسية ناعمة",
           "variantId": "v-5-25k",
           "variantName": "سدر مناسبات 2.5 كغم",
           "price": 90,
@@ -2783,7 +2486,7 @@
       "items": [
         {
           "productId": "prod-2",
-          "name": "إسطنبولية محيرة",
+          "name": "كنافة اسطنبولية محيرة",
           "variantId": "v-2-m",
           "variantName": "حجم M (وسط)",
           "price": 40,
@@ -2791,7 +2494,7 @@
         },
         {
           "productId": "prod-8",
-          "name": "برجر كُومُر كُونافيه (Kömür Künefe Burger)",
+          "name": "كنافة برغر منقدر نضيف شكولاتة",
           "variantId": "v-8-s",
           "variantName": "حجم S",
           "price": 30,

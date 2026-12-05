@@ -181,7 +181,7 @@ export function MenuPage({ products, filters, onFilterChange, onNavigateToProduc
                 <div className="km3-menu__purchase">
                   <button className="km3-menu__cta" type="button" disabled={!selected.isAvailable}
                     onClick={() => onNavigateToProduct(selected.id)}>
-                    <span>{selected.isAvailable ? 'اختار الحجم واطلب' : 'مش متوفر هسا'}</span>
+                    <span>{selected.isAvailable ? 'اختار الحجم واطلب' : 'مش متوفر الآن'}</span>
                     <ArrowLeft size={21} aria-hidden="true" />
                   </button>
                   <span className="km3-menu__price"><small>يبدأ من</small><strong><bdi>{startingPrice}</bdi> <em>₪</em></strong></span>

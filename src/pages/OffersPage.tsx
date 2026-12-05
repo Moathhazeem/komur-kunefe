@@ -31,7 +31,7 @@ export const OffersPage: React.FC<OffersPageProps> = ({ offers, onNavigate }) =>
         <div className="bg-white border border-orange-100 rounded-3xl p-12 text-center space-y-3 max-w-lg mx-auto shadow-xs">
           <Tag className="w-10 h-10 text-orange-400 mx-auto" />
           <h3 className="text-lg font-bold text-slate-900 font-heading">
-            ما في عروض موسمية شغّالة هسا
+            ما في عروض موسمية شغّالة الآن
           </h3>
           <p className="text-xs text-slate-500">
             تابعونا أول بأول ع الإنستغرام عشان ما يروح عليكم عروض الأعياد والمناسبات الجاية.
@@ -101,7 +101,7 @@ export const OffersPage: React.FC<OffersPageProps> = ({ offers, onNavigate }) =>
                   onClick={() => onNavigate('menu')}
                   className="px-6 py-2.5 min-h-[44px] rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold text-xs shadow-md flex items-center justify-center gap-1.5 transition-transform hover:scale-105 active:scale-95"
                 >
-                  <span>اطلب العرض هسا</span>
+                  <span>اطلب العرض الآن</span>
                   <ArrowLeft className="w-3.5 h-3.5" />
                 </button>
               </div>

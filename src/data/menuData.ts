@@ -8,58 +8,42 @@ const sauces = ['نوتيلا', 'لوتس', 'زبدة الفستق', 'شوكول
 
 const images = {
   feteer: 'https://sceneeats.com/Content/Admin/Uploads/Articles/ArticleImages/4c8499ea-1027-4753-805e-344007eb5920.jpg',
-  baklavaIceCream: 'https://d1w7312wesee68.cloudfront.net/zs8MP5aUHuJ4BTNjjlx5AIX_aRZPuBvx_oX_LPcoW0M/resize%3Afit%3A720%3A720/plain/s3%3A/toasttab/restaurants/restaurant-206988000000000000/menu/images/item-c9b0020c-30fe-457d-a053-f8a8d4b53546.jpg',
-  bormaPistachio: 'https://sweetsjerusalem.com/cdn/shop/files/DSC03682.jpg?v=1745324737&width=1946',
-  burmaCream: 'https://media.zid.store/thumbs/909c78da-e62f-4a46-9c02-d266b83c09f3/054e3ba7-c1a1-4fb1-ba88-b1be64dcc91d-thumbnail-770x770-70.jpg',
-  cheeseKunafa: 'https://images.deliveryhero.io/image/menu-import-gateway-prd/regions/ME/chains/HS-HMF/56cf4da9599c6835fd40f5514d0089aa.jpg?quality=75&webp=true&width=1440',
-  pistachioBurma: 'https://static.wixstatic.com/media/d21864_408b6b37d6a049008fd3b5d02ba37f60~mv2.jpg/v1/fill/w_480%2Ch_534%2Cal_c%2Cq_80%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/d21864_408b6b37d6a049008fd3b5d02ba37f60~mv2.jpg',
   trilece: 'https://www.ismailkaratas.com.tr/img/yenitarif/2285/trelice.jpg',
-  feteerMilk: 'https://www.eldahan.com/foods/Milk_Cr%C3%A8me_Feteer.jpg',
-  creamBiscuits: 'https://wholesale.herbsnbeans.co.uk/cdn/shop/files/abu-walad-sandwich-biscuits.jpg?v=1772104055&width=3840',
-  warbat: 'https://falasteenifoodie.com/wp-content/uploads/2025/03/Middle-Eastern-Warbat-Bil-Ashta-1024x754.jpg',
-  harissaAshta: 'https://alsultanoglu.com/cdn/shop/files/1_0cbbf28e-63a2-4ad6-8c4c-0afd9966bfc8_1024x1024.png?v=1720509901',
-  waterSmall: 'https://ik.imagekit.io/pimberly/595e406f0f15f30010780448/6e6a9e01/66788e6c4b07950019667018/NL10016_01.jpg?tr=w-600%2Ch-600%2Ccm-pad_resize%2Cbg-FFFFFF',
-  waterLarge: 'https://aqua-amore.com/cdn/shop/collections/Radnor-1500ml-Plastic-Bottl-247x300_large.jpg?v=1755596553',
-  cola: '/coca-cola.jpg',
-  soda: 'https://www.ready2drink.de/cdn/shop/products/10227_r2d_Schweppes_SodaWater_1A_1080x1080px_230321_720x.png?v=1679399038',
-  sprite: 'https://clickandcollect.scandipark.dk/media/image/product/9712/lg/sprite-05l-plus-pant.jpg',
-  healthySyrup: 'https://herbal-dynasty.com/5697-large_default/%D8%AC%D9%88%D8%B3%D9%88%D9%8A%D8%AA-%D9%82%D8%B7%D8%B1-%D9%84%D9%84%D8%AD%D9%84%D9%88%D9%8A%D8%A7%D8%AA-%D8%AF%D9%88%D9%86-%D8%B3%D9%83%D8%B1-500-%D9%85%D9%84.webp',
 };
 
 const hackathonPhoto = (file: string) => `/هاكثون%20سلوك%20المشتري/${encodeURIComponent(file)}`;
+const newProductPhoto = (file: string) => `/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/${encodeURIComponent(file)}`;
 
 const productImages: Record<string, string> = {
-  'كنافة اسطنبولية بالفستق الناعم': hackathonPhoto('كنافة اسطنبولية بالفستق الناعم.jpeg'),
-  'كنافة اسطنبولية فستق أكسترا': hackathonPhoto('هاي بدل كنافة اسطنبولية فستق اكسترا.jpeg'),
   'كنافة نابلسية ناعمة': hackathonPhoto('هاي بدل كنافة ناعمة.jpeg'),
   'كنافة اسطنبولية محيرة': hackathonPhoto('هاي بدل كنافة اسطنبولية محيرة.jpeg'),
-  'اسطنبولية بحشوة الجبن والفستق الحلبي': '/media/kunafa-pistachio-hero.webp',
-  'اسطنبولية بالقشطة': '/media/menu-art/cream-kunafa-hero.webp',
-  'كنافة برغر': hackathonPhoto('هاي بدل البرغر.jpeg'),
-  'كنافة اسطنبولية بالشوكولاته': hackathonPhoto('هاي بدل كنافة اسطنبولية بالشكولاتة.jpeg'),
+  'اسطنبولية بحشوة الجبنة والفستق الحلبي': '/media/kunafa-pistachio-hero.webp',
+  'كنافة اسطنبولية بالقشطة': '/media/menu-art/cream-kunafa-hero.webp',
+  'كنافة برغر منقدر نضيف شكولاتة': hackathonPhoto('هاي بدل البرغر.jpeg'),
+  'كنافة اسطنبولية بالشكولاتة': hackathonPhoto('هاي بدل كنافة اسطنبولية بالشكولاتة.jpeg'),
   'فطير السلطان': hackathonPhoto('هاي بدل فطير السلطان.jpeg'),
-  'بقلاوة بالبوظة': images.baklavaIceCream,
-  'كنافة برمة بالجبنة': '/media/menu-art/burma-rolls-hero.webp',
-  'بصله فستق': images.bormaPistachio,
-  'بين نارين': images.cheeseKunafa,
+  'بقلاوة بالبوظة': newProductPhoto('بقلاوة بالبوظة.jpeg'),
+  'كنافة برمة بالجبنة': newProductPhoto('كنافة برمة بالجبنة.jpeg'),
+  'بصله الفستق': newProductPhoto('بصله الفستق.jpeg'),
+  'كنافة برمة بالقشطة': newProductPhoto('برمة بالقشطة.jpeg'),
+  'بين نارين': newProductPhoto('بين نارين.jpeg'),
   'خدود': hackathonPhoto('عندي هدول التنتين بدل الخدود لانو يلي حاطتها غلط.jpeg'),
   'مدلوقة': hackathonPhoto('هاي بدل المدلوقة.jpeg'),
-  'عش بلبل': hackathonPhoto('في هاي الصورة احلى لعش البلبل.jpeg'),
-  'حلاوة جبن': hackathonPhoto('هاي بدل حلاوة الجبن.jpeg'),
-  'اصابع فستق دولما': images.pistachioBurma,
+  'عش البلبل': hackathonPhoto('في هاي الصورة احلى لعش البلبل.jpeg'),
+  'حلاوة الجبن': hackathonPhoto('هاي بدل حلاوة الجبن.jpeg'),
+  'اصابع فستق دولما': newProductPhoto('فستق دولما.jpeg'),
   'ترليشيا': images.trilece,
   'فطير بالجبنة': images.feteer,
-  'فطير بالحليب': images.feteerMilk,
-  'بسكويت بالقشطة': images.creamBiscuits,
+  'فطير بالحليب': newProductPhoto('فطير بالحليب.jpeg'),
+  'بسكويت بالقشطة': newProductPhoto('بسكوتة بالقشطة.jpeg'),
   'اصابع بالقشطة': hackathonPhoto('هاي بدل اصابع بالقشطة.jpeg'),
-  'وربات بالقشطة': images.warbat,
-  'برمه حلبي بالقشطة': images.burmaCream,
-  'هريسة بالقشطة': images.harissaAshta,
-  'مياه صغير': images.waterSmall,
-  'مياه كبير': images.waterLarge,
-  'كوكا كولا': images.cola,
-  'سودا': images.soda,
-  'سبرايت': images.sprite,
+  'وربات بالقشطة': newProductPhoto('وربات بالقشطة.jpeg'),
+  'هريسة بالقشطة': newProductPhoto('هريسة بالقشطة.jpeg'),
+  'مياه صغيرة': newProductPhoto('مياه صغيرى.jpeg'),
+  'مياه كبيرة': newProductPhoto('مياه كبيرة.jpeg'),
+  'كوكاكولا': newProductPhoto('كوكولا.jpeg'),
+  'صودا': newProductPhoto('صودا.jpeg'),
+  'سبرايت': newProductPhoto('سبرايت.jpeg'),
 };
 
 const imageFields = (name: string) => {
@@ -78,32 +62,31 @@ const imageFields = (name: string) => {
 };
 
 const sized = [
-  ['كنافة اسطنبولية بالفستق الناعم', 'charcoal', [15, 30, 55, 80, 100, 135, 165, 190], [null, null, 63, 90, 110, 145, 175, 200], iceCream],
-  ['كنافة اسطنبولية فستق أكسترا', 'charcoal', [15, 30, 60, 85, 110, 150, 180, 210], [null, null, 68, 90, 110, 160, 190, 220], iceCream],
   ['كنافة نابلسية ناعمة', 'charcoal', [10, 20, 40, 58, 76, 90, 110, 125], [null, null, 48, 67, 86, 100, 120, 135], iceCream],
   ['كنافة اسطنبولية محيرة', 'charcoal', [10, 20, 40, 60, 85, 110, 120, 140], [null, 30, 48, 70, 95, 120, 130, 150], iceCream],
-  ['اسطنبولية بحشوة الجبن والفستق الحلبي', 'charcoal', [13, 25, 52, 75, 100, 130, 155, 180], [null, null, 60, 85, 110, 140, 165, 190], iceCream],
-  ['اسطنبولية بالقشطة', 'charcoal', [12, 25, 50, 75, 95, 125, 150, 175], [null, null, 58, 85, 105, 135, 160, 185], [{ name: 'حشوة بالفستق', price: 3 }, ...iceCream]],
-  ['كنافة برغر', 'charcoal', [15, 35], [null, null], sauces, ['XS', 'S']],
-  ['كنافة اسطنبولية بالشوكولاته', 'nutella', [12, 25], [null, null], sauces, ['XS', 'S']],
+  ['اسطنبولية بحشوة الجبنة والفستق الحلبي', 'charcoal', [13, 25, 52, 75, 100, 130, 155, 180], [null, null, 60, 85, 110, 140, 165, 190], iceCream],
+  ['كنافة اسطنبولية بالقشطة', 'charcoal', [12, 25, 50, 75, 95, 125, 150, 175], [null, null, 58, 85, 105, 135, 160, 185], [{ name: 'حشوة بالفستق', price: 3 }, ...iceCream]],
+  ['كنافة برغر منقدر نضيف شكولاتة', 'charcoal', [15, 35], [null, null], sauces, ['XS', 'S']],
+  ['كنافة اسطنبولية بالشكولاتة', 'nutella', [12, 25], [null, null], sauces, ['XS', 'S']],
 ];
 
 const fixed = [
   ['فطير السلطان', 40, 'oriental'], ['بقلاوة بالبوظة', 15, 'oriental'], ['كنافة برمة بالجبنة', 36, 'oriental'],
-  ['بصله فستق', 95, 'oriental'], ['بين نارين', 36, 'oriental'],
-  ['خدود', 45, 'oriental'], ['مدلوقة', 50, 'oriental'], ['عش بلبل', 55, 'oriental'], ['حلاوة جبن', 40, 'oriental'],
+  ['بصله الفستق', 95, 'oriental'], ['بين نارين', 36, 'oriental'],
+  ['خدود', 45, 'oriental'], ['مدلوقة', 50, 'oriental'], ['عش البلبل', 55, 'oriental'], ['حلاوة الجبن', 40, 'oriental'],
   ['اصابع فستق دولما', 95, 'oriental'], ['ترليشيا', 50, 'oriental'], ['فطير بالجبنة', 34, 'oriental'],
   ['فطير بالحليب', 32, 'oriental'], ['بسكويت بالقشطة', 38, 'oriental'], ['اصابع بالقشطة', 40, 'oriental'],
-  ['وربات بالقشطة', 40, 'oriental'], ['برمه حلبي بالقشطة', 45, 'oriental'], ['هريسة بالقشطة', 40, 'oriental'],
-  ['مياه صغير', 3, 'beverages'], ['مياه كبير', 5, 'beverages'], ['كوكا كولا', 3, 'beverages'],
-  ['سودا', 3, 'beverages'], ['سبرايت', 3, 'beverages'],
+  ['وربات بالقشطة', 40, 'oriental'], ['كنافة برمة بالقشطة', 45, 'oriental'], ['هريسة بالقشطة', 40, 'oriental'],
+  ['مياه صغيرة', 3, 'beverages'], ['مياه كبيرة', 5, 'beverages'], ['كوكاكولا', 3, 'beverages'],
+  ['صودا', 3, 'beverages'], ['سبرايت', 3, 'beverages'],
 ];
 
 export const OFFICIAL_PRODUCTS: Product[] = [
   ...sized.map(([name, category, dineIn, takeaway, addOns, customSizes]: any, index) => {
+    const productId = `menu-${[3, 4, 5, 6, 7, 8][index]}`;
     const itemSizes: string[] = customSizes ?? sizes;
     const variants = itemSizes.map((size, i) => ({
-      id: `menu-${index + 1}-${size.replace('.', '-')}`,
+      id: `${productId}-${size.replace('.', '-')}`,
       name: `حجم ${size}`,
       price: dineIn[i],
       dineInPrice: dineIn[i],
@@ -111,22 +94,20 @@ export const OFFICIAL_PRODUCTS: Product[] = [
       ...(i === 0 ? { isDefault: true } : {}),
     }));
     return {
-      id: `menu-${index + 1}`, name, category, description: '', basePrice: variants[0].price,
+      id: productId, name, category, description: '', basePrice: variants[0].price,
       isInitialPrice: false, ...imageFields(name), isAvailable: true, featured: false, variants, addOns,
-      addOnGroups: name === 'قطر صحي' ? [] : [healthySyrupAddOnGroup],
+      addOnGroups: [healthySyrupAddOnGroup],
     };
   }),
-  ...fixed.map(([name, price, category]: any, index) => ({
-    id: `menu-fixed-${index + 1}`, name, category, description: '', basePrice: price,
-    isInitialPrice: false, ...imageFields(name), isAvailable: true, featured: false,
-    variants: [{ id: `menu-fixed-${index + 1}-single`, name: 'حجم واحد', price, dineInPrice: price, isDefault: true }],
-    addOnGroups: [healthySyrupAddOnGroup],
-  })),
-  { 
-    id: 'healthy-syrup', name: 'قطر صحي', category: 'other', description: 'قطر صحي بديل للقطر العادي، متوفر بأحجام متعددة.',
-    basePrice: healthySyrupOptions[0].price, isInitialPrice: false, image: images.healthySyrup, imageCredit: 'Herbal Dynasty — جوسويت قطر للحلويات دون سكر', imageCreditUrl: 'https://herbal-dynasty.com/%D8%B9%D8%B3%D9%84%D8%A7%D8%AA-%D9%88%D9%85%D8%AD%D9%84%D9%8A%D8%A7%D8%AA/1007-%D8%AC%D9%88%D8%B3%D9%88%D9%8A%D8%AA-%D9%82%D8%B7%D8%B1-%D9%84%D9%84%D8%AD%D9%84%D9%88%D9%8A%D8%A7%D8%AA-%D8%AF%D9%88%D9%86-%D8%B3%D9%83%D8%B1-500-%D9%85%D9%84', isAvailable: true, featured: false,
-    variants: healthySyrupOptions.map(({ name, price }) => ({ id: `healthy-syrup-${name.replace('.', '-')}`, name: `حجم ${name}`, price, dineInPrice: price, isDefault: name === 'XS' })),
-  },
+  ...fixed.map(([name, price, category]: any, index) => {
+    const productId = `menu-fixed-${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23][index]}`;
+    return {
+      id: productId, name, category, description: '', basePrice: price,
+      isInitialPrice: false, ...imageFields(name), isAvailable: true, featured: false,
+      variants: [{ id: `${productId}-single`, name: 'حجم واحد', price, dineInPrice: price, isDefault: true }],
+      addOnGroups: [healthySyrupAddOnGroup],
+    };
+  }),
 ];
 
 export const HEALTHY_SYRUP_NOTE = 'تتوفر لدينا أصناف صحية، ويمكن استبدال القطر العادي بقطر صحي بأحجام متعددة وبأسعار تبدأ من 2 شيكل.';

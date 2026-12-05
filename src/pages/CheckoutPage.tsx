@@ -63,7 +63,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
     const code = couponCode.trim().toUpperCase();
     const today = new Date().toISOString().slice(0, 10);
     const offer = offers.find((item) => item.type === 'coupon' && item.isActive && item.couponCode?.toUpperCase() === code && item.discountPercent > 0 && item.discountPercent <= 100 && (!item.startDate || item.startDate <= today) && (!item.endDate || item.endDate >= today));
-    if (!offer) { setAppliedCoupon(null); setCouponMessage('الكوبون مش شغّال أو مش متاح هسا'); return; }
+    if (!offer) { setAppliedCoupon(null); setCouponMessage('الكوبون مش شغّال أو مش متاح الآن'); return; }
     setAppliedCoupon(offer);
     setCouponMessage(`اتطبّق خصم ${offer.discountPercent}%`);
   };
@@ -313,7 +313,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
           <ShoppingBag className="w-10 h-10" />
         </div>
         <h2 className="text-2xl font-bold text-slate-900 font-heading">
-          سلتك فاضية هسا
+          سلتك فاضية الآن
         </h2>
         <p className="text-sm text-slate-500">
           تصفّح المنيو واختار اللي بشتهيه قلبك من أطيب أصناف الكنافة النابلسية المخبوزة ع الفحم!        </p>
@@ -321,7 +321,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
           onClick={() => onNavigate('menu')}
           className="mt-4 px-8 py-3.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-white font-bold text-sm shadow-md hover:scale-105 transition-all"
         >
-          شوف المنيو هسا
+          شوف المنيو الآن
         </button>
       </div>
     );

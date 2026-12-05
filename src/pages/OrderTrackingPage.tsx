@@ -109,7 +109,7 @@ export const OrderTrackingPage: React.FC<OrderTrackingPageProps> = ({ products, 
   const getStatusLabel = (status: Order['status']) => {
     switch (status) {
       case 'new': return 'جديد - وصلنا طلبك وتأكد';
-      case 'preparing': return 'قيد التحضير - الكنافة هسا بتنخبز ع جمر الفحم';
+      case 'preparing': return 'قيد التحضير - الكنافة الآن بتنخبز ع جمر الفحم';
       case 'ready': return 'جاهز للاستلام - تفضّل ع فرع رفيديا استلم طلبك سخن!';
       case 'completed': return 'تم التسليم - صحتين وألف عافية';
       case 'cancelled': return 'ملغي';

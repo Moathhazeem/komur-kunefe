@@ -58,7 +58,7 @@ export function HomeHero({ onNavigate }: HomeHeroProps) {
           <div className="home-hero-actions">
             <button type="button" className="home-order" onClick={() => onNavigate('menu')}>
               <ShoppingBag size={21} aria-hidden="true" />
-              اطلب هسا
+              اطلب الآن
             </button>
             <button type="button" className="home-story" onClick={() => onNavigate('story')}>
               <CirclePlay size={21} aria-hidden="true" />

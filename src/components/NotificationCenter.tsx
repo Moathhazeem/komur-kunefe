@@ -36,24 +36,24 @@ function saveStoredReadIds(ids: Set<string>) {
 }
 
 function formatNotificationTime(isoString?: string): string {
-  if (!isoString) return 'هسا';
+  if (!isoString) return 'الآن';
   try {
     const timeMs = new Date(isoString).getTime();
-    if (isNaN(timeMs)) return 'هسا';
+    if (isNaN(timeMs)) return 'الآن';
     const diffMs = Date.now() - timeMs;
     const diffSec = Math.floor(diffMs / 1000);
     const diffMin = Math.floor(diffSec / 60);
     const diffHour = Math.floor(diffMin / 60);
     const diffDay = Math.floor(diffHour / 24);
 
-    if (diffSec < 45) return 'هسا';
+    if (diffSec < 45) return 'الآن';
     if (diffMin < 60) return `قبل ${diffMin} دقيقة`;
     if (diffHour < 24) return `قبل ${diffHour} ساعة`;
     if (diffDay === 1) return 'إمبارح';
     if (diffDay < 7) return `قبل ${diffDay} أيام`;
     return new Date(isoString).toLocaleDateString('ar-EG', { month: 'short', day: 'numeric' });
   } catch {
-    return 'هسا';
+    return 'الآن';
   }
 }
 
@@ -82,8 +82,8 @@ function orderToNotification(order: Order, readSet: Set<string>): NotificationIt
       return {
         id: notifId,
         kind: 'preparing',
-        title: `طلبك بتحضّر هسا • #${order.orderNumber}`,
-        message: `الكنافة هسا بتنخبز ع جمر الفحم! ريحة الجمر معبية المكان وطلبك بصير جاهز قريباً.`,
+        title: `طلبك بتحضّر الآن • #${order.orderNumber}`,
+        message: `الكنافة الآن بتنخبز ع جمر الفحم! ريحة الجمر معبية المكان وطلبك بصير جاهز قريباً.`,
         timestamp: formatNotificationTime(order.createdAt),
         read: isRead,
         orderId: order.id,
@@ -96,7 +96,7 @@ function orderToNotification(order: Order, readSet: Set<string>): NotificationIt
         id: notifId,
         kind: 'ready',
         title: `طلبك صار جاهز للاستلام • #${order.orderNumber}`,
-        message: `طلبك #${order.orderNumber} سخن ومقرمش وجاهز تستلمه هسا من فرع رفيديا!`,
+        message: `طلبك #${order.orderNumber} سخن ومقرمش وجاهز تستلمه الآن من فرع رفيديا!`,
         timestamp: formatNotificationTime(order.createdAt),
         read: isRead,
         orderId: order.id,
@@ -369,7 +369,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({ onNaviga
                 <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#EFE5D6] text-[#A68F7E] mb-3">
                   <Bell className="h-5 w-5 opacity-60" />
                 </div>
-                <p className="text-xs font-bold text-[#35241A]">ما في إشعارات هسا</p>
+                <p className="text-xs font-bold text-[#35241A]">ما في إشعارات الآن</p>
                 <p className="mt-1 text-[11px] text-[#8C7A6E]">هون رح توصلك إشعارات أول بأول تتابع فيها حالة طلباتك والعروض الحصرية</p>
               </div>
             ) : (

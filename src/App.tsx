@@ -174,7 +174,9 @@ function AppInner() {
         api.getReviews(false),
         api.getSettings(),
       ]);
-      setProducts(fetchedProducts && fetchedProducts.length > 0 ? fetchedProducts : OFFICIAL_PRODUCTS);
+      setProducts(fetchedProducts && fetchedProducts.length > 0
+        ? fetchedProducts.map((product) => withMenuProductImage(product, OFFICIAL_PRODUCTS))
+        : OFFICIAL_PRODUCTS);
       setOffers(fetchedOffers);
       setReviews(fetchedReviews);
       setSettings(fetchedSettings);

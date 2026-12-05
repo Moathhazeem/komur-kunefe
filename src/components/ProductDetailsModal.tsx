@@ -282,7 +282,7 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
                 </span>
                 {product.isAvailable ? (
                   <span className="text-xs font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
-                    متوفر هسا
+                    متوفر الآن
                   </span>
                 ) : (
                   <span className="text-xs font-medium text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200">

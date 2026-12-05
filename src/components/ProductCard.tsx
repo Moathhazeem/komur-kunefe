@@ -78,7 +78,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
           <button type="button" aria-expanded={shareOpen} onClick={(event) => { event.stopPropagation(); setShareOpen((open) => !open); }} aria-label="مشاركة الصنف" className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-[#17120F]/70 text-white backdrop-blur-sm hover:bg-[#C7652D] active:scale-95 transition-all"><Share2 className="h-4 w-4" /></button>
           <div className="flex flex-col items-end gap-1.5">
             {product.featured && <span className="flex items-center gap-1 rounded-full bg-[#DAB775] px-2.5 py-1 text-[10px] font-black text-[#35241A]"><Sparkles className="h-3 w-3" /> اختيارنا</span>}
-            {!product.isAvailable && <span className="rounded-full bg-[#17120F]/80 px-2.5 py-1 text-[10px] font-bold text-white">مش متوفر هسا</span>}
+            {!product.isAvailable && <span className="rounded-full bg-[#17120F]/80 px-2.5 py-1 text-[10px] font-bold text-white">مش متوفر الآن</span>}
           </div>
         </div>
         {product.isInitialPrice && <span className="absolute bottom-3 right-3 flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold text-[#C7652D] backdrop-blur-sm"><Tag className="h-3 w-3" /> سعر تقديري</span>}

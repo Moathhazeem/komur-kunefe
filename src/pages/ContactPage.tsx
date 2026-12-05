@@ -65,7 +65,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ settings, onNavigate }
                 className="w-full py-2.5 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold text-xs flex items-center justify-center gap-2 transition-colors"
               >
                 <MessageSquare className="w-4 h-4" />
-                <span>راسلنا ع الواتساب هسا</span>
+                <span>راسلنا ع الواتساب الآن</span>
               </a>
             </div>
           </div>

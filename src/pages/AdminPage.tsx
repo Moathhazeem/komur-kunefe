@@ -761,7 +761,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
           {/* Orders Table */}
           {orders.length === 0 ? (
             <div className="bg-white border border-amber-100 rounded-2xl p-12 text-center text-slate-400 shadow-sm">
-              ما في طلبات بتطابق هاد الفلتر هسا.
+              ما في طلبات بتطابق هاد الفلتر الآن.
             </div>
           ) : (
             <div className="space-y-4">
@@ -1422,7 +1422,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
               {isAiLoading && (
                 <div className="flex items-center gap-2 text-xs text-amber-600">
                   <span className="w-3 h-3 border-2 border-amber-400 border-t-transparent rounded-full animate-spin" />
-                  <span>المساعد الذكي بحلّل ببيانات المبيعات هسا...</span>
+                  <span>المساعد الذكي بحلّل ببيانات المبيعات الآن...</span>
                 </div>
               )}
             </div>

@@ -408,7 +408,7 @@ export const api = {
       return data.reply || data.output || 'أهلاً فيك! ما قدرت أفهم الطلب منيح، ممكن توضّح أكتر؟';
     } catch (error) {
       console.error('AI Agent Error:', error);
-      return 'عذراً، في مشكلة بالاتصال بالمساعد الذكي هسا.';
+      return 'عذراً، في مشكلة بالاتصال بالمساعد الذكي الآن.';
     }
   },
 

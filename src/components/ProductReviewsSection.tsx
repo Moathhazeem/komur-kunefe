@@ -131,7 +131,7 @@ export const ProductReviewsSection: React.FC<ProductReviewsSectionProps> = ({
           className="inline-flex min-h-[44px] items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-bold rounded-xl bg-stone-900 hover:bg-stone-800 text-white transition-all shadow-sm active:scale-95 cursor-pointer"
         >
           <MessageSquarePlus className="w-4 h-4 text-amber-400" />
-          <span>{showForm ? 'إخفاء نموذج التقييم' : 'ضيف تقييمك هسا'}</span>
+          <span>{showForm ? 'إخفاء نموذج التقييم' : 'ضيف تقييمك الآن'}</span>
         </button>
       </div>
 
