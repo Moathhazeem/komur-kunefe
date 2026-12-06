@@ -8,7 +8,6 @@ const sauces = ['نوتيلا', 'لوتس', 'زبدة الفستق', 'شوكول
 const burgerAddOns = [...sauces, { name: 'إضافة شوكولاتة', price: 3 }];
 
 const images = {
-  feteer: 'https://sceneeats.com/Content/Admin/Uploads/Articles/ArticleImages/4c8499ea-1027-4753-805e-344007eb5920.jpg',
   trilece: 'https://www.ismailkaratas.com.tr/img/yenitarif/2285/trelice.jpg',
 };
 
@@ -16,13 +15,13 @@ const hackathonPhoto = (file: string) => `/هاكثون%20سلوك%20المشت�
 const newProductPhoto = (file: string) => `/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/${encodeURIComponent(file)}`;
 
 const productImages: Record<string, string> = {
-  'كنافة نابلسية ناعمة': hackathonPhoto('هاي بدل كنافة ناعمة.jpeg'),
+  'كنافة نابلسية ناعمة': newProductPhoto('الكنافة الناعمة الجديدة.jpeg'),
   'كنافة اسطنبولية محيرة': hackathonPhoto('هاي بدل كنافة اسطنبولية محيرة.jpeg'),
-  'اسطنبولية بحشوة الجبنة والفستق الحلبي': '/media/kunafa-pistachio-hero.webp',
+  'اسطنبولية بحشوة الجبنة والفستق الحلبي': hackathonPhoto('كنافة اسطنبولية بالفستق الناعم.jpeg'),
   'كنافة اسطنبولية بالقشطة': '/media/menu-art/cream-kunafa-hero.webp',
   'كنافة برغر منقدر نضيف شكولاتة': hackathonPhoto('هاي بدل البرغر.jpeg'),
   'كنافة اسطنبولية بالشكولاتة': hackathonPhoto('هاي بدل كنافة اسطنبولية بالشكولاتة.jpeg'),
-  'فطير السلطان': hackathonPhoto('هاي بدل فطير السلطان.jpeg'),
+  'فطير السلطان': newProductPhoto('فطير السلطان الجديدة.jpeg'),
   'بقلاوة بالبوظة': newProductPhoto('بقلاوة بالبوظة.jpeg'),
   'كنافة برمة بالجبنة': newProductPhoto('كنافة برمة بالجبنة.jpeg'),
   'بصله الفستق': newProductPhoto('بصله الفستق.jpeg'),
@@ -32,9 +31,9 @@ const productImages: Record<string, string> = {
   'مدلوقة': hackathonPhoto('هاي بدل المدلوقة.jpeg'),
   'عش البلبل': hackathonPhoto('في هاي الصورة احلى لعش البلبل.jpeg'),
   'حلاوة الجبن': hackathonPhoto('هاي بدل حلاوة الجبن.jpeg'),
-  'اصابع فستق دولما': newProductPhoto('فستق دولما.jpeg'),
+  'اصابع فستق دولما': newProductPhoto('اصابع فستق دولما الجديدة.jpeg'),
   'ترليشيا': images.trilece,
-  'فطير بالجبنة': images.feteer,
+  'فطير بالجبنة': newProductPhoto('فطير الجبنة الجديدة.jpeg'),
   'فطير بالحليب': newProductPhoto('فطير بالحليب.jpeg'),
   'بسكويت بالقشطة': newProductPhoto('بسكوتة بالقشطة.jpeg'),
   'اصابع بالقشطة': hackathonPhoto('هاي بدل اصابع بالقشطة.jpeg'),

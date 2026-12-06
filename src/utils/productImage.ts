@@ -32,7 +32,7 @@ export function isBurgerProductPhoto(src?: string) {
   );
 }
 export function productImageFitClass(src?: string, fallback = 'object-cover') {
-  if (isCleanMenuPhoto(src)) return `object-cover ${isRaisedProductPhoto(src) ? 'object-[center_75%]' : 'object-center'}`;
+  if (isCleanMenuPhoto(src)) return `object-contain ${isRaisedProductPhoto(src) ? 'object-[center_75%]' : 'object-center'}`;
   return isRaisedProductPhoto(src) ? `${fallback} object-[center_75%]` : fallback;
 }
 

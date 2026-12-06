@@ -17,6 +17,7 @@ const norm = (s: string) => s.normalize('NFKC').toLowerCase()
 const mapped = new Map(Object.entries(ART).map(([name,key]) => [norm(name),key]));
 export function studioArtwork(product?: Pick<Product,'name' | 'image'>, mode: 'hero' | 'thumb' = 'hero'): string {
   if (!product) return '/media/kunafa-pistachio-hero.webp';
+  if (product.image) return product.image;
   const key = mapped.get(norm(product.name));
   return key ? `/media/studio-art/${key}-${mode === 'hero' ? 'hero' : 'thumb'}.webp` : product.image;
 }

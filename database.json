@@ -7,7 +7,7 @@
       "description": "",
       "basePrice": 10,
       "isInitialPrice": false,
-      "image": "/هاكثون%20سلوك%20المشتري/%D9%87%D8%A7%D9%8A%20%D8%A8%D8%AF%D9%84%20%D9%83%D9%86%D8%A7%D9%81%D8%A9%20%D9%86%D8%A7%D8%B9%D9%85%D8%A9.jpeg",
+      "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%A7%D9%84%D9%83%D9%86%D8%A7%D9%81%D8%A9%20%D8%A7%D9%84%D9%86%D8%A7%D8%B9%D9%85%D8%A9%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9.jpeg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -234,7 +234,7 @@
       "description": "",
       "basePrice": 13,
       "isInitialPrice": false,
-      "image": "/media/kunafa-pistachio-hero.webp",
+      "image": "/هاكثون%20سلوك%20المشتري/%D9%83%D9%86%D8%A7%D9%81%D8%A9%20%D8%A7%D8%B3%D8%B7%D9%86%D8%A8%D9%88%D9%84%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D9%81%D8%B3%D8%AA%D9%82%20%D8%A7%D9%84%D9%86%D8%A7%D8%B9%D9%85.jpeg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -498,6 +498,10 @@
         {
           "name": "شوكولاته بيضاء",
           "price": 4
+        },
+        {
+          "name": "إضافة شوكولاتة",
+          "price": 3
         }
       ],
       "addOnGroups": [
@@ -630,7 +634,7 @@
       "description": "",
       "basePrice": 40,
       "isInitialPrice": false,
-      "image": "/هاكثون%20سلوك%20المشتري/%D9%87%D8%A7%D9%8A%20%D8%A8%D8%AF%D9%84%20%D9%81%D8%B7%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B3%D9%84%D8%B7%D8%A7%D9%86.jpeg",
+      "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D9%81%D8%B7%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B3%D9%84%D8%B7%D8%A7%D9%86%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9.jpeg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -690,8 +694,6 @@
       "basePrice": 15,
       "isInitialPrice": false,
       "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%A8%D9%82%D9%84%D8%A7%D9%88%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A8%D9%88%D8%B8%D8%A9.jpeg",
-      "imageCredit": "Image source: d1w7312wesee68.cloudfront.net",
-      "imageCreditUrl": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%A8%D9%82%D9%84%D8%A7%D9%88%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A8%D9%88%D8%B8%D8%A9.jpeg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -810,8 +812,6 @@
       "basePrice": 95,
       "isInitialPrice": false,
       "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%A8%D8%B5%D9%84%D9%87%20%D8%A7%D9%84%D9%81%D8%B3%D8%AA%D9%82.jpeg",
-      "imageCredit": "Image source: sweetsjerusalem.com",
-      "imageCreditUrl": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%A8%D8%B5%D9%84%D9%87%20%D8%A7%D9%84%D9%81%D8%B3%D8%AA%D9%82.jpeg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -871,8 +871,6 @@
       "basePrice": 36,
       "isInitialPrice": false,
       "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%A8%D9%8A%D9%86%20%D9%86%D8%A7%D8%B1%D9%8A%D9%86.jpeg",
-      "imageCredit": "Image source: images.deliveryhero.io",
-      "imageCreditUrl": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%A8%D9%8A%D9%86%20%D9%86%D8%A7%D8%B1%D9%8A%D9%86.jpeg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -1167,9 +1165,7 @@
       "description": "",
       "basePrice": 95,
       "isInitialPrice": false,
-      "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D9%81%D8%B3%D8%AA%D9%82%20%D8%AF%D9%88%D9%84%D9%85%D8%A7.jpeg",
-      "imageCredit": "Image source: static.wixstatic.com",
-      "imageCreditUrl": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D9%81%D8%B3%D8%AA%D9%82%20%D8%AF%D9%88%D9%84%D9%85%D8%A7.jpeg",
+      "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%A7%D8%B5%D8%A7%D8%A8%D8%B9%20%D9%81%D8%B3%D8%AA%D9%82%20%D8%AF%D9%88%D9%84%D9%85%D8%A7%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9.jpeg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -1289,9 +1285,7 @@
       "description": "",
       "basePrice": 34,
       "isInitialPrice": false,
-      "image": "https://sceneeats.com/Content/Admin/Uploads/Articles/ArticleImages/4c8499ea-1027-4753-805e-344007eb5920.jpg",
-      "imageCredit": "Image source: sceneeats.com",
-      "imageCreditUrl": "https://sceneeats.com/Content/Admin/Uploads/Articles/ArticleImages/4c8499ea-1027-4753-805e-344007eb5920.jpg",
+      "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D9%81%D8%B7%D9%8A%D8%B1%20%D8%A7%D9%84%D8%AC%D8%A8%D9%86%D8%A9%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9.jpeg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -1351,8 +1345,6 @@
       "basePrice": 32,
       "isInitialPrice": false,
       "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D9%81%D8%B7%D9%8A%D8%B1%20%D8%A8%D8%A7%D9%84%D8%AD%D9%84%D9%8A%D8%A8.jpeg",
-      "imageCredit": "Image source: www.eldahan.com",
-      "imageCreditUrl": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D9%81%D8%B7%D9%8A%D8%B1%20%D8%A8%D8%A7%D9%84%D8%AD%D9%84%D9%8A%D8%A8.jpeg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -1412,8 +1404,6 @@
       "basePrice": 38,
       "isInitialPrice": false,
       "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%A8%D8%B3%D9%83%D9%88%D8%AA%D8%A9%20%D8%A8%D8%A7%D9%84%D9%82%D8%B4%D8%B7%D8%A9.jpeg",
-      "imageCredit": "Image source: wholesale.herbsnbeans.co.uk",
-      "imageCreditUrl": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%A8%D8%B3%D9%83%D9%88%D8%AA%D8%A9%20%D8%A8%D8%A7%D9%84%D9%82%D8%B4%D8%B7%D8%A9.jpeg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -1532,8 +1522,6 @@
       "basePrice": 40,
       "isInitialPrice": false,
       "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D9%88%D8%B1%D8%A8%D8%A7%D8%AA%20%D8%A8%D8%A7%D9%84%D9%82%D8%B4%D8%B7%D8%A9.jpeg",
-      "imageCredit": "Image source: falasteenifoodie.com",
-      "imageCreditUrl": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D9%88%D8%B1%D8%A8%D8%A7%D8%AA%20%D8%A8%D8%A7%D9%84%D9%82%D8%B4%D8%B7%D8%A9.jpeg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -1593,8 +1581,6 @@
       "basePrice": 45,
       "isInitialPrice": false,
       "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%A8%D8%B1%D9%85%D8%A9%20%D8%A8%D8%A7%D9%84%D9%82%D8%B4%D8%B7%D8%A9.jpeg",
-      "imageCredit": "Image source: media.zid.store",
-      "imageCreditUrl": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%A8%D8%B1%D9%85%D8%A9%20%D8%A8%D8%A7%D9%84%D9%82%D8%B4%D8%B7%D8%A9.jpeg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -1654,8 +1640,6 @@
       "basePrice": 40,
       "isInitialPrice": false,
       "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D9%87%D8%B1%D9%8A%D8%B3%D8%A9%20%D8%A8%D8%A7%D9%84%D9%82%D8%B4%D8%B7%D8%A9.jpeg",
-      "imageCredit": "Image source: alsultanoglu.com",
-      "imageCreditUrl": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D9%87%D8%B1%D9%8A%D8%B3%D8%A9%20%D8%A8%D8%A7%D9%84%D9%82%D8%B4%D8%B7%D8%A9.jpeg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -1715,8 +1699,6 @@
       "basePrice": 3,
       "isInitialPrice": false,
       "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D9%85%D9%8A%D8%A7%D9%87%20%D8%B5%D8%BA%D9%8A%D8%B1%D9%89.jpeg",
-      "imageCredit": "Image source: ik.imagekit.io",
-      "imageCreditUrl": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D9%85%D9%8A%D8%A7%D9%87%20%D8%B5%D8%BA%D9%8A%D8%B1%D9%89.jpeg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -1728,45 +1710,7 @@
           "isDefault": true
         }
       ],
-      "addOnGroups": [
-        {
-          "name": "استبدال القطر العادي بقطر صحي",
-          "options": [
-            {
-              "name": "XS",
-              "price": 2
-            },
-            {
-              "name": "S",
-              "price": 4
-            },
-            {
-              "name": "M",
-              "price": 6
-            },
-            {
-              "name": "L",
-              "price": 8
-            },
-            {
-              "name": "XL",
-              "price": 10
-            },
-            {
-              "name": "2.5",
-              "price": 12
-            },
-            {
-              "name": "3",
-              "price": 14
-            },
-            {
-              "name": "3.5",
-              "price": 16
-            }
-          ]
-        }
-      ]
+      "addOnGroups": []
     },
     {
       "id": "menu-fixed-20",
@@ -1776,8 +1720,6 @@
       "basePrice": 5,
       "isInitialPrice": false,
       "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D9%85%D9%8A%D8%A7%D9%87%20%D9%83%D8%A8%D9%8A%D8%B1%D8%A9.jpeg",
-      "imageCredit": "Image source: aqua-amore.com",
-      "imageCreditUrl": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D9%85%D9%8A%D8%A7%D9%87%20%D9%83%D8%A8%D9%8A%D8%B1%D8%A9.jpeg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -1789,45 +1731,7 @@
           "isDefault": true
         }
       ],
-      "addOnGroups": [
-        {
-          "name": "استبدال القطر العادي بقطر صحي",
-          "options": [
-            {
-              "name": "XS",
-              "price": 2
-            },
-            {
-              "name": "S",
-              "price": 4
-            },
-            {
-              "name": "M",
-              "price": 6
-            },
-            {
-              "name": "L",
-              "price": 8
-            },
-            {
-              "name": "XL",
-              "price": 10
-            },
-            {
-              "name": "2.5",
-              "price": 12
-            },
-            {
-              "name": "3",
-              "price": 14
-            },
-            {
-              "name": "3.5",
-              "price": 16
-            }
-          ]
-        }
-      ]
+      "addOnGroups": []
     },
     {
       "id": "menu-fixed-21",
@@ -1837,8 +1741,6 @@
       "basePrice": 3,
       "isInitialPrice": false,
       "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D9%83%D9%88%D9%83%D9%88%D9%84%D8%A7.jpeg",
-      "imageCredit": "Ossewa — CC BY-SA 4.0",
-      "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Coca-Cola_330ml_can.jpg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -1850,45 +1752,7 @@
           "isDefault": true
         }
       ],
-      "addOnGroups": [
-        {
-          "name": "استبدال القطر العادي بقطر صحي",
-          "options": [
-            {
-              "name": "XS",
-              "price": 2
-            },
-            {
-              "name": "S",
-              "price": 4
-            },
-            {
-              "name": "M",
-              "price": 6
-            },
-            {
-              "name": "L",
-              "price": 8
-            },
-            {
-              "name": "XL",
-              "price": 10
-            },
-            {
-              "name": "2.5",
-              "price": 12
-            },
-            {
-              "name": "3",
-              "price": 14
-            },
-            {
-              "name": "3.5",
-              "price": 16
-            }
-          ]
-        }
-      ]
+      "addOnGroups": []
     },
     {
       "id": "menu-fixed-22",
@@ -1898,8 +1762,6 @@
       "basePrice": 3,
       "isInitialPrice": false,
       "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%B5%D9%88%D8%AF%D8%A7.jpeg",
-      "imageCredit": "Image source: www.ready2drink.de",
-      "imageCreditUrl": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%B5%D9%88%D8%AF%D8%A7.jpeg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -1911,45 +1773,7 @@
           "isDefault": true
         }
       ],
-      "addOnGroups": [
-        {
-          "name": "استبدال القطر العادي بقطر صحي",
-          "options": [
-            {
-              "name": "XS",
-              "price": 2
-            },
-            {
-              "name": "S",
-              "price": 4
-            },
-            {
-              "name": "M",
-              "price": 6
-            },
-            {
-              "name": "L",
-              "price": 8
-            },
-            {
-              "name": "XL",
-              "price": 10
-            },
-            {
-              "name": "2.5",
-              "price": 12
-            },
-            {
-              "name": "3",
-              "price": 14
-            },
-            {
-              "name": "3.5",
-              "price": 16
-            }
-          ]
-        }
-      ]
+      "addOnGroups": []
     },
     {
       "id": "menu-fixed-23",
@@ -1959,8 +1783,6 @@
       "basePrice": 3,
       "isInitialPrice": false,
       "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%B3%D8%A8%D8%B1%D8%A7%D9%8A%D8%AA.jpeg",
-      "imageCredit": "Image source: clickandcollect.scandipark.dk",
-      "imageCreditUrl": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%B3%D8%A8%D8%B1%D8%A7%D9%8A%D8%AA.jpeg",
       "isAvailable": true,
       "featured": false,
       "variants": [
@@ -1972,45 +1794,7 @@
           "isDefault": true
         }
       ],
-      "addOnGroups": [
-        {
-          "name": "استبدال القطر العادي بقطر صحي",
-          "options": [
-            {
-              "name": "XS",
-              "price": 2
-            },
-            {
-              "name": "S",
-              "price": 4
-            },
-            {
-              "name": "M",
-              "price": 6
-            },
-            {
-              "name": "L",
-              "price": 8
-            },
-            {
-              "name": "XL",
-              "price": 10
-            },
-            {
-              "name": "2.5",
-              "price": 12
-            },
-            {
-              "name": "3",
-              "price": 14
-            },
-            {
-              "name": "3.5",
-              "price": 16
-            }
-          ]
-        }
-      ]
+      "addOnGroups": []
     }
   ],
   "orders": [
