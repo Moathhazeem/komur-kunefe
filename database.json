@@ -1795,6 +1795,32 @@
         }
       ],
       "addOnGroups": []
+    },
+    {
+      "id": "menu-fixed-24",
+      "name": "عصملية",
+      "category": "oriental",
+      "description": "السعر والتوفر قيد التأكيد",
+      "basePrice": 0,
+      "isInitialPrice": false,
+      "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%B9%D8%B5%D9%85%D9%84%D9%8A%D8%A9.jpeg",
+      "isAvailable": false,
+      "featured": false,
+      "variants": [],
+      "addOnGroups": []
+    },
+    {
+      "id": "menu-mix",
+      "name": "اسطنبولية مكس",
+      "category": "charcoal",
+      "description": "السعر والتوفر قيد التأكيد",
+      "basePrice": 0,
+      "isInitialPrice": false,
+      "image": "",
+      "isAvailable": false,
+      "featured": false,
+      "variants": [],
+      "addOnGroups": []
     }
   ],
   "orders": [
@@ -2311,7 +2337,7 @@
     },
     {
       "id": "off-1",
-      "title": "عرض لمة العيلة (سدر كنافة نابلسية ع الفحم)",
+      "title": "عرض لمة العيلة (سدر كنافة نابلسية ناعمة)",
       "description": "لمّة العيلة بتحلى مع الكنافة! اطلبوا سدر كنافة نابلسية ناعمة على جمر الفحم الطبيعي، واختاروا الحجم اللي بناسبكم (وسط، كبير أو أكثر)، واستمتعوا بالطعم الأصيل اللي بيجمعكم على أحلى لَمّة",
       "discountPercent": 15,
       "badge": "عرض نهاية الأسبوع",
@@ -2319,7 +2345,7 @@
       "endDate": "2026-12-31",
       "isActive": true,
       "includedProductNames": [
-        "كنافة نابلسية ناعمة ع الفحم"
+        "كنافة نابلسية ناعمة"
       ]
     }
   ],

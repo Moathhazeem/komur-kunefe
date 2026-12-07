@@ -48,15 +48,12 @@ const productImages: Record<string, string> = {
 
 const imageFields = (name: string) => {
   const image = productImages[name] ?? '';
-  const isLocalCola = image === images.cola;
   const isLocalAsset = !image || image.startsWith('/هاكثون%20سلوك%20المشتري/') || image.startsWith('/media/');
   return {
     image,
     imageCredit: isLocalAsset ? undefined
-      : isLocalCola ? 'Ossewa — CC BY-SA 4.0'
       : `Image source: ${new URL(image).hostname}`,
     imageCreditUrl: isLocalAsset ? undefined
-      : isLocalCola ? 'https://commons.wikimedia.org/wiki/File:Coca-Cola_330ml_can.jpg'
       : image,
   };
 };
@@ -108,6 +105,56 @@ export const OFFICIAL_PRODUCTS: Product[] = [
       addOnGroups: category === 'beverages' ? [] : [healthySyrupAddOnGroup],
     };
   }),
+  // Official products awaiting confirmed prices. Zero is internal, not an advertised price.
+  ...([
+  {
+    "id": "menu-fixed-24",
+    "name": "عصملية",
+    "category": "oriental",
+    "description": "السعر والتوفر قيد التأكيد",
+    "basePrice": 0,
+    "isInitialPrice": false,
+    "image": "/هاكثون%20سلوك%20المشتري/%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/%D8%B9%D8%B5%D9%85%D9%84%D9%8A%D8%A9.jpeg",
+    "isAvailable": false,
+    "featured": false,
+    "variants": [],
+    "addOnGroups": []
+  },
+  {
+    "id": "menu-mix",
+    "name": "اسطنبولية مكس",
+    "category": "charcoal",
+    "description": "السعر والتوفر قيد التأكيد",
+    "basePrice": 0,
+    "isInitialPrice": false,
+    "image": "",
+    "isAvailable": false,
+    "featured": false,
+    "variants": [],
+    "addOnGroups": []
+  }
+] as Product[]),
 ];
+
+export function normalizeCatalogName(value: string): string {
+  return value.normalize('NFKC').replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/\s+/g, ' ').trim();
+}
+const LEGACY_NAMES: Record<string, string> = {
+  "كنافة نابلسية ناعمة ع الفحم": "كنافة نابلسية ناعمة",
+  "كنافة نابلسية ناعمة على الفحم": "كنافة نابلسية ناعمة",
+  "كنافة اسطنبولية بالفستق الناعم": "اسطنبولية بحشوة الجبنة والفستق الحلبي",
+  "كنافة اسطنبولية بالشوكولاته": "كنافة اسطنبولية بالشكولاتة",
+  "كنافة اسطنبولية بالشوكولاتة": "كنافة اسطنبولية بالشكولاتة",
+  "اسطنبولية بالقشطة": "كنافة اسطنبولية بالقشطة",
+  "كنافة برغر": "كنافة برغر منقدر نضيف شكولاتة",
+  "كنافة برغر بالشوكولاتة": "كنافة برغر منقدر نضيف شكولاتة",
+  "برمة بالقشطة": "كنافة برمة بالقشطة",
+  "بسكوتة بالقشطة": "بسكويت بالقشطة",
+  "فستق دولما": "اصابع فستق دولما",
+  "مياه صغيرى": "مياه صغيرة",
+  "كوكولا": "كوكاكولا"
+};
+const officialNameIndex = new Map([...OFFICIAL_PRODUCTS.map(p => [normalizeCatalogName(p.name), p.name] as const), ...Object.entries(LEGACY_NAMES).map(([oldName, name]) => [normalizeCatalogName(oldName), name] as const)]);
+export function canonicalCatalogName(name: string): string | undefined { return officialNameIndex.get(normalizeCatalogName(name)); }
 
 export const HEALTHY_SYRUP_NOTE = 'تتوفر لدينا أصناف صحية، ويمكن استبدال القطر العادي بقطر صحي بأحجام متعددة وبأسعار تبدأ من 2 شيكل.';

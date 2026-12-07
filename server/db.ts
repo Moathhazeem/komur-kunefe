@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { OFFICIAL_PRODUCTS, HEALTHY_SYRUP_NOTE } from '../src/data/menuData';
+import { OFFICIAL_PRODUCTS, HEALTHY_SYRUP_NOTE, canonicalCatalogName } from '../src/data/menuData';
 
 export interface ProductVariant {
   id: string;
@@ -125,7 +125,7 @@ export interface DatabaseSchema {
 
 const DB_FILE = path.resolve(process.cwd(), 'database.json');
 
-// EXCLUSIVE: The 8 official items of Kömür Künefe
+// EXCLUSIVE: The official catalog of Kömür Künefe
 export const INITIAL_PRODUCTS: Product[] = OFFICIAL_PRODUCTS;
 
 const INITIAL_OFFERS: Offer[] = [
@@ -136,14 +136,14 @@ const INITIAL_OFFERS: Offer[] = [
   },
   {
     id: 'off-1',
-    title: 'عرض لمة العيلة (سدر كنافة نابلسية ع الفحم)',
-    description: 'اطلب سدر كنافة نابلسية ناعمة ع الفحم (وسط أو كبير أو أكثر) واستمتع بأفضل كنافة نابلسية على جمر الفحم الطبيعي لعيلتك.',
+    title: 'عرض لمة العيلة (سدر كنافة نابلسية ناعمة)',
+    description: 'اطلب سدر كنافة نابلسية ناعمة (وسط أو كبير أو أكثر) واستمتع بأفضل كنافة نابلسية على جمر الفحم الطبيعي لعيلتك.',
     discountPercent: 15,
     badge: 'عرض نهاية الأسبوع',
     startDate: '2026-10-01',
     endDate: '2026-12-31',
     isActive: true,
-    includedProductNames: ['كنافة نابلسية ناعمة ع الفحم'],
+    includedProductNames: ['كنافة نابلسية ناعمة'],
   },
 ];
 
@@ -335,8 +335,12 @@ class Database {
         const parsed = JSON.parse(raw);
         // Ensure legacy products are sanitized and replaced with ONLY official products
         if (parsed && Array.isArray(parsed.products)) {
-          parsed.products = INITIAL_PRODUCTS;
-          parsed.offers = Array.isArray(parsed.offers) ? parsed.offers : [];
+          parsed.products = INITIAL_PRODUCTS.map(initial => {
+            if (initial.basePrice > 0) return initial;
+            const saved = parsed.products.find((item: Product) => item.id === initial.id && canonicalCatalogName(item.name) === initial.name);
+            return saved && saved.basePrice > 0 && saved.variants?.length && saved.variants.every((v: ProductVariant) => v.price > 0) ? { ...initial, ...saved, name: initial.name } : initial;
+          });
+          parsed.offers = (Array.isArray(parsed.offers) ? parsed.offers : []).map((offer: Offer) => ({ ...offer, title: offer.title.replace('سدر كنافة نابلسية ع الفحم', 'سدر كنافة نابلسية ناعمة'), includedProductNames: [...new Set((offer.includedProductNames ?? []).map(canonicalCatalogName).filter((name): name is string => !!name))] }));
           if (!parsed.offers.some((offer: Offer) => offer.type === 'coupon' && offer.couponCode?.toUpperCase() === 'KOMUR10')) parsed.offers.unshift(INITIAL_OFFERS[0]);
           this.saveData(parsed);
           return parsed;
@@ -376,6 +380,10 @@ class Database {
   }
 
   public saveProduct(product: Product): Product {
+    const canonical = canonicalCatalogName(product.name);
+    if (!canonical || this.data.products.some(p => p.id !== product.id && p.name === canonical)) throw new Error('اسم الصنف غير معتمد أو موجود مسبقاً');
+    if (product.isAvailable && (!(product.basePrice > 0) || !product.variants.length || product.variants.some(v => !(v.price > 0)))) throw new Error('يجب اعتماد سعر الصنف قبل إتاحته للطلب');
+    product = { ...product, name: canonical };
     const idx = this.data.products.findIndex(p => p.id === product.id);
     if (idx >= 0) {
       this.data.products[idx] = product;
@@ -455,6 +463,7 @@ class Database {
   }
 
   public saveOffer(offer: Offer): Offer {
+    offer = { ...offer, includedProductNames: [...new Set((offer.includedProductNames ?? []).map(canonicalCatalogName).filter((name): name is string => !!name))] };
     const idx = this.data.offers.findIndex(o => o.id === offer.id);
     if (idx >= 0) {
       this.data.offers[idx] = offer;

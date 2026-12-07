@@ -48,7 +48,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
 
   const share = (platform: 'whatsapp' | 'copy') => {
     const url = `${window.location.origin}/product/${product.id}`;
-    const message = `جرّب ${product.name} من كُومُر كُونافيه — ببلّش من ${minPrice} شيكل.\n${url}`;
+    const message = `جرّب ${product.name} من كُومُر كُونافيه ${minPrice > 0 ? `— ببلّش من ${minPrice} شيكل.` : '— السعر قيد التأكيد.'}\n${url}`;
     if (platform === 'whatsapp') window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
     else navigator.clipboard?.writeText(url);
     setShareOpen(false);
@@ -94,7 +94,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
           <span className="flex shrink-0 items-center gap-1 rounded-full bg-[#F7F0E5] px-2.5 py-1 text-[10px] font-bold text-[#75675C]" aria-label={`التقييم ${formattedRating} من 5 من ${rating.totalReviews} تقييم`}><Star className="h-3 w-3 text-[#DAB775]" /> {formattedRating}<span className="text-[9px] text-[#9B8C80]">({rating.totalReviews})</span></span>
         </div>
         <div className="flex items-end justify-between gap-3 border-t border-[#35241A]/10 pt-4">
-          <div><span className="block text-[10px] font-medium text-[#75675C]">يبدأ من</span><span className="text-xl sm:text-2xl font-black text-[#C7652D]">{minPrice}<small className="mr-1 text-xs text-[#75675C]">₪</small></span></div>
+          <div>{minPrice > 0 ? <><span className="block text-[10px] font-medium text-[#75675C]">يبدأ من</span><span className="text-xl sm:text-2xl font-black text-[#C7652D]">{minPrice}<small className="mr-1 text-xs text-[#75675C]">₪</small></span></> : <span className="text-xs font-bold text-[#75675C]">السعر قيد التأكيد</span>}</div>
           <button type="button" onClick={(event) => { event.stopPropagation(); onOpenDetails(product); }} disabled={!product.isAvailable} className="flex min-h-[44px] items-center gap-2 rounded-full bg-[#17120F] px-4 py-2.5 text-xs font-black text-white hover:bg-[#C7652D] active:scale-95 transition-all disabled:cursor-not-allowed disabled:bg-[#D9D0C7]"><ShoppingBag className="h-4 w-4" /> {product.isAvailable ? 'اختيار الحجم' : 'مش متوفر'}</button>
         </div>
       </div>

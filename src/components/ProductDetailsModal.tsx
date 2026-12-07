@@ -100,6 +100,8 @@ export const ProductDetailsModal: React.FC<ProductDetailsModalProps> = ({
     return null;
   }
 
+  if (!product.isAvailable && product.basePrice <= 0) return <div role="dialog" aria-modal="true" dir="rtl" className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-4"><div className="rounded-2xl bg-white p-8 text-center"><h2 className="text-xl font-bold">{product.name}</h2><p className="mt-3">السعر والتوفر قيد التأكيد</p><button type="button" onClick={onClose} className="mt-6 rounded-lg bg-[#C7652D] px-5 py-3 text-white">إغلاق</button></div></div>;
+
   const artwork = getMenuArtwork(product, 'hero');
   const displayImage = failedSources.includes(artwork.src) ? product.image : artwork.src;
   const hasUsableImage = !!displayImage && !failedSources.includes(displayImage);
