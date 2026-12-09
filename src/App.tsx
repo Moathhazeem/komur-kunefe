@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Product, ProductVariant, CartItem, Offer, Review, StoreSettings } from './types';
-import { OFFICIAL_PRODUCTS } from './data/menuData';
+import { OFFICIAL_PRODUCTS, canonicalCatalogName } from './data/menuData';
 import { withMenuProductImage } from './utils/menuArtwork';
 import { api } from './services/api';
 import { Header } from './components/Header';
@@ -51,12 +51,12 @@ function AppInner() {
       const saved = localStorage.getItem('komur_cart');
       if (!saved) return [];
       const parsed = JSON.parse(saved);
-      return Array.isArray(parsed) ? parsed.map((item: CartItem) => {
+      return Array.isArray(parsed) ? parsed.filter((item: CartItem) => OFFICIAL_PRODUCTS.some(p => p.id === item.product?.id)).map((item: CartItem) => {
         const name = String(item.variant?.name || '');
         const hadDeliveryFee = name.includes('توصيل');
         return {
           ...item,
-          product: item.product ? withMenuProductImage(item.product, OFFICIAL_PRODUCTS) : item.product,
+          product: withMenuProductImage({ ...item.product, name: OFFICIAL_PRODUCTS.find(p => p.id === item.product.id)!.name }, OFFICIAL_PRODUCTS),
           variant: {
             ...item.variant,
             name: name.replace(/\s*·\s*(توصيل|استلام من الفرع)/g, '').trim(),
@@ -175,7 +175,7 @@ function AppInner() {
         api.getSettings(),
       ]);
       setProducts(fetchedProducts && fetchedProducts.length > 0
-        ? fetchedProducts.map((product) => withMenuProductImage(product, OFFICIAL_PRODUCTS))
+        ? fetchedProducts.filter(product => canonicalCatalogName(product.name)).map(product => withMenuProductImage({ ...product, name: canonicalCatalogName(product.name)! }, OFFICIAL_PRODUCTS))
         : OFFICIAL_PRODUCTS);
       setOffers(fetchedOffers);
       setReviews(fetchedReviews);
@@ -187,6 +187,7 @@ function AppInner() {
 
   // Cart operations
   const handleAddToCart = (product: Product, variant: ProductVariant, quantity: number) => {
+    if (!product.isAvailable || !canonicalCatalogName(product.name) || !products.some(p => p.id === product.id && p.isAvailable)) return;
     const normalizedProduct = withMenuProductImage(product, products);
     setCart((prevCart) => {
       const existingIndex = prevCart.findIndex(

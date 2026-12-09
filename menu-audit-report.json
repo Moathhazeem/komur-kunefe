@@ -1,0 +1,68 @@
+{
+  "catalog_count": 31,
+  "official_names": [
+    "كنافة اسطنبولية محيرة",
+    "كنافة اسطنبولية بالقشطة",
+    "كنافة نابلسية ناعمة",
+    "اسطنبولية بحشوة الجبنة والفستق الحلبي",
+    "كنافة اسطنبولية بالشكولاتة",
+    "كنافة برغر منقدر نضيف شكولاتة",
+    "فطير بالجبنة",
+    "فطير بالحليب",
+    "بسكويت بالقشطة",
+    "اصابع بالقشطة",
+    "وربات بالقشطة",
+    "كنافة برمة بالجبنة",
+    "كنافة برمة بالقشطة",
+    "هريسة بالقشطة",
+    "بين نارين",
+    "خدود",
+    "مدلوقة",
+    "عش البلبل",
+    "حلاوة الجبن",
+    "اصابع فستق دولما",
+    "ترليشيا",
+    "فطير السلطان",
+    "بقلاوة بالبوظة",
+    "بصله الفستق",
+    "عصملية",
+    "اسطنبولية مكس",
+    "صودا",
+    "مياه صغيرة",
+    "مياه كبيرة",
+    "كوكاكولا",
+    "سبرايت"
+  ],
+  "files_scanned": 69,
+  "files_changed": [
+    "database.json",
+    "server.ts",
+    "server/db.ts",
+    "server/geminiAgent.ts",
+    "src/App.tsx",
+    "src/components/ProductCard.tsx",
+    "src/components/ProductDetailsModal.tsx",
+    "src/data/menuData.ts",
+    "src/pages/MenuPage.tsx",
+    "src/pages/ProductDetailsPage.tsx"
+  ],
+  "dialect_replacements": 0,
+  "remaining_dialect_matches": 0,
+  "name_changes": [
+    [
+      "كنافة نابلسية ناعمة ع الفحم",
+      "كنافة نابلسية ناعمة"
+    ]
+  ],
+  "removed_or_unmapped": [],
+  "unavailable_pending_price": [
+    "عصملية",
+    "اسطنبولية مكس"
+  ],
+  "notes": [
+    "Source code and first-party content scanned; competitor research and generated files excluded.",
+    "Image filenames and historical orders preserved.",
+    "No compile or deployment performed.",
+    "Legacy name aliases remain in code intentionally for canonicalization; not offered as products."
+  ]
+}

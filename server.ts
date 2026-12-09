@@ -210,7 +210,7 @@ async function startServer() {
         const product = db.getProductById(String(entry.productId || ''));
         const variant = product?.variants.find(item => item.id === String(entry.variantId || ''));
         const quantity = Number(entry.quantity);
-        if (!product || !variant || !Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
+        if (!product || !product.isAvailable || !variant || !Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
           throw new Error('تحقق من الأصناف والكميات المختارة');
         }
         return {

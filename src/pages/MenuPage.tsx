@@ -181,7 +181,7 @@ export function MenuPage({ products, filters, onFilterChange, onNavigateToProduc
                     <span>{selected.isAvailable ? 'اختار الحجم واطلب' : 'مش متوفر الآن'}</span>
                     <ArrowLeft size={21} aria-hidden="true" />
                   </button>
-                  <span className="km3-menu__price"><small>يبدأ من</small><strong><bdi>{startingPrice}</bdi> <em>₪</em></strong></span>
+                  <span className="km3-menu__price">{startingPrice > 0 ? <><small>يبدأ من</small><strong><bdi>{startingPrice}</bdi> <em>₪</em></strong></> : <small>السعر قيد التأكيد</small>}</span>
                 </div>
               </motion.div> : <div className="km3-menu__not-found"><h1 id="km3-title">ما لقينا الصنف</h1><p>جرّب كلمة تانية أو تصفّح كل الأصناف.</p>
                 <button type="button" className="km3-menu__cta" onClick={() => onFilterChange({ category: 'all', query: '' })}>عرض كل الأصناف</button>
