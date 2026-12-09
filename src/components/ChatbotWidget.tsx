@@ -343,7 +343,7 @@ const CHATBOT_STYLES = `
     box-shadow: var(--cb-shadow);
     border: 1px solid var(--cb-line);
     overflow: hidden;
-    z-index: 9000;
+    z-index: 30;
     animation: cb-slideUp 320ms cubic-bezier(0.16,1,0.3,1) both;
   }
 
@@ -623,7 +623,7 @@ const CHATBOT_STYLES = `
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 9001;
+    z-index: 31;
     background: linear-gradient(135deg, #C7652D 0%, #A94E20 100%);
     box-shadow: 0 6px 24px rgba(199, 101, 45, 0.35), 0 2px 8px rgba(53, 36, 26, 0.12);
     color: #fff;

@@ -270,7 +270,7 @@ function AppInner() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FBF8F2] text-[#211814] flex flex-col font-sans selection:bg-[#ff7b00] selection:text-white">
+    <div className="min-h-screen overflow-x-clip bg-[#FBF8F2] text-[#211814] flex flex-col font-sans selection:bg-[#ff7b00] selection:text-white">
       {/* Header */}
       <Header
         settings={settings}

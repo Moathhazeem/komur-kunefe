@@ -24,6 +24,8 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const { user, isAuthenticated, isAdmin, logout } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
   const [dismissedAnnouncement, setDismissedAnnouncement] = useState<string>();
   const announcement = settings?.announcementBanner;
   const isHome = currentTab === 'home';
@@ -35,10 +37,46 @@ export const Header: React.FC<HeaderProps> = ({
     previousCount.current = cartCount;
   }, [cartCount]);
 
-  // Lock body scroll when mobile drawer is open
+  // Lock background scrolling and keep keyboard focus inside the open drawer.
   useEffect(() => {
-    document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
+    if (!mobileMenuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const getFocusableItems = () => mobileMenuRef.current?.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    ) ?? [];
+
+    const focusableItems = getFocusableItems();
+    focusableItems[0]?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileMenuOpen(false);
+        return;
+      }
+      if (event.key !== 'Tab') return;
+
+      const items = getFocusableItems();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+      menuToggleRef.current?.focus();
+    };
   }, [mobileMenuOpen]);
 
   const navLinks = [
@@ -209,6 +247,7 @@ export const Header: React.FC<HeaderProps> = ({
 
           {/* Mobile Menu Hamburger */}
           <button
+            ref={menuToggleRef}
             type="button"
             onClick={() => setMobileMenuOpen((open) => !open)}
             aria-expanded={mobileMenuOpen}
@@ -223,7 +262,7 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* ── Mobile Drawer: Backdrop ── */}
       <div
-        className={`fixed inset-0 z-40 bg-black/60 backdrop-blur-sm xl:hidden transition-opacity duration-300 ${
+        className={`fixed inset-0 z-40 bg-black/60 backdrop-blur-xs xl:hidden transition-opacity duration-300 ${
           mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
         onClick={() => setMobileMenuOpen(false)}
@@ -233,10 +272,15 @@ export const Header: React.FC<HeaderProps> = ({
       {/* ── Mobile Drawer: Fixed right-side slide-in panel ── */}
       <div
         id="store-header-menu"
-        className={`fixed top-0 right-0 z-50 h-full w-[min(85vw,320px)] overflow-y-auto overscroll-contain bg-[#17120F] px-4 pb-6 pt-5 xl:hidden transition-transform duration-300 ease-out ${
+        className={`fixed top-0 right-0 z-50 h-dvh w-80 max-w-[85vw] overflow-y-auto overscroll-contain bg-[#17120F] px-4 pb-6 pt-5 xl:hidden transition-transform duration-300 ease-out ${
           mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
+        ref={mobileMenuRef}
+        role="dialog"
+        aria-modal={mobileMenuOpen ? 'true' : undefined}
+        aria-label="القائمة"
         aria-hidden={!mobileMenuOpen}
+        inert={!mobileMenuOpen}
         dir="rtl"
       >
         {/* Drawer header row with close button */}
