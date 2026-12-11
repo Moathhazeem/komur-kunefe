@@ -1,26 +1,9 @@
-import React, { useEffect, useState } from 'react';
-import { ArrowLeft, MapPin, Phone, Sparkles, Star } from 'lucide-react';
-import { Offer, Product, ProductVariant, Review, StoreSettings } from '../types';
-import { HomeHero } from '../components/HomeHero';
+import React, { useState } from 'react';
+import { ArrowLeft, ArrowUpLeft, BadgeCheck, Flame, Leaf, MapPin, Phone, Plus, ShoppingBag, Star } from 'lucide-react';
+import type { Offer, Product, ProductVariant, Review, StoreSettings } from '../types';
+import { getMenuArtwork } from '../utils/menuArtwork';
 import './home.css';
-import { ProductCard } from '../components/ProductCard';
-
-const HOME_REVIEW_SELECTION_KEY = 'komur_home_review_selection';
-
-function chooseHomepageReviews(reviews: Review[]): Review[] {
-  const shuffled = [...reviews].sort(() => Math.random() - 0.5);
-  let previousIds: string[] = [];
-  try {
-    previousIds = JSON.parse(sessionStorage.getItem(HOME_REVIEW_SELECTION_KEY) || '[]');
-  } catch { /* Ignore unavailable or malformed session storage. */ }
-
-  const unseen = shuffled.filter((review) => !previousIds.includes(review.id));
-  const selected = (unseen.length >= 3 ? unseen : shuffled).slice(0, 3);
-  try {
-    sessionStorage.setItem(HOME_REVIEW_SELECTION_KEY, JSON.stringify(selected.map((review) => review.id)));
-  } catch { /* The random selection still works without session storage. */ }
-  return selected;
-}
+import './home-identity.css';
 
 interface HomePageProps {
   products: Product[];
@@ -33,41 +16,76 @@ interface HomePageProps {
   onOpenDeliverySurvey: () => void;
 }
 
-export const HomePage: React.FC<HomePageProps> = ({ products, offers, reviews, settings, onNavigate, onNavigateToProduct }) => {
-  const [featuredReviews, setFeaturedReviews] = useState<Review[]>([]);
+const categories = [
+  { id: 'all', label: 'مختاراتنا' },
+  { id: 'charcoal', label: 'كنافة على الجمر' },
+  { id: 'nutella', label: 'شوكولاتة' },
+  { id: 'oriental', label: 'حلويات شرقية' },
+  { id: 'beverages', label: 'مشروبات' },
+] as const;
+const signatureIds = ['menu-mix', 'menu-3', 'menu-5', 'menu-6', 'menu-8'];
+const benefits = [
+  { Icon: Flame, title: 'على الجمر', text: 'نكهة بتحكي عن أصلها' },
+  { Icon: Leaf, title: 'مكونات مختارة', text: 'نهتم بأدق التفاصيل' },
+  { Icon: BadgeCheck, title: 'بطريقتنا الخاصة', text: 'من التحضير لأول لقمة' },
+];
+const priceText = (value: number) => new Intl.NumberFormat('ar-PS', { maximumFractionDigits: 2 }).format(value);
 
-  useEffect(() => {
-    setFeaturedReviews(chooseHomepageReviews(reviews));
-  }, [reviews]);
-  const featuredProducts = products.filter((product) => product.featured || product.category === 'charcoal').slice(0, 4);
-  const activeOffers = offers.filter((offer) => offer.isActive);
+function ProductPhoto({ product }: { product: Product }) {
+  const [failed, setFailed] = useState(false);
+  const src = product.image || getMenuArtwork(product, 'hero').src;
+  return src && !failed ? <img src={src} alt={product.name} loading="lazy" decoding="async" onError={() => setFailed(true)} /> : <span className="kh-photo-fallback"><Flame size={32} aria-hidden="true" /><span>{product.name}</span></span>;
+}
 
+export const HomePage: React.FC<HomePageProps> = ({ products, offers, reviews, settings, onNavigate, onNavigateToProduct, onAddToCart, onOpenDeliverySurvey }) => {
+  const [category, setCategory] = useState<string>('all');
+  const [cartFeedback, setCartFeedback] = useState<string>('');
+  const heroProduct = products.find(p => p.id === 'menu-mix');
+  const heroPhoto = heroProduct?.image || '/media/product-photos/istanbul-mix.webp';
+  const available = products.filter(p => p.isAvailable && p.basePrice > 0 && p.variants.some(v => v.price > 0));
+  const signature = signatureIds.map(id => available.find(p => p.id === id)).filter((p): p is Product => !!p);
+  const selected = category === 'all'
+    ? [...signature, ...available.filter(p => !signatureIds.includes(p.id))].slice(0, 4)
+    : available.filter(p => p.category === category).slice(0, 4);
+  const now = Date.now();
+  const offer = offers.find(o => o.isActive && (!o.startDate || Date.parse(o.startDate) <= now) && (!o.endDate || Date.parse(o.endDate + (o.endDate.length === 10 ? 'T23:59:59' : '')) >= now));
+  const approvedReviews = reviews.filter(r => r.isApproved === true && !r.isDemo && r.comment?.trim()).slice(0, 3);
+  const openProduct = (p: Product) => onNavigateToProduct(p.id);
+  const quickOrder = (p: Product) => {
+    const valid = p.variants.filter(v => v.price > 0);
+    if (valid.length === 1 && !p.addOns?.length && !p.addOnGroups?.length && valid[0].takeawayPrice == null) {
+      onAddToCart(p, valid[0], 1);
+      setCartFeedback(p.name);
+    } else openProduct(p);
+  };
+  const openHero = () => heroProduct?.isAvailable ? openProduct(heroProduct) : onNavigate('menu');
   return (
-    <div className="premium-home overflow-hidden">
-      <HomeHero onNavigate={onNavigate} />
-
-      <section className="ks-home-teaser" dir="rtl" aria-label="استوديو تصميم الصينية">
-        <div>
-          <span className="ks-home-teaser__eyebrow" lang="en">KÖMÜR / SIGNATURE STUDIO</span>
-          <h2>الذوق ذوقك. <em>والصينية صينيتك.</em></h2>
-          <p>صحن على مزاجك أو صينية تلمّ الأحباب. اختار الكنافة والحجم والإضافات والقطر، وصمّم تجربتك بطريقتك.</p>
-          <button type="button" onClick={() => onNavigate('studio')}>ادخل الاستوديو <ArrowLeft size={19} aria-hidden="true" /></button>
+    <div className="kh-home" dir="rtl">
+      <section className="kh-hero" aria-labelledby="kh-title">
+        <div className="kh-hero-photo">
+          <img src={heroPhoto} alt="كنافة اسطنبولية مكس بالفستق الحلبي" fetchPriority="high" decoding="async" />
+          <div className="kh-photo-caption"><span className="kh-small-dot" /> من مطبخ كُومُر <span lang="tr" dir="ltr">KÖMÜR / 01</span></div>
         </div>
-        <div className="ks-home-teaser__art" aria-hidden="true"><img src="/media/kunafa-pistachio-hero.webp" loading="lazy" alt="" /></div>
+        <div className="kh-hero-copy">
+          <p className="kh-kicker"><span /> كنافة على الجمر <bdi lang="tr">KÖMÜR KÜNEFE</bdi></p>
+          <h1 id="kh-title">كنافة الجمر.<br /><em>بطعم أصيل.</em></h1>
+          <p className="kh-lead">قرمشة ذهبية، فستق حلبي ونكهة الجمر اللي بتخلّي كل لقمة حكاية.</p>
+          <div className="kh-actions"><button className="kh-button kh-button-gold" type="button" onClick={() => onNavigate('menu')}>اطلب الآن <ShoppingBag size={19} aria-hidden="true" /></button><button className="kh-button kh-button-outline" type="button" onClick={() => onNavigate('story')}>حكايتنا <ArrowLeft size={17} aria-hidden="true" /></button></div>
+          {heroProduct?.isAvailable && heroProduct.basePrice > 0 && <button className="kh-hero-feature" type="button" onClick={openHero}><span><small>جرّب اليوم</small><strong>{heroProduct.name}</strong></span><span className="kh-hero-price">{priceText(heroProduct.basePrice)} ₪ <ArrowUpLeft size={16} aria-hidden="true" /></span></button>}
+        </div>
       </section>
-
-      <section id="home-featured" tabIndex={-1} className="mx-auto max-w-7xl space-y-8 px-4 py-16 sm:py-20 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 border-b border-[#35241A]/10 pb-6 sm:flex-row sm:items-end"><div><span className="flex items-center gap-2 text-xs font-black tracking-wide text-[#C7652D]"><Sparkles className="h-4 w-4" /> مختارات من النار</span><h2 className="mt-2 text-2xl sm:text-3xl lg:text-4xl font-black text-[#211814]">أصنافنا اللي بتسمع قرمشتها</h2></div><button type="button" onClick={() => onNavigate('menu')} className="inline-flex min-h-[44px] items-center gap-2 text-sm font-black text-[#C7652D] hover:text-[#A94E20]">كل المنيو <ArrowLeft className="h-4 w-4" /></button></div>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{featuredProducts.map((product, index) => <ProductCard key={product.id} product={product} revealDelay={index * 70} onOpenDetails={() => onNavigateToProduct(product.id)} />)}</div>
+      <div className="kh-benefits kh-wrap">{benefits.map(({ Icon, title, text }) => <div key={title}><Icon size={27} strokeWidth={1.5} aria-hidden="true" /><span><strong>{title}</strong><small>{text}</small></span></div>)}</div>
+      <section className="kh-wrap kh-section" id="home-featured" aria-labelledby="kh-menu-title">
+        <div className="kh-section-head"><div><p className="kh-label">مختارات كُومُر <span lang="en">THE COLLECTION</span></p><h2 id="kh-menu-title">شو عبالك اليوم؟</h2></div><button className="kh-text-link" type="button" onClick={() => onNavigate('menu')}>كل المنيو <ArrowLeft size={18} aria-hidden="true" /></button></div>
+        <div className="kh-categories" role="group" aria-label="تصنيف المنتجات">{categories.map(c => <button key={c.id} type="button" aria-pressed={category === c.id} onClick={() => setCategory(c.id)}>{c.label}</button>)}</div>
+        {selected.length ? <div className="kh-products">{selected.map(p => <article className="kh-product" key={p.id}><button type="button" className="kh-product-photo" onClick={() => openProduct(p)} aria-label={`عرض ${p.name}`}><ProductPhoto key={p.image} product={p} /><span className="kh-photo-arrow"><ArrowUpLeft size={18} aria-hidden="true" /></span></button><div className="kh-product-info"><h3><button type="button" onClick={() => openProduct(p)}>{p.name}</button></h3><div className="kh-product-bottom"><span className="kh-price">{p.variants.length > 1 || p.isInitialPrice ? <small>ابتداءً من </small> : null}{priceText(p.basePrice)} <b>₪</b></span><button type="button" className="kh-add" aria-label={`طلب ${p.name}`} onClick={() => quickOrder(p)}><Plus size={20} aria-hidden="true" /></button></div></div></article>)}</div> : <p className="kh-empty" role="status">ما في أصناف متاحة ضمن هالفئة حالياً. جرّب فئة ثانية.</p>}
+        {cartFeedback && <div className="kh-cart-feedback" role="status"><span>تمت إضافة {cartFeedback} إلى السلة</span><button type="button" onClick={() => onNavigate('checkout')}>عرض السلة <ArrowLeft size={16} aria-hidden="true" /></button></div>}
       </section>
-
-      <section className="bg-[#F0E8DC] py-16 sm:py-20"><div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8"><div className="relative overflow-hidden rounded-[30px] bg-[#35241A] p-6 sm:p-12 text-[#F7F0E5]"><div className="absolute -left-10 -top-10 h-40 w-40 rounded-full bg-[#C7652D]/40 blur-3xl" /><div className="relative"><span className="text-xs font-black text-[#DAB775]">حكاية الجمر</span><h2 className="mt-3 text-2xl sm:text-4xl lg:text-5xl font-black leading-tight">السر مش بس بالمكونات.<br /><span className="text-[#DAB775]">السر بالنار.</span></h2><p className="mt-5 text-sm leading-7 sm:leading-8 text-[#D5C7B9]">{settings?.ourStory || 'بنخبز الكنافة ع نار جمر الفحم الهادية عشان نحافظ ع القرمشة الذهبية ونقدمها سخنة من الفرن لإيدك.'}</p><button type="button" onClick={() => onNavigate('story')} className="mt-7 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#DAB775]/40 px-5 py-3 text-sm font-bold text-[#DAB775] hover:bg-[#DAB775]/10 active:scale-95 transition-all">اقرأ القصة <ArrowLeft className="h-4 w-4" /></button></div></div><div className="space-y-7 text-right"><span className="text-xs font-black text-[#C7652D]">من أول شرارة... لآخر لقمة!</span><h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#211814]">كنافة بتتحضّر قدام عينيك، وبتوصلك سخنة وطازة!</h2><div className="space-y-5"><div className="flex gap-4"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#C7652D] text-sm font-black text-white">01</span><div><h3 className="font-black text-[#211814]">اختار اللي بنفسك</h3><p className="mt-1 text-sm leading-7 text-[#75675C]">كنافة نابلسية ناعمة ولا إسطنبولية بالقشطة؟ اختار من أشهى أصنافنا، كلها محضّرة بمكونات طازة وطعم أصيل.</p></div></div><div className="flex gap-4"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#35241A] text-sm font-black text-[#DAB775]">02</span><div><h3 className="font-black text-[#211814]">اختار الحجم اللي بناسبك</h3><p className="mt-1 text-sm leading-7 text-[#75675C]">حدّد الحجم والسعر من المنيو، واختار الكمية اللي بتكفيك إنت وحبايبك.</p></div></div><div className="flex gap-4"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#DAB775] text-sm font-black text-[#35241A]">03</span><div><h3 className="font-black text-[#211814]">استلمها سخنة وع الموعد</h3><p className="mt-1 text-sm leading-7 text-[#75675C]">حدّد وقت وصولك، وإحنا بنجهز طلبك طازة ع جمر الفحم، عشان تستلمه من فرعنا برفيديا سخن وطعمه ما في زيه.</p></div></div><p className="pt-2 text-center text-sm font-black text-[#C7652D]">Kömür Künefe – الطعم الأصيل من قلب الجمر لقلبك.</p></div></div></div></section>
-
-      {activeOffers.length > 0 && <section className="mx-auto max-w-7xl px-4 py-16 sm:py-20 sm:px-6 lg:px-8"><div className="relative overflow-hidden rounded-[30px] bg-[#302016] p-6 sm:p-10 text-white"><div className="absolute -left-12 -top-16 h-52 w-52 rounded-full border-[24px] border-white/10" /><div className="relative flex flex-col justify-between gap-8 md:flex-row md:items-end"><div className="max-w-2xl"><span className="rounded-full bg-white/15 px-3 py-1 text-xs font-black">{activeOffers[0].badge}</span><h2 className="mt-4 text-2xl sm:text-3xl lg:text-4xl font-black">{activeOffers[0].title}</h2><p className="mt-3 text-sm leading-7 text-white/80">{activeOffers[0].description}</p></div><button type="button" onClick={() => onNavigate('offers')} className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#17120F] px-6 py-3.5 text-sm font-black text-white hover:bg-[#35241A] active:scale-95 transition-all">شوف العرض <ArrowLeft className="h-4 w-4" /></button></div></div></section>}
-
-      {featuredReviews.length > 0 && <section className="mx-auto max-w-7xl space-y-8 px-4 pt-12 pb-16 sm:pb-20 sm:px-6 lg:px-8"><div className="text-center"><span className="text-xs font-black text-[#C7652D]">تجارب زبائننا بتحكي عنا!</span><h2 className="mt-2 text-2xl sm:text-3xl font-black text-[#211814]">من أول لقمة بتبلش الحكاية... شوفوا شو حكوا زبائننا بعد ما جربوا كنافتنا!</h2></div><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{featuredReviews.map((review) => <article key={review.id} className="rounded-[24px] border border-[#35241A]/10 bg-white p-5 sm:p-6"><div className="flex items-center gap-2"><div className="flex gap-1 text-[#DAB775]">{Array.from({ length: review.rating }).map((_, index) => <Star key={index} className="h-4 w-4 fill-current" />)}</div><span className="text-sm font-black text-[#211814]">{review.rating}/5</span></div><p className="mt-4 text-sm leading-7 sm:leading-8 text-[#75675C]">“{review.comment}”</p><div className="mt-4 border-t border-[#35241A]/10 pt-4 text-xs font-bold text-[#211814]">{review.customerName || review.userName || 'زبوننا'}</div></article>)}</div></section>}
-
-      <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8"><div className="grid gap-8 rounded-[30px] bg-[#17120F] p-6 sm:p-10 text-[#F7F0E5] md:grid-cols-[1fr_auto] md:items-center"><div><span className="text-xs font-black text-[#DAB775]">زورونا في رفيديا</span><h2 className="mt-3 text-2xl sm:text-3xl font-black">خلّي أول تجربة تبدأ من الفرع.</h2><p className="mt-3 max-w-2xl text-sm leading-7 text-[#D5C7B9]">{settings?.branch || 'رفيديا - الشارع الرئيسي، نابلس، فلسطين'}</p><div className="mt-5 flex flex-wrap gap-5 text-xs font-bold text-[#BDAFA2]"><span className="flex items-center gap-2"><MapPin className="h-4 w-4 text-[#DAB775]" /> رفيديا، نابلس</span><span className="flex items-center gap-2"><Phone className="h-4 w-4 text-[#DAB775]" /> {settings?.phone || '+970 562 606 061'}</span></div></div><div className="flex flex-col gap-3 sm:flex-row"><a href={`tel:${settings?.phone || '+970562606061'}`} className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/15 px-6 py-3 text-center text-sm font-bold hover:border-[#DAB775]/50 hover:text-[#DAB775] active:scale-95 transition-all">اتصل بنا</a><button type="button" onClick={() => onNavigate('menu')} className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#DAB775] px-6 py-3 text-sm font-black text-[#35241A] hover:bg-[#E3C78F] active:scale-95 transition-all">اطلب الآن</button></div></div></section>
+      <section className="kh-wrap kh-story" aria-labelledby="kh-story-title"><div className="kh-story-image"><img src="/komur-hero.webp" alt="كنافة محضّرة على الجمر" loading="lazy" decoding="async" /></div><div className="kh-story-copy"><p className="kh-label">حكاية الجمر <span lang="en">OUR STORY</span></p><h2 id="kh-story-title">من أول شرارة<br />لآخر لقمة.</h2><p>{!settings?.isStoryDraft && settings?.ourStory ? settings.ourStory : 'في كُومُر، بنقدّم الكنافة على الجمر بطريقتنا الخاصة. كل تفصيلة إلها دور بالطعم، من القرمشة الذهبية للمكونات اللي بنختارها.'}</p><button className="kh-button kh-button-dark" type="button" onClick={() => onNavigate('story')}>اكتشف حكايتنا <ArrowLeft size={18} aria-hidden="true" /></button></div></section>
+      <section className="kh-wrap kh-studio"><div><p className="kh-label">استوديو كُومُر <span lang="en">MAKE IT YOURS</span></p><h2>صينيتك، على ذوقك.</h2><p>اختار الحجم والحشوة والإضافات وخلّيها مناسبة لجَمعتك.</p><button type="button" className="kh-text-link" onClick={() => onNavigate('studio')}>صمّم صينيتك <ArrowLeft size={18} aria-hidden="true" /></button></div><img src="/media/kunafa-pistachio-hero.webp" alt="صينية كنافة بالفستق" loading="lazy" decoding="async" /></section>
+      {offer && <section className="kh-wrap kh-offer"><div><p className="kh-label">عروض كُومُر</p><h2>{offer.title}</h2><p>{offer.description}</p></div><button className="kh-button kh-button-gold" type="button" onClick={() => onNavigate('offers')}>شوف العرض <ArrowLeft size={18} aria-hidden="true" /></button></section>}
+      {!!approvedReviews.length && <section className="kh-wrap kh-section kh-reviews"><div className="kh-section-head"><div><p className="kh-label">من زبائننا</p><h2>الطعم بحكي عن حاله.</h2></div><button className="kh-text-link" type="button" onClick={() => onNavigate('reviews')}>كل الآراء <ArrowLeft size={18} aria-hidden="true" /></button></div><div className="kh-review-grid">{approvedReviews.map(r => <article key={r.id}><div className="kh-stars" aria-label={`${r.rating} من 5`}>{Array.from({length: Math.min(5, Math.max(0, Math.round(r.rating)))}, (_, i) => <Star key={i} size={16} fill="currentColor" aria-hidden="true" />)}</div><p>«{r.comment}»</p><strong>{r.customerName || r.userName || 'زبون كُومُر'}</strong></article>)}</div></section>}
+      <section className="kh-wrap kh-visit"><div><p className="kh-label">نورتونا</p><h2>مستنيينكم في رفيديا.</h2><p><MapPin size={17} aria-hidden="true" /> {settings?.branch || 'رفيديا، نابلس، فلسطين'}</p>{settings?.hours && <p>{settings.hours}</p>}</div><div className="kh-visit-actions"><button className="kh-button kh-button-dark" type="button" onClick={() => onNavigate('contact')}>زورونا <ArrowLeft size={17} aria-hidden="true" /></button><a className="kh-button kh-button-light" href={`tel:${(settings?.phone || '+970562606061').replace(/[^\d+]/g, '')}`}><Phone size={17} aria-hidden="true" /> اتصل بنا</a><button type="button" className="kh-text-link" onClick={onOpenDeliverySurvey}>استفسر عن التوصيل</button></div></section>
     </div>
   );
 };
