@@ -124,13 +124,21 @@ export const OFFICIAL_PRODUCTS: Product[] = [
     "id": "menu-mix",
     "name": "اسطنبولية مكس",
     "category": "charcoal",
-    "description": "السعر والتوفر قيد التأكيد",
-    "basePrice": 0,
+    "description": "",
+    "basePrice": 15,
     "isInitialPrice": false,
     "image": "/media/product-photos/istanbul-mix.webp",
-    "isAvailable": false,
+    "isAvailable": true,
     "featured": false,
-    "variants": [],
+    "variants": [
+      {
+        "id": "menu-mix-single",
+        "name": "حجم واحد",
+        "price": 15,
+        "dineInPrice": 15,
+        "isDefault": true
+      }
+    ],
     "addOnGroups": []
   }
 ] as Product[]),
