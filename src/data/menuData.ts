@@ -127,7 +127,7 @@ export const OFFICIAL_PRODUCTS: Product[] = [
     "description": "السعر والتوفر قيد التأكيد",
     "basePrice": 0,
     "isInitialPrice": false,
-    "image": "",
+    "image": "/media/product-photos/istanbul-mix.webp",
     "isAvailable": false,
     "featured": false,
     "variants": [],
