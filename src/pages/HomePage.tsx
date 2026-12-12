@@ -88,7 +88,23 @@ export const HomePage: React.FC<HomePageProps> = ({ products, offers, reviews, s
         {cartFeedback && <div className="kh-cart-feedback" role="status"><span>تمت إضافة {cartFeedback} إلى السلة</span><button type="button" onClick={() => onNavigate('checkout')}>عرض السلة <ArrowLeft size={16} aria-hidden="true" /></button></div>}
       </section>
       <section className="kh-wrap kh-story" aria-labelledby="kh-story-title"><div className="kh-story-image"><img src="/media/home-identity/story-istanbul.webp" alt="مشهد مستوحى من إسطنبول عند الغروب" loading="lazy" decoding="async" /></div><div className="kh-story-copy"><p className="kh-label">حكاية الجمر <span lang="en">OUR STORY</span></p><h2 id="kh-story-title">قصة شغف بطعم أصيل</h2><p>{cleanCopy(!settings?.isStoryDraft && settings?.ourStory ? settings.ourStory : 'في كُومُر، بنقدّم الكنافة على الجمر بطريقتنا الخاصة. كل تفصيلة إلها دور بالطعم، من القرمشة الذهبية للمكونات اللي بنختارها.')}</p><button className="kh-button kh-button-dark" type="button" onClick={() => onNavigate('story')}>اكتشف حكاية كُومُر <ArrowLeft size={18} aria-hidden="true" /></button></div></section>
-      <section className="kh-wrap kh-studio"><div><p className="kh-label">استوديو كُومُر <span lang="en">MAKE IT YOURS</span></p><h2>صينيتك على ذوقك</h2><p>اختار الحجم والحشوة والإضافات وخلّيها مناسبة لجَمعتك</p><button type="button" className="kh-text-link" onClick={() => onNavigate('studio')}>صمّم صينيتك <ArrowLeft size={18} aria-hidden="true" /></button></div><img src="/media/kunafa-pistachio-hero.webp" alt="صينية كنافة بالفستق" loading="lazy" decoding="async" /></section>
+      <section className="kh-wrap kh-tray" aria-labelledby="kh-tray-title">
+        <div className="kh-tray-copy">
+          <h2 id="kh-tray-title"><span>صينيتك</span>{' '}<em>على ذوقك</em></h2>
+          <p>لإلك أو لجمعتك خلّي كل تفصيلة على كيفك</p>
+          <ol className="kh-tray-steps" aria-label="خطوات تكوين الصينية">
+            <li>اختار الصنف</li>
+            <li>حدّد الحجم</li>
+            <li>ضيف لمستك</li>
+          </ol>
+          <button type="button" className="kh-tray-cta" onClick={() => onNavigate('studio')}>
+            كوّن صينيتك <ArrowLeft size={20} strokeWidth={1.6} aria-hidden="true" />
+          </button>
+        </div>
+        <div className="kh-tray-scene">
+          <img src="/media/kunafa-pistachio-hero.webp" alt="صينية كنافة ذهبية بالفستق مع قطعة مرفوعة وخيوط الجبنة" width="1536" height="1024" loading="lazy" decoding="async" />
+        </div>
+      </section>
       {offer && <section className="kh-wrap kh-offer"><div><p className="kh-label">عروض كُومُر</p><h2>{offer.title}</h2><p>{cleanCopy(offer.description)}</p></div><button className="kh-button kh-button-gold" type="button" onClick={() => onNavigate('offers')}>شوف العرض <ArrowLeft size={18} aria-hidden="true" /></button></section>}
       {!!approvedReviews.length && <section className="kh-wrap kh-section kh-reviews"><div className="kh-section-head"><div><p className="kh-label">من زبائننا</p><h2>الطعم بحكي عن حاله</h2></div><button className="kh-text-link" type="button" onClick={() => onNavigate('reviews')}>كل الآراء <ArrowLeft size={18} aria-hidden="true" /></button></div><div className="kh-review-grid">{approvedReviews.map(r => <article key={r.id}><div className="kh-stars" aria-label={`${r.rating} من 5`}>{Array.from({length: Math.min(5, Math.max(0, Math.round(r.rating)))}, (_, i) => <Star key={i} size={16} fill="currentColor" aria-hidden="true" />)}</div><p>{r.comment}</p><strong>{r.customerName || r.userName || 'زبون كُومُر'}</strong></article>)}</div></section>}
       <section className="kh-wrap kh-visit"><div><p className="kh-label">نورتونا</p><h2>مستنيينكم في رفيديا</h2><p><MapPin size={17} aria-hidden="true" /> {cleanCopy(settings?.branch || 'رفيديا نابلس فلسطين')}</p>{settings?.hours && <p>{settings.hours}</p>}</div><div className="kh-visit-actions"><button className="kh-button kh-button-dark" type="button" onClick={() => onNavigate('contact')}>زورونا <ArrowLeft size={17} aria-hidden="true" /></button><a className="kh-button kh-button-light" href={`tel:${(settings?.phone || '+970562606061').replace(/[^\d+]/g, '')}`}><Phone size={17} aria-hidden="true" /> اتصل بنا</a><button type="button" className="kh-text-link" onClick={onOpenDeliverySurvey}>استفسر عن التوصيل</button></div></section>
