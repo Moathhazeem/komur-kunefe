@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type TouchEvent } from 'react';
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
-import { ArrowLeft, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { ArrowLeft, Check, CupSoda, Flame, Grid2X2, Layers, Leaf, Search, ShoppingBag, ShoppingCart, Sparkles, UtensilsCrossed, X } from 'lucide-react';
 import type { Product, ProductVariant } from '../types';
-import { isBurgerProductPhoto, isCleanMenuPhoto, isRaisedProductPhoto, productImageSources } from '../utils/productImage';
 import { getMenuArtwork } from '../utils/menuArtwork';
+import { isRaisedProductPhoto, productImageSources } from '../utils/productImage';
 import './menu-showcase.css';
+import './menu-palace.css';
 
 interface MenuPageProps {
   products: Product[];
@@ -15,248 +15,269 @@ interface MenuPageProps {
   onNavigateToProduct: (productId: string) => void;
   onOpenStudio: () => void;
 }
-
-const categoryNames: Record<string, string> = {
-  charcoal: 'على الفحم',
-  nutella: 'الشوكولاتة',
-  nawashef: 'نواشف',
-  oriental: 'حلويات شرقية',
-  beverages: 'مشروبات',
-  other: 'أصناف أخرى',
-  offers: 'عروض',
+const categoryNames: Record<string, string> = { charcoal: 'كنافة على الفحم', nutella: 'الشوكولاتة', nawashef: 'نواشف', oriental: 'حلويات شرقية', beverages: 'مشروبات', other: 'أصناف أخرى', offers: 'عروض' };
+const categoryOrder = ['charcoal', 'nutella', 'oriental', 'nawashef', 'beverages', 'other', 'offers'];
+const signatureIds = ['menu-3', 'menu-6', 'menu-mix', 'menu-8'];
+const editorialArt: Record<string, string> = { 'menu-3': 'nabulsi-card', 'menu-6': 'cream', 'menu-mix': 'mix', 'menu-8': 'chocolate', 'menu-fixed-7': 'madlouqa', 'menu-fixed-10': 'dolma' };
+const editorialDescriptions: Record<string, string> = { 'menu-3': 'نعومة الكنافة مع الجبن الذائب', 'menu-6': 'قشطة غنية وقرمشة ذهبية', 'menu-mix': 'الفستق الناعم وحبات الفستق', 'menu-8': 'الشوكولاتة مع لمسة من الفستق', 'menu-fixed-7': 'طبقات المدلوقة والقشطة', 'menu-fixed-10': 'لفائف غنية بالفستق' };
+const productDescriptions: Record<string, string> = {
+  'menu-3': 'كنافة ناعمة بالجبنة النابلسية الذائبة على الجمر',
+  'menu-4': 'مزيج متوازن بين القرمشة والجبنة الذائبة',
+  'menu-5': 'اسطنبولية محشوة بالجبنة والفستق الحلبي الفاخر',
+  'menu-6': 'قشطة غنية وقرمشة ذهبية بطعم أصيل',
+  'menu-7': 'كنافة برغر محشوة مع خيارات الشوكولاتة والصوصات',
+  'menu-8': 'قرمشة الكنافة مع الشوكولاتة ولمسة الفستق',
+  'menu-mix': 'توليفة الفستق الحلبي الناعم وحبات الفستق الكاملة',
+  'menu-fixed-1': 'رقائق ذهبية هشة محضّرة على الطريقة التركية',
+  'menu-fixed-2': 'بقلاوة مقرمشة تُقدّم مع بوظة باردة',
+  'menu-fixed-3': 'لفائف برمة مقرمشة بحشوة الجبنة الذائبة',
+  'menu-fixed-4': 'حلوى فاخرة غنية بالفستق الحلبي المحمّص',
+  'menu-fixed-5': 'طبقات كنافة محمّصة بين نارين بحشوة غنية',
+  'menu-fixed-6': 'حلوى ناعمة وهشة بحشوة القشطة الخفيفة',
+  'menu-fixed-7': 'طبقات المدلوقة الناعمة بالقشطة والمكسرات',
+  'menu-fixed-8': 'خيوط كنافة مقرمشة محشوة بالفستق الحلبي',
+  'menu-fixed-9': 'عجينة الجبن الطرية ملفوفة بالقشطة الطازجة',
+  'menu-fixed-10': 'لفائف فستق دولما غنية بالفستق الحلبي',
+  'menu-fixed-11': 'كيكة الحليب التركية بطبقة الكراميل الذهبية',
+  'menu-fixed-12': 'رقائق فطير ذهبية بحشوة الجبنة الدافئة',
+  'menu-fixed-13': 'فطير طري مشبع بالحليب والقشطة الخفيفة',
+  'menu-fixed-14': 'طبقات بسكويت مقرمش مع القشطة الناعمة',
+  'menu-fixed-15': 'أصابع كنافة ذهبية محشوة بالقشطة',
+  'menu-fixed-16': 'رقائق عجين مقرمشة محشوة بالقشطة الطازجة',
+  'menu-fixed-17': 'لفائف برمة ذهبية بحشوة القشطة الغنية',
+  'menu-fixed-18': 'هريسة سميد ذهبية بطبقة قشطة غنية',
+  'menu-fixed-19': 'مياه معدنية مبردة بحجم صغير',
+  'menu-fixed-20': 'مياه معدنية مبردة بحجم كبير',
+  'menu-fixed-21': 'مشروب غازي منعش ومبرد',
+  'menu-fixed-22': 'مياه غازية فوارة ومنعشة',
+  'menu-fixed-23': 'مشروب ليمون غازي منعش ومبرد',
+  'menu-fixed-24': 'السعر والتوفر قيد التأكيد',
 };
-
+const cleanCopy = (text: string) => text.replace(/[،,؛;.!؟?…«»]/g, '').replace(/\s+/g, ' ').trim();
+function getItemDescription(product: Product, editorial: boolean) {
+  if (editorial && editorialDescriptions[product.id]) return editorialDescriptions[product.id];
+  if (product.description?.trim()) return cleanCopy(product.description);
+  if (productDescriptions[product.id]) return productDescriptions[product.id];
+  if (product.variants.length > 1) return 'أحجام متعددة محضّرة على ذوقك';
+  return categoryNames[product.category] || 'محضّرة طازة بمكونات مختارة';
+}
 export function normalizeMenuSearch(value: string) {
-  return value.normalize('NFKC').toLowerCase()
-    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
-    .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
-    .trim();
+  return value.normalize('NFKC').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627').replace(/\s+/g, ' ').trim();
 }
-
-/** A generated concept image is only used for an explicitly mapped item.
- * Keep a real source fallback when the generated file is unavailable.
- */
-function ProductVisual({ product, mode }: { product: Product; mode: 'hero' | 'thumbnail' }) {
+function getPrice(product: Product) {
+  const prices = product.variants.map(v => v.price).filter(v => Number.isFinite(v) && v > 0);
+  return prices.length ? Math.min(...prices) : product.basePrice > 0 ? product.basePrice : null;
+}
+function Price({ product }: { product: Product }) {
+  const price = getPrice(product);
+  return <span className="km-price">{price ? <>{(product.variants.length > 1 || product.isInitialPrice) && <small>ابتداءً من</small>}<span><bdi>{new Intl.NumberFormat('en', { maximumFractionDigits: 2 }).format(price)}</bdi><small>₪</small></span></> : <small>السعر قيد التأكيد</small>}</span>;
+}
+function CategoryIcon({ category, size = 22 }: { category: string; size?: number }) {
+  const Icon = category === 'beverages' ? CupSoda : category === 'charcoal' ? Flame : category === 'oriental' ? UtensilsCrossed : category === 'all' ? Grid2X2 : Sparkles;
+  return <Icon size={size} strokeWidth={1.4} aria-hidden="true" />;
+}
+function ProductVisual({ product, editorial = false }: { product: Product; editorial?: boolean }) {
   const [failedSources, setFailedSources] = useState<string[]>([]);
-  const art = getMenuArtwork(product, mode);
-  const src = failedSources.includes(art.src) ? product.image : art.src;
-  const usable = !!src && !failedSources.includes(src);
-  const original = src === product.image;
+  const src = editorial && editorialArt[product.id] ? `/media/menu-identity/edition/${editorialArt[product.id]}.webp` : product.image || getMenuArtwork(product, 'hero').src;
+  const fallback = product.image || getMenuArtwork(product, 'thumbnail').src;
+  const display = failedSources.includes(src) ? fallback : src;
+  const raised = !editorial && isRaisedProductPhoto(display);
+  return display && !failedSources.includes(display) ? <img className={raised ? 'km-photo--raised' : undefined} src={display} srcSet={display === product.image ? productImageSources(display) : undefined} sizes="(min-width: 1200px) 280px, (min-width: 701px) 40vw, 130px" alt={editorial ? `تقديم توضيحي لصنف ${product.name}` : product.name} loading="lazy" decoding="async" onError={() => setFailedSources(previous => [...previous, display])} /> : <span className="km-photo-fallback"><CategoryIcon category={product.category} size={32} /><span>{product.name}</span></span>;
+}
+function MenuItem({ product, onOrder, onDetails, editorial = false, justAdded = false }: { product: Product; onOrder: (product: Product) => void; onDetails: (productId: string) => void; editorial?: boolean; justAdded?: boolean }) {
+  const canOrder = product.isAvailable && getPrice(product) !== null && product.variants.some(v => v.price > 0);
+  const needsOptions = product.isInitialPrice || product.variants.length > 1 || product.addOns?.length || product.addOnGroups?.length || product.variants.some(v => v.takeawayPrice != null);
+  const hasHealthySyrup = product.category !== 'beverages' && product.addOnGroups?.some(group => group.name.includes('قطر صحي'));
+  const sizeCount = product.variants.filter(v => v.price > 0).length;
+  const sizeLabel = sizeCount === 2 ? 'حجمان' : `${sizeCount} أحجام`;
 
-  return usable ? (
-    <img
-      src={src}
-      srcSet={original ? productImageSources(src) : undefined}
-      sizes={mode === 'hero' ? '(min-width: 900px) 700px, 88vw' : '110px'}
-      alt={mode === 'hero' ? product.name : ''}
-      loading={mode === 'hero' ? 'eager' : 'lazy'}
-      decoding="async"
-      className={isCleanMenuPhoto(src) ? `km3-local-menu-photo${isBurgerProductPhoto(src) ? ' km3-local-menu-photo--burger' : ''}` : undefined}
-      style={isRaisedProductPhoto(src) ? { objectPosition: 'center 75%' } : undefined}
-      onError={() => setFailedSources(previous => previous.includes(src) ? previous : [...previous, src])}
-    />
-  ) : <span className="km3-product-fallback" role="img" aria-label={product.name}>{product.name}</span>;
+  return <article className={`km-item${!canOrder ? ' km-item--unavailable' : ''}`}>
+    <button type="button" className="km-item-photo" onClick={() => onDetails(product.id)} aria-label={`تفاصيل ${product.name}`}>
+      <ProductVisual key={`${product.id}-${product.image}`} product={product} editorial={editorial} />
+      {!canOrder
+        ? <span className="km-item-badge km-item-badge--muted">غير متوفر حالياً</span>
+        : (editorial || product.featured) && <span className="km-item-badge"><Sparkles size={11} strokeWidth={1.8} aria-hidden="true" />اختيار كُومُر</span>}
+      <span className="km-item-zoom-hint" aria-hidden="true">عرض التفاصيل</span>
+    </button>
+    <div className="km-item-copy">
+      <h3><button type="button" onClick={() => onDetails(product.id)}>{product.name}</button></h3>
+      <p className="km-item-desc">{getItemDescription(product, editorial)}</p>
+      {canOrder && (sizeCount > 1 || !!product.addOns?.length || hasHealthySyrup) && (
+        <div className="km-item-meta">
+          {sizeCount > 1 && <span className="km-meta-pill"><Layers size={11} strokeWidth={1.7} aria-hidden="true" />{sizeLabel}</span>}
+          {product.addOns?.length ? <span className="km-meta-pill">إضافات متاحة</span> : hasHealthySyrup && <span className="km-meta-pill km-meta-pill--olive"><Leaf size={11} strokeWidth={1.7} aria-hidden="true" />قطر صحي</span>}
+        </div>
+      )}
+      <div className="km-item-order">
+        <Price product={product} />
+        <button
+          type="button"
+          className={`km-gold km-item-cta${justAdded ? ' km-item-cta--added' : ''}${needsOptions && canOrder ? ' km-item-cta--options' : ''}`}
+          aria-label={`${canOrder ? (justAdded ? 'تمت الإضافة للسلة' : needsOptions ? 'اختار واطلب' : 'أضف للسلة') : 'غير متوفر حالياً'} ${product.name}`}
+          disabled={!canOrder}
+          onClick={() => onOrder(product)}
+        >
+          {!canOrder ? (
+            <span>غير متوفر</span>
+          ) : justAdded ? (
+            <><Check size={15} strokeWidth={2.2} aria-hidden="true" /><span>تمت الإضافة</span></>
+          ) : needsOptions ? (
+            <><ShoppingBag size={15} strokeWidth={1.8} aria-hidden="true" /><span>اختار واطلب</span></>
+          ) : (
+            <><ShoppingCart size={15} strokeWidth={1.8} aria-hidden="true" /><span>أضف للسلة</span></>
+          )}
+        </button>
+      </div>
+    </div>
+  </article>;
 }
 
-const sceneMotion = {
-  enter: (dir: number) => ({
-    opacity: 0, x: dir * 145, y: 44, scale: .86,
-    rotateY: dir * -19, filter: 'blur(8px)',
-  }),
-  center: { opacity: 1, x: 0, y: 0, scale: 1, rotateY: 0, filter: 'blur(0px)' },
-  exit: (dir: number) => ({
-    opacity: 0, x: dir * -125, y: -20, scale: .88,
-    rotateY: dir * 18, filter: 'blur(7px)',
-  }),
-};
+export function MenuPage({ products, filters, onFilterChange, onAddToCart, onNavigateToProduct, onOpenDeliverySurvey }: MenuPageProps) {
+  const menuRef = useRef<HTMLDivElement>(null);
+  const [feedback, setFeedback] = useState('');
+  const [justAddedId, setJustAddedId] = useState<string | null>(null);
+  const addedTimerRef = useRef<number | null>(null);
+  useEffect(() => () => {
+    if (addedTimerRef.current) window.clearTimeout(addedTimerRef.current);
+  }, []);
+  const categories = useMemo(() => {
+    const present = new Set(products.map(p => p.category));
+    return categoryOrder.filter(c => present.has(c as Product['category']));
+  }, [products]);
+  const category = categories.includes(filters.category) ? filters.category : 'all';
+  const query = normalizeMenuSearch(filters.query);
+  const results = useMemo(() => products.filter(p =>
+    (category === 'all' || p.category === category) && normalizeMenuSearch(`${p.name} ${p.description || ''}`).includes(query)
+  ), [products, category, query]);
+  useLayoutEffect(() => {
+    const menu = menuRef.current;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!menu || reducedMotion.matches || typeof IntersectionObserver !== 'function' || typeof Element.prototype.animate !== 'function') return;
 
-export function MenuPage({ products, filters, onFilterChange, onNavigateToProduct, onOpenDeliverySurvey, onOpenStudio }: MenuPageProps) {
-  const reduceMotion = useReducedMotion();
-  const [activeId, setActiveId] = useState<string | null>(null);
-  const [direction, setDirection] = useState(1);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const railRef = useRef<HTMLDivElement>(null);
-  const searchRef = useRef<HTMLInputElement>(null);
-  const touchStart = useRef<number | null>(null);
-  const tiltX = useMotionValue(0);
-  const tiltY = useMotionValue(0);
-  const springX = useSpring(tiltX, { stiffness: 110, damping: 28 });
-  const springY = useSpring(tiltY, { stiffness: 110, damping: 28 });
+    const animations = new Map<Element, Animation>();
+    const observer = new IntersectionObserver(entries => {
+      const arrivals = entries.filter(entry => entry.isIntersecting).map(entry => {
+        const card = entry.target;
+        const grid = card.parentElement!;
+        const columns = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+        const column = Array.from(grid.children).indexOf(card) % columns;
+        const gridBounds = grid.getBoundingClientRect();
+        const cardBounds = card.getBoundingClientRect();
+        const offset = Math.max(-64, Math.min(64, (gridBounds.left + gridBounds.width / 2 - cardBounds.left - cardBounds.width / 2) * .24));
+        observer.unobserve(card);
+        return { card, column, offset };
+      });
+      arrivals.forEach(({ card, column, offset }) => {
+        if (card.contains(document.activeElement)) {
+          card.removeAttribute('data-menu-reveal');
+          return;
+        }
+        const animation = card.animate([
+          { opacity: .25, translate: `${offset}px 40px`, scale: '.94', rotate: `${-offset / 48}deg` },
+          { opacity: 1, translate: '0px 0px', scale: '1', rotate: '0deg' },
+        ], { duration: 600, delay: Math.min(column * 75, 225), easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' });
+        animations.set(card, animation);
+        animation.onfinish = () => {
+          card.removeAttribute('data-menu-reveal');
+          animation.cancel();
+          animations.delete(card);
+        };
+      });
+    }, { rootMargin: '0px 0px -64px 0px', threshold: .08 });
 
-  const categories = useMemo(() => [...new Set(products.map(product => product.category))], [products]);
-  const category = filters.category === 'all' || categories.includes(filters.category as Product['category'])
-    ? filters.category : 'all';
-  const catalog = useMemo(() => products.map(product => ({
-    product,
-    search: normalizeMenuSearch(`${product.name} ${product.description ?? ''}`),
-  })), [products]);
-  const searchTerm = normalizeMenuSearch(filters.query);
-  const results = useMemo(() => catalog.filter(({ product, search }) =>
-    (category === 'all' || product.category === category) && search.includes(searchTerm)
-  ).map(({ product }) => product), [catalog, category, searchTerm]);
-
-  const selectedIndex = results.findIndex(product => product.id === activeId);
-  const activeIndex = selectedIndex < 0 ? 0 : selectedIndex;
-  const selected = results[activeIndex];
-  const selectedArtwork = selected ? getMenuArtwork(selected, 'hero') : null;
-  const position = String(activeIndex + 1).padStart(2, '0');
-  const total = String(results.length).padStart(2, '0');
-  const variantPrices = selected?.variants.map(v => v.price).filter(Number.isFinite) ?? [];
-  const startingPrice = selected ? (variantPrices.length ? Math.min(...variantPrices) : selected.basePrice) : 0;
-
-  function choose(index: number) {
-    if (!results.length) return;
-    const next = (index + results.length) % results.length;
-    if (next === activeIndex) return;
-    setDirection(index < activeIndex ? -1 : 1);
-    setActiveId(results[next].id);
-  }
-
-  function move(step: number) {
-    if (results.length <= 1) return;
-    setDirection(step);
-    setActiveId(results[(activeIndex + step + results.length) % results.length].id);
-  }
-
-  function handleRailKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-    let next: number;
-    if (event.key === 'ArrowLeft') next = (index + 1) % results.length;
-    else if (event.key === 'ArrowRight') next = (index - 1 + results.length) % results.length;
-    else if (event.key === 'Home') next = 0;
-    else if (event.key === 'End') next = results.length - 1;
-    else return;
-    event.preventDefault();
-    choose(next);
-    railRef.current?.querySelectorAll<HTMLButtonElement>('.km3-rail__item')[next]?.focus({ preventScroll: true });
-  }
-
-  function handleTouchEnd(event: TouchEvent<HTMLDivElement>) {
-    const start = touchStart.current;
-    touchStart.current = null;
-    if (start === null) return;
-    const delta = event.changedTouches[0]?.clientX - start;
-    if (Math.abs(delta) >= 65) move(delta > 0 ? 1 : -1);
-  }
-
-  useEffect(() => {
-    tiltX.set(0);
-    tiltY.set(0);
-    if (!activeId) return;
-    railRef.current?.querySelector<HTMLElement>('[aria-pressed="true"]')?.scrollIntoView({
-      block: 'nearest', inline: 'center', behavior: reduceMotion ? 'instant' : 'smooth',
+    const cards = menu.querySelectorAll('.km-product-grid > .km-item');
+    cards.forEach(card => {
+      card.setAttribute('data-menu-reveal', 'pending');
+      observer.observe(card);
     });
-  }, [activeId, selected?.id, reduceMotion, tiltX, tiltY]);
+    const stop = () => {
+      observer.disconnect();
+      animations.forEach(animation => animation.cancel());
+      animations.clear();
+      cards.forEach(card => card.removeAttribute('data-menu-reveal'));
+    };
+    const onMotionChange = () => { if (reducedMotion.matches) stop(); };
+    const onFocus = (event: FocusEvent) => {
+      const card = event.target instanceof Element ? event.target.closest('.km-item') : null;
+      if (!card) return;
+      observer.unobserve(card);
+      animations.get(card)?.cancel();
+      animations.delete(card);
+      card.removeAttribute('data-menu-reveal');
+    };
+    reducedMotion.addEventListener('change', onMotionChange);
+    menu.addEventListener('focusin', onFocus);
+    return () => {
+      stop();
+      reducedMotion.removeEventListener('change', onMotionChange);
+      menu.removeEventListener('focusin', onFocus);
+    };
+  }, [results, category, query]);
+  const signatures = signatureIds.map(id => products.find(p => p.id === id)).filter((p): p is Product => !!p);
+  const groups = categories.map(id => ({ id, items: results.filter(p => p.category === id) })).filter(group => group.items.length);
 
-  useEffect(() => { if (searchOpen) searchRef.current?.focus(); }, [searchOpen]);
+  const order = (product: Product) => {
+    const valid = product.variants.filter(v => v.price > 0);
+    if (!product.isAvailable || product.isInitialPrice || valid.length !== 1 || product.addOns?.length || product.addOnGroups?.length || valid[0].takeawayPrice != null) {
+      onNavigateToProduct(product.id);
+      return;
+    }
+    onAddToCart(product, valid[0], 1);
+    setFeedback(`تمت إضافة ${product.name} إلى السلة`);
+    setJustAddedId(product.id);
+    if (addedTimerRef.current) window.clearTimeout(addedTimerRef.current);
+    addedTimerRef.current = window.setTimeout(() => setJustAddedId(null), 1600);
+  };
+  const chooseCategory = (id: string) => {
+    onFilterChange({ ...filters, category: id });
+    setFeedback('');
+  };
+  const goToCatalog = () => {
+    requestAnimationFrame(() => {
+      const catalog = document.getElementById('km-catalog');
+      if (!catalog) return;
+      const headerHeight = document.querySelector('.home-header')?.getBoundingClientRect().height || 0;
+      window.scrollTo({ top: window.scrollY + catalog.getBoundingClientRect().top - headerHeight - 16, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    });
+  };
+  const browseCategory = (id: string) => { chooseCategory(id); goToCatalog(); };
 
-  return (
-    <section className="km3-menu" dir="rtl" aria-labelledby="km3-title" data-category={selected?.category}>
-      <div className="km3-cinema">
-        <div className="km3-cinema__texture" aria-hidden="true" />
-        <div className="km3-top">
-          <div className="km3-top__identity">
-            <span className="km3-top__line" />
-            <span className="km3-top__wordmark" lang="tr" dir="ltr">KÖMÜR KÜNEFE</span>
-            <span className="km3-top__subtitle" lang="en" dir="ltr">THE SIGNATURE ATELIER</span>
-          </div>
-          <button type="button" className="km3-top__studio-btn" onClick={onOpenStudio}>✦ صمّم صينيتك</button>
-        </div>
-
-        <div className="km3-menu__layout">
-          <div className="km3-menu__copy">
-            <p className="km3-menu__eyebrow" lang="en" dir="ltr">KÖMÜR / THE SIGNATURE MENU</p>
-            <AnimatePresence mode="wait" initial={false}>
-              {selected ? <motion.div key={selected.id} className="km3-menu__product-details"
-                initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 26 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -16 }}
-                transition={{ duration: reduceMotion ? 0 : .42, ease: [.22, 1, .36, 1] }}>
-                <span className="km3-menu__category"><span aria-hidden="true">✦</span>{categoryNames[selected.category] || 'من المنيو'}</span>
-                <h1 id="km3-title">{selected.name}</h1>
-                <div className="km3-menu__flourish" aria-hidden="true"><i /><span>◇</span><i /></div>
-                {selected.description?.trim() && <p className="km3-menu__description">{selected.description}</p>}
-                <div className="km3-menu__purchase">
-                  <button className="km3-menu__cta" type="button" disabled={!selected.isAvailable}
-                    onClick={() => onNavigateToProduct(selected.id)}>
-                    <span>{selected.isAvailable ? 'اختار الحجم واطلب' : 'مش متوفر الآن'}</span>
-                    <ArrowLeft size={21} aria-hidden="true" />
-                  </button>
-                  <span className="km3-menu__price">{startingPrice > 0 ? <><small>يبدأ من</small><strong><bdi>{startingPrice}</bdi> <em>₪</em></strong></> : <small>السعر قيد التأكيد</small>}</span>
-                </div>
-              </motion.div> : <div className="km3-menu__not-found"><h1 id="km3-title">ما لقينا الصنف</h1><p>جرّب كلمة تانية أو تصفّح كل الأصناف.</p>
-                <button type="button" className="km3-menu__cta" onClick={() => onFilterChange({ category: 'all', query: '' })}>عرض كل الأصناف</button>
-              </div>}
-            </AnimatePresence>
-          </div>
-
-          <div className="km3-menu__visual" onTouchStart={event => { touchStart.current = event.touches[0]?.clientX ?? null; }}
-            onTouchEnd={handleTouchEnd}
-            onPointerMove={event => {
-              if (reduceMotion || event.pointerType !== 'mouse') return;
-              const rect = event.currentTarget.getBoundingClientRect();
-              tiltX.set(-((event.clientY - rect.top) / rect.height - .5) * 3.5);
-              tiltY.set(((event.clientX - rect.left) / rect.width - .5) * 5);
-            }} onPointerLeave={() => { tiltX.set(0); tiltY.set(0); }}>
-            {selected && <motion.div className="km3-menu__perspective" style={{ rotateX: reduceMotion ? 0 : springX, rotateY: reduceMotion ? 0 : springY }}>
-              <AnimatePresence initial={false} custom={direction}>
-                <motion.figure key={selected.id} className="km3-menu__hero-figure" custom={direction}
-                  variants={sceneMotion} initial={reduceMotion ? { opacity: 0 } : 'enter'} animate="center"
-                  exit={reduceMotion ? { opacity: 0 } : 'exit'}
-                  transition={{ duration: reduceMotion ? 0 : .76, ease: [.18, .84, .18, 1] }}>
-                  <div className="km3-menu__hero-media km3-menu__hero-media--framed">
-                    <ProductVisual product={selected} mode="hero" />
-                  </div>
-                </motion.figure>
-              </AnimatePresence>
-            </motion.div>}
-          </div>
-        </div>
-
-        <div className="km3-menu__bottom">
-          <div className="km3-menu__bottom-toolbar">
-            <span>تصفّح المنيو</span>
-            <button type="button" className="km3-top__search-trigger" onClick={() => setSearchOpen(value => !value)}
-              aria-label={searchOpen ? 'إغلاق البحث' : 'البحث عن صنف'} aria-expanded={searchOpen}>
-              {searchOpen ? <X size={20} /> : <Search size={20} />}<span>{searchOpen ? 'إغلاق' : 'بحث'}</span>
-            </button>
-          </div>
-          {searchOpen && <div className="km3-menu__search">
-            <Search size={18} aria-hidden="true" />
-            <input ref={searchRef} type="search" value={filters.query} placeholder="دوّر ع صنفك المفضل..."
-              aria-label="البحث في المنيو" onChange={event => onFilterChange({ ...filters, query: event.target.value })} />
-            {filters.query && <button type="button" aria-label="مسح البحث" onClick={() => onFilterChange({ ...filters, query: '' })}><X size={18} /></button>}
-          </div>}
-          <nav className="km3-categories" aria-label="تصنيفات المنيو">
-            {['all', ...categories].map(item => <button type="button" key={item}
-              aria-pressed={category === item}
-              onClick={() => { setActiveId(null); onFilterChange({ ...filters, category: item }); }}>
-              {item === 'all' ? 'كل الأصناف' : categoryNames[item] || item}
-            </button>)}
-          </nav>
-          {selected && <>
-            <div className="km3-rail__meta">
-              <span>اكتشف الأصناف <small dir="ltr">{position} / {total}</small></span>
-              <div className="km3-rail__arrows">
-                <button type="button" aria-label="الصنف السابق" disabled={results.length <= 1} onClick={() => move(-1)}><ChevronRight size={20} /></button>
-                <button type="button" aria-label="الصنف التالي" disabled={results.length <= 1} onClick={() => move(1)}><ChevronLeft size={20} /></button>
-              </div>
-            </div>
-            <div className="km3-rail" role="group" aria-label="اختيار الصنف" ref={railRef}>
-              {results.map((product, index) => <button type="button" key={product.id}
-                className="km3-rail__item" aria-pressed={selected.id === product.id}
-                aria-label={'عرض ' + product.name}
-                onClick={() => choose(index)} onKeyDown={event => handleRailKey(event, index)}>
-                <span className="km3-rail__image"><ProductVisual product={product} mode="thumbnail" /></span>
-                <span className="km3-rail__name">{product.name}</span>
-              </button>)}
-            </div>
-          </>}
-          <div className="km3-menu__footnote">
-            <span>الاستلام من فرع رفيديا · بعض الصور توضيحية وممكن يختلف التقديم شوي ع الواقع</span>
-            <button type="button" onClick={onOpenDeliverySurvey}>سجّل منطقتك للتوصيل <ArrowLeft size={16} /></button>
-          </div>
-        </div>
-      </div>
+  return <div ref={menuRef} className="km-menu km-palace" dir="rtl">
+    <section className="kp-hero" aria-labelledby="kp-title">
+      <img src="/media/menu-identity/palace-hero.webp" alt="تقديم توضيحي للكنافة مع الجبن والفستق أمام مشهد مستوحى من إسطنبول" fetchPriority="high" />
+      <div className="kp-hero-copy"><p lang="tr">KÖMÜR KÜNEFE</p><h1 id="kp-title">تشكيلة <em>تركية أصيلة</em></h1><span className="kp-rule" aria-hidden="true">◇</span><p>كنافة وحلويات شرقية<br />بنكهات من قلب كُومُر</p></div>
     </section>
-  );
+    <div className="km-page-width">
+      <nav className="kp-categories" aria-label="اختر قسم المنيو">{['all', ...categories].map(id => <button type="button" key={id} aria-pressed={category === id} onClick={() => browseCategory(id)}><CategoryIcon category={id} size={30} /><span>{id === 'all' ? 'الكل' : categoryNames[id]}</span></button>)}</nav>
+      {category === 'all' && !query && signatures.length > 0 && (
+        <section className="kp-selections" aria-labelledby="kp-selections-title">
+          <h2 className="kp-selections-heading" id="kp-selections-title">
+            <span className="kp-selections-flourish" aria-hidden="true" />
+            مختارات كُومُر
+            <span className="kp-selections-flourish" aria-hidden="true" />
+          </h2>
+          <div className="km-product-grid">{signatures.map(p => <MenuItem key={p.id} product={p} editorial onOrder={order} onDetails={onNavigateToProduct} justAdded={justAddedId === p.id} />)}</div>
+        </section>
+      )}
+      <section className="km-catalog" id="km-catalog" aria-labelledby="km-catalog-title">
+        <div className="km-catalog-toolbar"><div><h2 id="km-catalog-title">المنيو كامل</h2><small>{results.length} صنف</small></div><label className="km-search"><Search size={18} strokeWidth={1.5} aria-hidden="true" /><input type="search" aria-label="البحث في المنيو" placeholder="ابحث عن طبقك المفضل" value={filters.query} onChange={e => onFilterChange({ ...filters, query: e.target.value })} />{filters.query && <button type="button" aria-label="مسح البحث" onClick={() => onFilterChange({ ...filters, query: '' })}><X size={17} /></button>}</label></div>
+        <nav className="km-categories" aria-label="أقسام المنيو">{['all', ...categories].map(id => <button key={id} type="button" aria-pressed={category === id} onClick={() => chooseCategory(id)}><CategoryIcon category={id} /><span>{id === 'all' ? 'كل الأصناف' : categoryNames[id]}</span></button>)}</nav>
+        {groups.map(group => (
+          <section className="km-category-section" key={group.id} aria-labelledby={`km-heading-${group.id}`}>
+            <div className="km-group-heading">
+              <h2 id={`km-heading-${group.id}`}><span className="km-group-medallion"><CategoryIcon category={group.id} size={23} /></span>{categoryNames[group.id]}</h2>
+              <span className="km-group-rule" aria-hidden="true">◇</span>
+              <span className="km-group-count">{group.items.length} أصناف</span>
+            </div>
+            <div key={category} className={`km-product-grid${group.id === 'beverages' ? ' km-product-grid--drinks' : ''}`}>
+              {group.items.map(p => <MenuItem key={p.id} product={p} onOrder={order} onDetails={onNavigateToProduct} justAdded={justAddedId === p.id} />)}
+            </div>
+          </section>
+        ))}
+        {!results.length && <div className="km-empty" role="status"><Search size={34} strokeWidth={1.2} aria-hidden="true" /><h2>ما لقينا الصنف</h2><p>جرّب كلمة ثانية أو ارجع لتصفح كل الأصناف</p><button className="km-gold" type="button" onClick={() => onFilterChange({ category: 'all', query: '' })}>عرض كل الأصناف</button></div>}
+        <div className="km-catalog-note"><Leaf size={19} strokeWidth={1.3} aria-hidden="true" /><p>اختار الحجم والإضافات من تفاصيل الصنف<br /><span>صور المختارات توضيحية والتقديم ممكن يختلف عن الصور</span></p><button type="button" onClick={onOpenDeliverySurvey}>استفسر عن التوصيل<ArrowLeft size={17} aria-hidden="true" /></button></div>
+      </section>
+      {feedback && <div className="km-feedback" role="status"><ShoppingCart size={18} aria-hidden="true" /><span>{feedback}</span><button type="button" aria-label="إغلاق الإشعار" onClick={() => setFeedback('')}><X size={18} /></button></div>}
+    </div>
+  </div>;
 }

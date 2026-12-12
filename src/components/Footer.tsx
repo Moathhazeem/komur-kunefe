@@ -10,7 +10,7 @@ export const Footer: React.FC<FooterProps> = ({ settings, onNavigate }) => {
     else { navigator.clipboard?.writeText(window.location.origin); alert('تم نسخ رابط الموقع'); }
   };
   return (
-    <footer className="border-t border-[#DAB775]/15 bg-[#17120F] pb-24 pt-14 text-[#D5C7B9] md:pb-12">
+    <footer className="komur-footer border-t border-[#DAB775]/15 bg-[#17120F] pb-24 pt-14 text-[#D5C7B9] md:pb-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div><div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#C7652D] text-white"><Flame className="h-5 w-5" /></span><span className="text-xl font-black text-[#F7F0E5]">كُومُر كُونافيه</span></div><p className="mt-5 text-sm leading-8 text-[#A99B90]">الطعم النابلسي الأصيل، مخبوز ع جمر الفحم الطبيعي أول بأول.</p><button type="button" onClick={shareWebsite} className="mt-4 flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-xs font-bold text-[#DAB775] hover:border-[#DAB775]/50"><Share2 className="h-3.5 w-3.5" /> شارك الموقع</button></div>
