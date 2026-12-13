@@ -101,6 +101,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
         pickupTime,
         notes: notes.trim(),
         items: cart.map((i) => ({
+          tray: i.tray,
           productId: i.product.id,
           name: i.product.name,
           category: i.product.category,
