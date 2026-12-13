@@ -1,3 +1,4 @@
+import {useAuth} from '../contexts/AuthContext';
 import React, { useEffect, useRef, useState } from 'react';
 import { Bell, CheckCheck, Flame, ShoppingBag, Tag, AlertCircle } from 'lucide-react';
 import { Order, Offer } from '../types';
@@ -139,6 +140,7 @@ interface NotificationCenterProps {
 }
 
 export const NotificationCenter: React.FC<NotificationCenterProps> = ({ onNavigate }) => {
+  const {user,isAdmin}=useAuth();
   const [open, setOpen] = useState(false);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [readIds, setReadIds] = useState<Set<string>>(() => getStoredReadIds());
@@ -148,12 +150,13 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({ onNaviga
 
   // Load live initial notifications from DB orders & offers
   useEffect(() => {
+    setNotifications([]);
     let isCancelled = false;
 
     const loadLiveNotifications = async () => {
       try {
         const [orders, offers, products] = await Promise.all([
-          api.getAdminToken() ? api.getOrders() : api.getMyOrders(),
+          isAdmin ? api.getOrders() : api.getMyOrders(),
           api.getOffers(),
           api.getProducts(),
         ]);
@@ -200,7 +203,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({ onNaviga
 
     loadLiveNotifications();
 
-    // Subscribe to live order updates (via SSE, CustomEvents, and StorageEvents)
+    // Subscribe to live order updates (from this tab)
     const unsubscribe = api.subscribeToOrderUpdates((updatedOrder: Order) => {
       setNotifications((prev) => {
         const currentRead = getStoredReadIds();
@@ -214,7 +217,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({ onNaviga
 
     // Also poll every 12 seconds as a fallback
     window.addEventListener('komur_offer_published', loadLiveNotifications);
-    const interval = setInterval(loadLiveNotifications, 5000);
+    const interval = setInterval(loadLiveNotifications, 20000);
 
     return () => {
       isCancelled = true;
@@ -222,7 +225,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({ onNaviga
       clearInterval(interval);
       window.removeEventListener('komur_offer_published', loadLiveNotifications);
     };
-  }, []);
+  }, [user?.id,isAdmin]);
 
   // Close popup on outside click or Escape
   useEffect(() => {

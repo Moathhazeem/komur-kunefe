@@ -1,259 +1,89 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-
-// ─── Types ──────────────────────────────────────────────────────────────────
-
-export type UserRole = 'ADMIN' | 'USER';
+import React, {createContext,useCallback,useContext,useEffect,useRef,useState} from 'react';
+import type {User} from '@supabase/supabase-js';
+import {authClient,connect,request} from '../services/session';
+import type {Club} from '../club/types';
 
 export interface AuthUser {
-  id: string;
-  name: string;
-  email: string;
-  role: UserRole;
-  phone?: string;
+  id:string; name:string; email:string; role:'ADMIN'|'USER'; phone?:string;
+  addresses:string[]; dietaryNotes:string;
+}
+type Result={ok:boolean;error?:string};
+type Profile=Partial<Omit<AuthUser,'id'|'role'>>;
+interface Context {
+  user:AuthUser|null; isAuthenticated:boolean; isAdmin:boolean; club:Club|null;
+  loading:boolean; unavailable:boolean; refresh:()=>Promise<void>; logout:()=>Promise<void>;
+  updateProfile:(profile:Profile)=>Promise<Result>;
+  changePassword:(current:string,password:string)=>Promise<Result>;
+}
+const AuthContext=createContext<Context|null>(null);
+
+function profile(u:User,admin:boolean):AuthUser {
+  const meta=u.user_metadata;
+  return {id:u.id,role:admin?'ADMIN':'USER',email:u.email||'',
+    name:typeof meta.name==='string' ? meta.name : u.email?.split('@')[0] || 'عضو كُومُر',
+    phone:u.phone || (typeof meta.phone==='string'?meta.phone:''),
+    dietaryNotes:typeof meta.dietaryNotes==='string'?meta.dietaryNotes:'',
+    addresses:Array.isArray(meta.addresses)?meta.addresses.filter((s:unknown)=>typeof s==='string'):[]};
 }
 
-interface AuthContextValue {
-  user: AuthUser | null;
-  isAuthenticated: boolean;
-  isAdmin: boolean;
-  login: (email: string, password: string) => Promise<{ ok: boolean; error?: string }>;
-  signup: (name: string, email: string, password: string) => Promise<{ ok: boolean; error?: string }>;
-  logout: () => void;
-  updateProfile: (profile: Partial<Pick<AuthUser, 'name' | 'email' | 'phone'>>) => { ok: boolean; error?: string };
-  changePassword: (currentPassword: string, newPassword: string) => { ok: boolean; error?: string };
-}
-
-// ─── Hardcoded Admin Credentials & Simulated Store ──────────────────────────
-
-export const ADMIN_CREDENTIALS = {
-  email: 'admin@gmail.com',
-  password: '123456',
-  name: 'مدير النظام',
-  role: 'ADMIN' as UserRole,
-};
-
-const USERS_STORAGE_KEY = 'komur_registered_users';
-const SESSION_STORAGE_KEY = 'komur_auth_user';
-
-interface StoredAccount {
-  name: string;
-  email: string;
-  password: string;
-  role: UserRole;
-  phone?: string;
-}
-
-function getStoredUsers(): StoredAccount[] {
-  try {
-    const raw = localStorage.getItem(USERS_STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
-  } catch {}
-  return [];
-}
-
-function saveStoredUsers(users: StoredAccount[]) {
-  try {
-    localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
-  } catch {}
-}
-
-// ─── Context ─────────────────────────────────────────────────────────────────
-
-const AuthContext = createContext<AuthContextValue | null>(null);
-
-export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<AuthUser | null>(() => {
+export function AuthProvider({children}:{children:React.ReactNode}) {
+  const [user,setUser]=useState<AuthUser|null>(null);
+  const [club,setClub]=useState<Club|null>(null);
+  const [loading,setLoading]=useState(true);
+  const [unavailable,setUnavailable]=useState(false);
+  const sequence=useRef(0);
+  const refresh=useCallback(async()=>{
+    const id=++sequence.current;
     try {
-      const raw = localStorage.getItem(SESSION_STORAGE_KEY);
-      return raw ? (JSON.parse(raw) as AuthUser) : null;
+      const client=await connect();
+      const {data:{session},error}=await client.auth.getSession();
+      if(error) throw error;
+      const result=session ? await request<{admin:boolean;club:Club}>('/api/me') : null;
+      if(id!==sequence.current) return;
+      setUnavailable(false);
+      setUser(session && result ? profile(session.user,result.admin) : null);
+      setClub(result?.club ?? null);
     } catch {
-      return null;
-    }
-  });
+      if(id===sequence.current) {setUser(null);setClub(null);setUnavailable(true);}
+    } finally {if(id===sequence.current) setLoading(false);}
+  },[]);
+  useEffect(()=>{
+    let dispose:(()=>void)|undefined;
+    let active=true;
+    connect().then(client=>{
+      if(!active)return;
+      const {data}=client.auth.onAuthStateChange(event=>{
+        if(event==='SIGNED_OUT') {sequence.current++;setUser(null);setClub(null);setLoading(false);}
+        else setTimeout(()=>{if(active) void refresh();},0);
+      });
+      dispose=()=>data.subscription.unsubscribe();
+    }).catch(()=>{if(active){setUnavailable(true);setLoading(false);}});
+    return ()=>{active=false;dispose?.();};
+  },[refresh]);
 
-  // Persist session
-  useEffect(() => {
-    if (user) {
-      localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(user));
-    } else {
-      localStorage.removeItem(SESSION_STORAGE_KEY);
-    }
-  }, [user]);
-
-  const login = useCallback(
-    async (email: string, password: string): Promise<{ ok: boolean; error?: string }> => {
-      // Simulate quick natural network latency
-      await new Promise((r) => setTimeout(r, 450));
-
-      const normalised = email.trim().toLowerCase();
-
-      // Check Hardcoded Admin Credentials
-      if (normalised === ADMIN_CREDENTIALS.email) {
-        if (password === ADMIN_CREDENTIALS.password) {
-          const adminUser: AuthUser = {
-            id: 'admin_root',
-            name: ADMIN_CREDENTIALS.name,
-            email: ADMIN_CREDENTIALS.email,
-            role: 'ADMIN',
-          };
-          setUser(adminUser);
-          return { ok: true };
-        } else {
-          return { ok: false, error: 'كلمة السر غلط لحساب المسؤول.' };
-        }
-      }
-
-      // Check registered accounts
-      const existingUsers = getStoredUsers();
-      const existing = existingUsers.find((u) => u.email.toLowerCase() === normalised);
-
-      if (existing) {
-        if (existing.password !== password) {
-          return { ok: false, error: 'كلمة السر غلط.' };
-        }
-        const authUser: AuthUser = {
-          id: `user_${Date.now()}`,
-          name: existing.name,
-          email: existing.email,
-          role: existing.role || 'USER',
-        };
-        setUser(authUser);
-        return { ok: true };
-      }
-
-      // Any other email & password combination registers or logs in as standard regular USER
-      const fallbackName = normalised.split('@')[0] || 'مستخدم كريم';
-      const formattedName = fallbackName.charAt(0).toUpperCase() + fallbackName.slice(1);
-      
-      const newRegularUser: StoredAccount = {
-        name: formattedName,
-        email: normalised,
-        password: password,
-        role: 'USER',
-      };
-      existingUsers.push(newRegularUser);
-      saveStoredUsers(existingUsers);
-
-      const authUser: AuthUser = {
-        id: `user_${Date.now()}`,
-        name: formattedName,
-        email: normalised,
-        role: 'USER',
-      };
-      setUser(authUser);
-      return { ok: true };
-    },
-    []
-  );
-
-  const signup = useCallback(
-    async (name: string, email: string, password: string): Promise<{ ok: boolean; error?: string }> => {
-      await new Promise((r) => setTimeout(r, 450));
-
-      const normalised = email.trim().toLowerCase();
-
-      // If signing up with the exact admin email, verify or assign
-      if (normalised === ADMIN_CREDENTIALS.email) {
-        if (password === ADMIN_CREDENTIALS.password) {
-          const adminUser: AuthUser = {
-            id: 'admin_root',
-            name: name.trim() || ADMIN_CREDENTIALS.name,
-            email: ADMIN_CREDENTIALS.email,
-            role: 'ADMIN',
-          };
-          setUser(adminUser);
-          return { ok: true };
-        } else {
-          return { ok: false, error: 'هاد الإيميل للمسؤول، اكتب كلمة السر الصح (123456).' };
-        }
-      }
-
-      const existingUsers = getStoredUsers();
-      const alreadyExistsIndex = existingUsers.findIndex((u) => u.email.toLowerCase() === normalised);
-
-      const userRecord: StoredAccount = {
-        name: name.trim() || 'عميل كُومُر',
-        email: normalised,
-        password: password,
-        role: 'USER',
-      };
-
-      if (alreadyExistsIndex >= 0) {
-        existingUsers[alreadyExistsIndex] = userRecord;
-      } else {
-        existingUsers.push(userRecord);
-      }
-      saveStoredUsers(existingUsers);
-
-      const authUser: AuthUser = {
-        id: `user_${Date.now()}`,
-        name: userRecord.name,
-        email: userRecord.email,
-        role: 'USER',
-      };
-      setUser(authUser);
-      return { ok: true };
-    },
-    []
-  );
-
-  const logout = useCallback(() => {
-    setUser(null);
-  }, []);
-
-  const updateProfile = useCallback((profile: Partial<Pick<AuthUser, 'name' | 'email' | 'phone'>>) => {
-    if (!user) return { ok: false, error: 'سجّل دخولك بالأول.' };
-    const nextEmail = profile.email?.trim().toLowerCase() || user.email;
-    if (!nextEmail.includes('@')) return { ok: false, error: 'اكتب إيميل صحيح.' };
-
-    if (user.role === 'USER') {
-      const users = getStoredUsers();
-      const collision = users.some((account) => account.email.toLowerCase() === nextEmail && account.email.toLowerCase() !== user.email.toLowerCase());
-      if (collision) return { ok: false, error: 'هاد الإيميل مستخدم من قبل.' };
-      const index = users.findIndex((account) => account.email.toLowerCase() === user.email.toLowerCase());
-      if (index >= 0) {
-        users[index] = { ...users[index], email: nextEmail, name: profile.name?.trim() || user.name, phone: profile.phone?.trim() || '' };
-        saveStoredUsers(users);
-      }
-    }
-
-    setUser({ ...user, ...profile, name: profile.name?.trim() || user.name, email: nextEmail });
-    return { ok: true };
-  }, [user]);
-
-  const changePassword = useCallback((currentPassword: string, newPassword: string) => {
-    if (!user || user.role === 'ADMIN') return { ok: false, error: 'تغيير كلمة سر حساب الإدارة بصير من إعدادات السيرفر.' };
-    if (newPassword.length < 6) return { ok: false, error: 'كلمة السر الجديدة لازم تكون 6 خانات ع الأقل.' };
-    const users = getStoredUsers();
-    const index = users.findIndex((account) => account.email.toLowerCase() === user.email.toLowerCase());
-    if (index < 0 || users[index].password !== currentPassword) return { ok: false, error: 'كلمة السر الحالية غلط.' };
-    users[index] = { ...users[index], password: newPassword };
-    saveStoredUsers(users);
-    return { ok: true };
-  }, [user]);
-
-  return (
-    <AuthContext.Provider
-      value={{
-        user,
-        isAuthenticated: user !== null,
-        isAdmin: user?.role === 'ADMIN',
-        login,
-        signup,
-        logout,
-        updateProfile,
-        changePassword,
-      }}
-    >
-      {children}
-    </AuthContext.Provider>
-  );
+  const logout=async()=>{
+    const {error}=await authClient().auth.signOut({scope:'local'});
+    if(error) alert('تعذّر تسجيل الخروج. تحقق من الاتصال وحاول مرة ثانية.');
+  };
+  const updateProfile=async({email,...data}:Profile)=>{
+    if(data.name!==undefined && !data.name.trim())return {ok:false,error:'اكتب اسمك.'};
+    const {error}=await authClient().auth.updateUser({...email && email!==user?.email ? {email}: {},data},
+      {emailRedirectTo:location.origin+'/account'});
+    if(!error) await refresh();
+    return error ? {ok:false,error:'تعذّر تحديث البيانات، راجع البريد وحاول مرة ثانية.'}:{ok:true};
+  };
+  const changePassword=async(current:string,password:string)=>{
+    if(!user?.email || password.length<8)return {ok:false,error:'استخدم بريد الحساب وكلمة سر من 8 خانات على الأقل.'};
+    const {error}=await authClient().auth.signInWithPassword({email:user.email,password:current});
+    if(error)return {ok:false,error:'تأكد من كلمة السر الحالية.'};
+    const updated=await authClient().auth.updateUser({password});
+    return updated.error?{ok:false,error:'تعذّر تغيير كلمة السر.'}:{ok:true};
+  };
+  return <AuthContext.Provider value={{user,club,loading,unavailable,refresh,logout,updateProfile,changePassword,
+    isAdmin:user?.role==='ADMIN',isAuthenticated:!!user}}>{children}</AuthContext.Provider>;
 }
-
-// ─── Hook ─────────────────────────────────────────────────────────────────────
-
-export function useAuth(): AuthContextValue {
-  const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error('useAuth must be used inside <AuthProvider>');
-  return ctx;
+export function useAuth(){
+  const value=useContext(AuthContext);
+  if(!value)throw new Error('Missing AuthProvider');
+  return value;
 }

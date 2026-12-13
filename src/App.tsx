@@ -35,7 +35,7 @@ const StudioPage = React.lazy(() => import('./pages/StudioPage'));
 
 function AppInner() {
   const [menuFilters, setMenuFilters] = useState({ category: 'all', query: '' });
-  const { user, isAuthenticated, isAdmin } = useAuth();
+  const { user, isAuthenticated, isAdmin, loading, unavailable } = useAuth();
 
   // Navigation tab state
   const [currentTab, setCurrentTab] = useState(() =>
@@ -91,7 +91,7 @@ function AppInner() {
       const hash = window.location.hash.replace('#', '').toLowerCase();
 
       // Check for auth routes
-      if (hash === 'auth' || hash === 'login' || path === '/auth' || path === '/login') {
+      if (hash === 'auth' || hash === 'login' || path === '/auth' || path === '/login' || path === '/reset') {
         setShowAuth(true);
         return;
       }
@@ -123,7 +123,7 @@ function AppInner() {
       } else if (hash === 'order' || hash === 'checkout' || path === '/order' || path === '/checkout') {
         setCurrentTab('checkout'); setCurrentProductId(null); setShowAuth(false);
       } else if (hash === 'admin' || path === '/admin') {
-        setCurrentTab('admin'); setCurrentProductId(null); setShowAuth(false);
+        setCurrentTab('admin'); setCurrentProductId(null); setShowAuth(!isAuthenticated);
       } else if (hash === 'account' || path === '/account') {
         setCurrentTab('account'); setCurrentProductId(null); setShowAuth(!isAuthenticated);
       } else if (hash === 'track' || path === '/track') {
@@ -260,9 +260,10 @@ function AppInner() {
 
   const handleNavigate = (tab: string, trayId?: string) => {
     setCurrentProductId(null);
+    if (tab==='auth') {setShowAuth(true);return;}
     setEditId(trayId ?? null);
     setCurrentTab(tab);
-    setShowAuth(false);
+    setShowAuth(!isAuthenticated && ['admin','account','auth'].includes(tab));
 
     if (tab === 'home') {
       window.history.pushState(null, '', '/');
@@ -274,16 +275,19 @@ function AppInner() {
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
-  // Automatic smooth redirection to home after login or signup
+  // Navigation may run from the render before the auth listener resolved.
   const handleAuthSuccess = () => {
+    handleNavigate(currentTab === 'checkout' ? 'checkout' : currentTab === 'admin' ? 'admin' : 'account');
     setShowAuth(false);
-    handleNavigate('home');
   };
+
+  if (loading && ['account','admin','auth','checkout','track'].includes(currentTab)) return <p role="status" className="p-12 text-center">بنتحقق من حسابك…</p>;
+  if (unavailable && currentTab==='checkout') return <button className="m-10" onClick={()=>window.location.reload()}>تعذّر الاتصال بخدمة الطلبات. أعد المحاولة</button>;
 
   const totalCartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   // Full-Screen Authentication View
-  if (showAuth) {
+  if (showAuth || (!isAuthenticated && ['account','admin'].includes(currentTab))) {
     return (
       <AuthPage
         onSuccess={handleAuthSuccess}
@@ -368,7 +372,7 @@ function AppInner() {
         )}
 
         {currentTab === 'checkout' && (
-          <CheckoutPage
+          <CheckoutPage key={user?.id || 'guest'}
             cart={cart}
             products={products}
             settings={settings}
@@ -384,7 +388,7 @@ function AppInner() {
         )}
 
         {currentTab === 'track' && (
-          <OrderTrackingPage
+          <OrderTrackingPage key={user?.id || 'guest'}
             products={products}
             settings={settings}
             onNavigate={handleNavigate}
@@ -413,7 +417,7 @@ function AppInner() {
         )}
 
         {currentTab === 'account' && user && (
-          <AccountSettingsPage
+          <AccountSettingsPage key={user.id}
             user={user}
             isAdmin={isAdmin}
             settings={settings}
@@ -423,8 +427,9 @@ function AppInner() {
           />
         )}
 
-        {currentTab === 'admin' && (
-          <AdminPage
+        {currentTab === 'admin' && user && !isAdmin && <p role="alert" className="p-16 text-center">هذا الحساب ما عنده صلاحية الإدارة.</p>}
+        {currentTab === 'admin' && isAdmin && (
+          <AdminPage key={user?.id || 'guest'}
             settings={settings}
             onRefreshGlobalSettings={() => loadAllData()}
             onNavigateHome={() => handleNavigate('home')}

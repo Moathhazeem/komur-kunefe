@@ -1,3 +1,4 @@
+import {useAuth} from '../contexts/AuthContext';
 import React, { useState } from 'react';
 import { Search, Clock, Flame, MessageCircle } from 'lucide-react';
 import { Order, Product, StoreSettings } from '../types';
@@ -12,7 +13,7 @@ interface OrderTrackingPageProps {
 }
 
 export const OrderTrackingPage: React.FC<OrderTrackingPageProps> = ({ products, settings }) => {
-  const isAdmin = !!api.getAdminToken();
+  const {isAdmin} = useAuth();
   const [orderQuery, setOrderQuery] = useState(() => new URLSearchParams(window.location.search).get('order')?.trim() || '');
   const [openedFromNotification, setOpenedFromNotification] = useState(() => {
     const params = new URLSearchParams(window.location.search);

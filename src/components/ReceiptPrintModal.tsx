@@ -16,7 +16,7 @@ export const ReceiptPrintModal: React.FC<ReceiptPrintModalProps> = ({ order, set
 
   const itemSubtotal = order.items.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const subtotal = order.subtotal ?? itemSubtotal;
-  const discount = order.discountAmount ?? 0;
+  const discount = (order.discountAmount ?? 0)-(order.rewardDiscount ?? 0);
   const delivery = order.deliveryFee ?? (order.fulfillment === 'delivery' ? 15 : 0);
   const date = new Date(order.createdAt);
   const invoiceId = `INV-${order.orderNumber}`;
@@ -112,6 +112,7 @@ export const ReceiptPrintModal: React.FC<ReceiptPrintModalProps> = ({ order, set
 
           <section className="ml-auto w-full max-w-sm border-t border-slate-200 pt-4 text-sm">
             <div className="flex justify-between py-1.5"><span className="text-slate-600">المجموع الفرعي</span><span>{subtotal.toFixed(2)} ₪</span></div>
+            {!!order.rewardDiscount && <div className="flex justify-between"><span>خصم الجمرات</span><span>−{order.rewardDiscount} ₪</span></div>}
             {discount > 0 && <div className="flex justify-between py-1.5 text-emerald-700"><span>خصم {order.couponCode ? `(${order.couponCode})` : ''}</span><span>−{discount.toFixed(2)} ₪</span></div>}
             <div className="flex justify-between py-1.5"><span className="text-slate-600">رسوم التوصيل</span><span>{delivery.toFixed(2)} ₪</span></div>
             <div className="mt-3 flex justify-between border-t-2 border-slate-900 pt-3 text-xl font-black"><span>الإجمالي المستحق</span><span>{order.total.toFixed(2)} ₪</span></div>
