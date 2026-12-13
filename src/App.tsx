@@ -19,12 +19,15 @@ import { ProductDetailsPage } from './pages/ProductDetailsPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { OrderTrackingPage } from './pages/OrderTrackingPage';
 import { OffersPage } from './pages/OffersPage';
-import { StoryPage } from './pages/StoryPage';
 import { ReviewsPage } from './pages/ReviewsPage';
 import { ContactPage } from './pages/ContactPage';
 import { AdminPage } from './pages/AdminPage';
 import { AccountSettingsPage } from './pages/AccountSettingsPage';
 import ChatbotWidget from './components/ChatbotWidget';
+
+function isLegacyStory() {
+  return /^\/story\/?$/i.test(window.location.pathname) || /^#\/?story\/?$/i.test(window.location.hash);
+}
 
 const StudioPage = React.lazy(() => import('./pages/StudioPage'));
 
@@ -36,7 +39,7 @@ function AppInner() {
 
   // Navigation tab state
   const [currentTab, setCurrentTab] = useState(() =>
-    window.location.pathname.toLowerCase() === '/studio' || window.location.hash.toLowerCase() === '#studio' ? 'studio' : 'home');
+    isLegacyStory() || window.location.pathname.toLowerCase() === '/studio' || window.location.hash.toLowerCase() === '#studio' ? 'studio' : 'home');
   const [editId, setEditId] = useState(() => new URLSearchParams(window.location.search).get('edit'));
   const [currentProductId, setCurrentProductId] = useState<string | null>(null);
 
@@ -81,6 +84,9 @@ function AppInner() {
   // Handle URL path / hash routing
   useEffect(() => {
     const handleRoute = () => {
+      if (isLegacyStory()) {
+        window.history.replaceState(window.history.state, '', '/studio' + window.location.search);
+      }
       const path = window.location.pathname.toLowerCase();
       const hash = window.location.hash.replace('#', '').toLowerCase();
 
@@ -124,8 +130,6 @@ function AppInner() {
         setCurrentTab('track'); setCurrentProductId(null); setShowAuth(false);
       } else if (hash === 'offers' || path === '/offers') {
         setCurrentTab('offers'); setCurrentProductId(null); setShowAuth(false);
-      } else if (hash === 'story' || path === '/story') {
-        setCurrentTab('story'); setCurrentProductId(null); setShowAuth(false);
       } else if (hash === 'reviews' || path === '/reviews') {
         setCurrentTab('reviews'); setCurrentProductId(null); setShowAuth(false);
       } else if (hash === 'contact' || path === '/contact') {
@@ -390,13 +394,6 @@ function AppInner() {
         {currentTab === 'offers' && (
           <OffersPage
             offers={offers}
-            onNavigate={handleNavigate}
-          />
-        )}
-
-        {currentTab === 'story' && (
-          <StoryPage
-            settings={settings}
             onNavigate={handleNavigate}
           />
         )}

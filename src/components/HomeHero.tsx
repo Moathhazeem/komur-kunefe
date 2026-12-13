@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { useHomeCinema } from './home/useHomeCinema';
 import { HomeHeroAtmosphere } from './home/HomeHeroAtmosphere';
 import './home/homeHeroMotion.css';
-import { BadgeCheck, ChevronDown, CirclePlay, Flame, Leaf, ShoppingBag, Truck } from 'lucide-react';
+import { BadgeCheck, ChevronDown, CookingPot, Flame, Leaf, ShoppingBag, Truck } from 'lucide-react';
 
 const benefits = [
   { Icon: Flame, label: 'كنافة على الجمر' },
@@ -60,9 +60,9 @@ export function HomeHero({ onNavigate }: HomeHeroProps) {
               <ShoppingBag size={21} aria-hidden="true" />
               اطلب الآن
             </button>
-            <button type="button" className="home-story" onClick={() => onNavigate('story')}>
-              <CirclePlay size={21} aria-hidden="true" />
-              اعرف حكايتنا
+            <button type="button" className="home-tray-link" onClick={() => onNavigate('studio')}>
+              <CookingPot size={21} aria-hidden="true" />
+              كوّن صينيتك
             </button>
           </div>
           <ul className="home-benefits">

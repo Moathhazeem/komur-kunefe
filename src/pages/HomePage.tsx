@@ -74,7 +74,7 @@ export const HomePage: React.FC<HomePageProps> = ({ products, offers, reviews, s
           <p className="kh-lead">كنافة نابلسية فاخرة محضّرة على الجمر<br className="kh-desktop-break" /> بأجود المكونات الطبيعية</p>
           <div className="kh-actions">
             <button className="kh-button kh-button-gold" type="button" onClick={() => onNavigate('menu')}>اطلب الآن <ShoppingCart size={20} aria-hidden="true" /></button>
-            <button className="kh-button kh-button-outline" type="button" onClick={() => onNavigate('story')}>اكتشف حكايتنا <ArrowLeft size={17} aria-hidden="true" /></button>
+            <button className="kh-button kh-button-outline" type="button" onClick={() => onNavigate('studio')}>كوّن صينيتك <ArrowLeft size={17} aria-hidden="true" /></button>
           </div>
         </div>
         <svg className="kh-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 59 C105 0 215 10 355 30 C590 65 790 63 990 35 C1180 10 1330 0 1440 38 L1440 80 H0 Z" fill="currentColor" /></svg>
@@ -87,7 +87,6 @@ export const HomePage: React.FC<HomePageProps> = ({ products, offers, reviews, s
         {selected.length > 1 && <div className="kh-product-dots" role="group" aria-label="تصفح الأصناف">{selected.map((p, index) => <button key={p.id} type="button" aria-label={`عرض ${p.name}`} aria-pressed={activeProduct === index} onClick={() => { productRail.current?.children[index]?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'nearest', inline: 'start' }); setActiveProduct(index); }}><span /></button>)}</div>}
         {cartFeedback && <div className="kh-cart-feedback" role="status"><span>تمت إضافة {cartFeedback} إلى السلة</span><button type="button" onClick={() => onNavigate('checkout')}>عرض السلة <ArrowLeft size={16} aria-hidden="true" /></button></div>}
       </section>
-      <section className="kh-wrap kh-story" aria-labelledby="kh-story-title"><div className="kh-story-image"><img src="/media/home-identity/story-istanbul.webp" alt="مشهد مستوحى من إسطنبول عند الغروب" loading="lazy" decoding="async" /></div><div className="kh-story-copy"><p className="kh-label">حكاية الجمر <span lang="en">OUR STORY</span></p><h2 id="kh-story-title">قصة شغف بطعم أصيل</h2><p>{cleanCopy(!settings?.isStoryDraft && settings?.ourStory ? settings.ourStory : 'في كُومُر، بنقدّم الكنافة على الجمر بطريقتنا الخاصة. كل تفصيلة إلها دور بالطعم، من القرمشة الذهبية للمكونات اللي بنختارها.')}</p><button className="kh-button kh-button-dark" type="button" onClick={() => onNavigate('story')}>اكتشف حكاية كُومُر <ArrowLeft size={18} aria-hidden="true" /></button></div></section>
       <section className="kh-wrap kh-tray" aria-labelledby="kh-tray-title">
         <div className="kh-tray-copy">
           <h2 id="kh-tray-title"><span>صينيتك</span>{' '}<em>على ذوقك</em></h2>

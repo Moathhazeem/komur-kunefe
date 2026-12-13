@@ -12,7 +12,7 @@ Use the existing Arabic storefront language and genuine catalog names prices ava
 
 Build the hero around a large silver pistachio kunefe platter on the left and a clear Arabic headline on the right with a gold ordering action
 
-Keep the cream wave four benefits four product cards and Istanbul story composition with the same palette extended to existing sections
+Keep the cream wave four benefits four product cards and tray invitation with the same palette extended to existing sections
 
 Use locally served Cairo with restrained weights and generous Arabic line heights and avoid punctuation in authored promotional copy while retaining meaningful numeric formatting
 
