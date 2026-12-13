@@ -165,6 +165,7 @@ const INITIAL_SETTINGS: StoreSettings = {
 };
 
 function generateSampleOrders(): Order[] {
+  const priced = INITIAL_PRODUCTS.filter(p=>p.isAvailable && p.variants.length);
   const sources: Order['source'][] = ['website', 'instagram', 'facebook', 'whatsapp'];
   const customerNames = [
     'أحمد المصري', 'محمد حسونة', 'سامر خليل', 'خالد يعيش', 'رنا التميمي', 
@@ -188,8 +189,8 @@ function generateSampleOrders(): Order[] {
     let orderTotal = 0;
 
     for (let j = 0; j < numItems; j++) {
-      const productIndex = Math.floor(Math.random() * INITIAL_PRODUCTS.length);
-      const prod = INITIAL_PRODUCTS[productIndex];
+      const productIndex = Math.floor(Math.random() * priced.length);
+      const prod = priced[productIndex];
       const variant = prod.variants[0];
       const qty = Math.random() > 0.7 ? 2 : 1;
       items.push({
@@ -596,7 +597,7 @@ class Database {
     this.saveData(this.data);
   }
 
-  public getDashboardStats(filter: { range?: string; from?: string; to?: string }): any {
+  public getDashboardStats(filter: { range?: string; from?: string; to?: string }, orders = this.data.orders): any {
     const now = new Date();
     let startDate = new Date();
 
@@ -610,7 +611,7 @@ class Database {
       startDate.setDate(now.getDate() - 7);
     }
 
-    const filteredOrders = this.data.orders.filter(o => {
+    const filteredOrders = orders.filter(o => {
       const d = new Date(o.createdAt);
       return d >= startDate && d <= now;
     });
