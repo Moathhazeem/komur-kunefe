@@ -4,6 +4,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 import { createHash, randomBytes } from 'crypto';
+import { validTrayOrder } from './src/tray/model.js';
 import { db } from './server/db.js';
 import { askStoreAgent, generateStoreReport, askCustomerChatbot } from './server/geminiAgent.js';
 
@@ -268,6 +269,9 @@ async function startServer() {
         return res.status(400).json({ success: false, error: 'اكتب عنوان التوصيل لو سمحت' });
       }
 
+      if (!Array.isArray(items) || !validTrayOrder(items, db.getProducts())) {
+        return res.status(409).json({ success: false, error: 'تغيّر سعر أو توفّر صنف بالصينية. ارجع لتعديل الصينية وراجع اختياراتك.' });
+      }
       const orderFulfillment = fulfillment === 'delivery' ? 'delivery' : 'pickup';
       const deliveryFee = orderFulfillment === 'delivery' ? 15 : 0;
       const subtotal = items.reduce((sum: number, item: any) => sum + Number(item.price) * Number(item.quantity), 0);

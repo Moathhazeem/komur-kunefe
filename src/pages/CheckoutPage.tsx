@@ -6,12 +6,14 @@ import { PaymentModal, PaymentResult } from '../components/PaymentModal';
 import { ReceiptPrintModal } from '../components/ReceiptPrintModal';
 import { MenuProductThumbnail } from '../components/MenuProductThumbnail';
 import { resolveMenuProductImage, resolveOrderItemImage } from '../utils/menuArtwork';
+import { MAX_TRAYS, trayQuantity } from '../tray/model';
 import { useAuth } from '../contexts/AuthContext';
 
 interface CheckoutPageProps {
   cart: CartItem[];
   products?: Product[];
   settings: StoreSettings | null;
+  onEditTray: (id: string) => void;
   onUpdateQuantity: (index: number, quantity: number) => void;
   onRemoveItem: (index: number) => void;
   onClearCart: () => void;
@@ -22,6 +24,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
   cart,
   products,
   settings,
+  onEditTray,
   onUpdateQuantity,
   onRemoveItem,
   onClearCart,
@@ -101,6 +104,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
         pickupTime,
         notes: notes.trim(),
         items: cart.map((i) => ({
+          tray: i.tray,
           productId: i.product.id,
           name: i.product.name,
           category: i.product.category,
@@ -382,7 +386,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
 
             <div className="divide-y divide-slate-100 space-y-3 pt-1">
               {cart.map((item, idx) => (
-                <div key={idx} className="pt-3 first:pt-0 flex items-center justify-between gap-3">
+                <div key={idx} className={`pt-3 first:pt-0 flex items-center justify-between gap-3 ${item.tray ? 'flex-wrap' : ''}`}>
                   <div className="flex items-center gap-3 min-w-0">
                     <MenuProductThumbnail
                       src={resolveMenuProductImage(item.product, products)}
@@ -394,9 +398,10 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                       <h4 className="text-sm font-bold text-slate-800 font-heading truncate">
                         {item.product.name}
                       </h4>
-                      <span className="text-xs text-orange-600 font-medium block">
+                      <span className="text-xs text-orange-800 font-medium block break-words">
                         {item.variant.name} ({item.variant.price} ₪)
                       </span>
+                      {item.tray && <button type="button" className="min-h-11 font-bold text-sm text-orange-900 underline" onClick={() => onEditTray(item.tray!.id)}>تعديل الصينية</button>}
                     </div>
                   </div>
 
@@ -414,6 +419,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                         <bdi key={item.quantity} className="cart-quantity">{item.quantity}</bdi>
                       </output>
                       <button
+                        disabled={!!item.tray && trayQuantity(cart, item.tray.id) >= MAX_TRAYS}
                         onClick={() => onUpdateQuantity(idx, item.quantity + 1)}
                         className="min-w-[36px] min-h-[36px] p-2 flex items-center justify-center hover:text-slate-900 text-slate-500 active:scale-95 transition-all"
                         aria-label="زيادة"

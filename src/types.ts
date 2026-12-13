@@ -39,6 +39,7 @@ export interface Product {
 }
 
 export interface CartItem {
+  tray?: import('./tray/model').TrayItem;
   product: Product;
   variant: ProductVariant;
   quantity: number;
