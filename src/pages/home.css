@@ -221,8 +221,8 @@
   line-height: 1.35;
   cursor: pointer;
 }
-.home-story { border: 1px solid #c4874b; background: #17100bd1; }
-.home-story:hover { background: #3b281a; }
+.home-tray-link { border: 1px solid #c4874b; background: #17100bd1; }
+.home-tray-link:hover { background: #3b281a; }
 .home-benefits {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

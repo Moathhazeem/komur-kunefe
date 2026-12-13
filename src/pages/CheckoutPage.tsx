@@ -1,3 +1,4 @@
+import { MIN_REDEMPTION_GOODS } from '../club/types';
 import React, { useEffect, useState } from 'react';
 import { ShoppingBag, ArrowLeft, Trash2, Plus, Minus, MapPin, CheckCircle2, MessageCircle, Printer, User } from 'lucide-react';
 import { CartItem, Order, Offer, Product, StoreSettings } from '../types';
@@ -31,16 +32,19 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
   onNavigate,
 }) => {
   // Signed-in customers use their saved profile name; guests enter their full name.
-  const { user } = useAuth();
+  const { user, club, refresh } = useAuth();
+  const [blocks,setBlocks]=useState(0);
+  const requestKey=React.useRef<string | undefined>(undefined);
+  useEffect(()=>{if(user)void refresh();},[user?.id,refresh]);
   const [customerName, setCustomerName] = useState('');
   useEffect(() => {
     if (user?.name) setCustomerName(user.name);
   }, [user?.name]);
-  const [customerPhone, setCustomerPhone] = useState('');
+  const [customerPhone, setCustomerPhone] = useState(user?.phone || '');
   const [pickupTime, setPickupTime] = useState('خلال 20-30 دقيقة');
   const [fulfillment, setFulfillment] = useState<'pickup' | 'delivery'>(() => localStorage.getItem('komur_fulfillment') === 'delivery' ? 'delivery' : 'pickup');
-  const [notes, setNotes] = useState('');
-  const [deliveryAddress, setDeliveryAddress] = useState('');
+  const [notes, setNotes] = useState(user?.dietaryNotes || '');
+  const [deliveryAddress, setDeliveryAddress] = useState(user?.addresses[0] || '');
 
   useEffect(() => {
     localStorage.setItem('komur_fulfillment', fulfillment);
@@ -61,7 +65,14 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
   const subtotal = cart.reduce((sum, item) => sum + item.variant.price * item.quantity, 0);
   const deliveryFee = fulfillment === 'delivery' ? 15 : 0;
   const discountAmount = appliedCoupon ? Math.round(subtotal * appliedCoupon.discountPercent) / 100 : 0;
-  const total = Math.max(0, subtotal - discountAmount + deliveryFee);
+  const goods=Math.max(0,subtotal-discountAmount);
+  const remaining = Math.max(0, Math.round((MIN_REDEMPTION_GOODS - goods) * 100) / 100);
+  const maxBlocks=club?.rules.enabled && remaining === 0 ? Math.max(0,Math.min(Math.floor(club.member.balance/club.rules.block),Math.floor(goods/club.rules.value))) : 0;
+  const used=Math.min(maxBlocks,blocks);
+  const rewardDiscount=used*(club?.rules.value??0);
+  const embersSpent=used*(club?.rules.block??0);
+  const total=goods-rewardDiscount+deliveryFee;
+  useEffect(()=>{requestKey.current=undefined;},[cart,customerPhone,customerName,fulfillment,deliveryAddress,notes,pickupTime,appliedCoupon,embersSpent]);
   const applyCoupon = () => {
     const code = couponCode.trim().toUpperCase();
     const today = new Date().toISOString().slice(0, 10);
@@ -95,7 +106,9 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
     setIsSubmitting(true);
 
     try {
+      if (user) requestKey.current ??= crypto.randomUUID();
       const newOrder = await api.createOrder({
+        requestKey:requestKey.current, embersSpent, rewardDiscount,
 
         customerName: customerName.trim(),
         fulfillment,
@@ -125,6 +138,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
       });
 
       setPlacedOrder(newOrder);
+      if(user)void refresh();
       setFulfillment('pickup');
       onClearCart();
     } catch (err: any) {
@@ -145,6 +159,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
       `*الأصناف:*`,
       ...ord.items.map((i) => `• ${i.name} (${i.variantName}) × ${i.quantity} = ${i.price * i.quantity} ₪`),
       `---------------------`,
+      ord.rewardDiscount ? `*خصم الجمرات:* ${ord.rewardDiscount} ₪` : '',
       `*المجموع النهائي:* ${ord.total} شيكل`,
       `*طريقة الدفع:* عند استلام الطلب`,
       ord.notes ? `*ملاحظات:* ${ord.notes}` : '',
@@ -263,6 +278,8 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
             </div>
           </div>
 
+          {!!placedOrder.embersDue && <p className="font-bold text-center">بتكسب {placedOrder.embersDue} جمرة بعد استلام طلبك.</p>}
+          {!!placedOrder.rewardDiscount && <p className="text-center">خصم الجمرات {placedOrder.rewardDiscount} ₪</p>}
           {/* Actions: Direct WhatsApp & Print */}
           <div className="space-y-3 pt-2">
             <a
@@ -547,6 +564,16 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                 <span>مجموع الأصناف ({cart.reduce((s, i) => s + i.quantity, 0)})</span>
                 <span className="font-bold text-[#F7F0E5]">{subtotal} ₪</span>
               </div>
+              {club?.rules.enabled && <section className="kc kc-use" aria-label="جمراتي">
+                <div className="kc-between"><b>نادي كُومُر</b><b>{club.member.balance} جمرة</b></div>
+                {remaining > 0 ? <small aria-live="polite">باقي {remaining} ₪ لتوصل لحدّ الاستبدال ({MIN_REDEMPTION_GOODS} ₪ بعد الكوبون، بدون التوصيل).</small> : maxBlocks>0 ? <div className="kc-between">
+                  <button type="button" disabled={used===0} aria-label="تقليل الاستبدال" onClick={()=>setBlocks(used-1)}><Minus size={18}/></button>
+                  <span aria-live="polite">{used ? `خصم ${rewardDiscount} ₪ · ${embersSpent} جمرة`:`استبدل ${club.rules.block} بـ ${club.rules.value} ₪`}</span>
+                  <button type="button" disabled={used>=maxBlocks} aria-label="زيادة الاستبدال" onClick={()=>setBlocks(used+1)}><Plus size={18}/></button>
+                </div> : <small>كل {club.rules.block} جمرة بتعطيك {club.rules.value} ₪ خصم على الأصناف.</small>}
+                <p>بتكسب {Math.floor((goods-rewardDiscount)*club.rules.rate)} جمرة عند الاستلام.</p>
+              </section>}
+              {!user && <button type="button" className="text-[#ffd795] underline min-h-11" onClick={()=>onNavigate('auth')}>سجّل دخولك لتجمع جمرات مع طلبك</button>}
               {appliedCoupon && <div className="flex justify-between text-emerald-300"><span>خصم {appliedCoupon.couponCode} ({appliedCoupon.discountPercent}%)</span><span>−{discountAmount} ₪</span></div>}
               <div className="flex justify-between text-[#BDAFA2]">
                 <span>رسوم التجهيز والتغليف الفاخر</span>
@@ -578,7 +605,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
               </button>
 
               <div className="text-center text-[11px] text-slate-400 space-y-1">
-                <p>ما بنطلب بيانات بطاقة بالنسخة التجريبية</p>
+                <p>ما بنطلب بيانات بطاقة</p>
                 <p>{fulfillment === 'delivery' ? 'رسوم التوصيل بتنحسب مرة وحدة للطلب' : 'الدفع عند الاستلام من فرع رفيديا'}</p>
               </div>
             </div>

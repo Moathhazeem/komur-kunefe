@@ -1,6 +1,6 @@
 # كوّن صينيتك
 
-The existing /studio and #studio destinations open the Arabic builder. The header, mobile drawer, homepage invitation and footer all reach it. The story remains available from its homepage section and direct URL.
+The existing /studio and #studio destinations open the Arabic builder. The header, mobile drawer, homepage invitation and footer all reach it. Old /story and #story links now open the builder without adding a second history entry.
 
 ## Menu and order contract
 

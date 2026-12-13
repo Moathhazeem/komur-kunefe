@@ -1,3 +1,5 @@
+import {useAuth} from '../contexts/AuthContext';
+import {ClubAdmin} from '../club/ClubAdmin';
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import {
@@ -28,25 +30,19 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   onNavigateHome,
   onNavigate,
 }) => {
-  // Auth state
-  const [session, setSession] = useState<UserSession | null>(() => {
-    const saved = localStorage.getItem('komur_admin_session');
-    return saved ? JSON.parse(saved) : null;
-  });
-  const [usernameInput, setUsernameInput] = useState('admin');
-  const [passwordInput, setPasswordInput] = useState('komur2025');
-  const [loginError, setLoginError] = useState<string | null>(null);
+  const {user:session,logout}=useAuth();
+  const [memberCode,setMemberCode]=useState('');
 
   // Active Admin Tab
-  const [activeTab, setActiveTab] = useState<'orders' | 'products' | 'offers' | 'reviews' | 'delivery' | 'analytics' | 'ai' | 'competitors' | 'settings'>(() => {
+  const [activeTab, setActiveTab] = useState<'orders' | 'club' | 'products' | 'offers' | 'reviews' | 'delivery' | 'analytics' | 'ai' | 'competitors' | 'settings'>(() => {
     try {
       const stored = sessionStorage.getItem('komur_admin_target_tab');
-      if (stored && ['orders', 'products', 'offers', 'reviews', 'delivery', 'analytics', 'ai', 'competitors', 'settings'].includes(stored)) {
+      if (stored && ['orders', 'club', 'products', 'offers', 'reviews', 'delivery', 'analytics', 'ai', 'competitors', 'settings'].includes(stored)) {
         sessionStorage.removeItem('komur_admin_target_tab');
         return stored as any;
       }
       const hashMatch = window.location.hash.match(/tab=([a-z]+)/i);
-      if (hashMatch && ['orders', 'products', 'offers', 'reviews', 'delivery', 'analytics', 'ai', 'competitors', 'settings'].includes(hashMatch[1])) {
+      if (hashMatch && ['orders', 'club', 'products', 'offers', 'reviews', 'delivery', 'analytics', 'ai', 'competitors', 'settings'].includes(hashMatch[1])) {
         return hashMatch[1] as any;
       }
     } catch { }
@@ -58,13 +54,13 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     const handleTabSync = () => {
       try {
         const stored = sessionStorage.getItem('komur_admin_target_tab');
-        if (stored && ['orders', 'products', 'offers', 'reviews', 'delivery', 'analytics', 'ai', 'competitors', 'settings'].includes(stored)) {
+        if (stored && ['orders', 'club', 'products', 'offers', 'reviews', 'delivery', 'analytics', 'ai', 'competitors', 'settings'].includes(stored)) {
           sessionStorage.removeItem('komur_admin_target_tab');
           setActiveTab(stored as any);
           return;
         }
         const hashMatch = window.location.hash.match(/tab=([a-z]+)/i);
-        if (hashMatch && ['orders', 'products', 'offers', 'reviews', 'delivery', 'analytics', 'ai', 'competitors', 'settings'].includes(hashMatch[1])) {
+        if (hashMatch && ['orders', 'club', 'products', 'offers', 'reviews', 'delivery', 'analytics', 'ai', 'competitors', 'settings'].includes(hashMatch[1])) {
           setActiveTab(hashMatch[1] as any);
         }
       } catch { }
@@ -233,23 +229,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     }
   };
 
-  // Auth handlers
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoginError(null);
-    try {
-      const sess = await api.login({ username: usernameInput, password: passwordInput });
-      setSession(sess);
-      localStorage.setItem('komur_admin_session', JSON.stringify(sess));
-    } catch (err: any) {
-      setLoginError(err.message || 'بيانات الدخول غلط');
-    }
-  };
-
-  const handleLogout = () => {
-    setSession(null);
-    localStorage.removeItem('komur_admin_session');
-  };
+  const handleLogout = async () => { await logout(); onNavigateHome(); };
 
   // Order status update
   const handleUpdateOrderStatus = async (orderId: string, newStatus: Order['status']) => {
@@ -273,7 +253,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     }
     setIsSavingManualOrder(true);
     try {
-      await api.createManualOrder({ ...manualOrderForm, items: manualOrderItems });
+      await api.createManualOrder({ ...manualOrderForm, memberCode, items: manualOrderItems });
+      setMemberCode('');
       setIsManualOrderModalOpen(false);
       setManualOrderForm({ customerName: '', customerPhone: '', source: 'whatsapp', fulfillment: 'pickup', deliveryAddress: '', pickupTime: 'خلال 20-30 دقيقة', notes: '', paymentStatus: 'pending' });
       setManualOrderItems([]);
@@ -440,84 +421,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     }
   };
 
-  // Login view if unauthenticated
-  if (!session) {
-    return (
-      <div className="max-w-md mx-auto px-4 py-16 text-right animate-fadeIn">
-        <div className="bg-white border-2 border-orange-200 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
-          <div className="text-center space-y-2">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center text-white mx-auto shadow-md">
-              <Shield className="w-9 h-9" />
-            </div>
-            <h1 className="text-2xl font-black text-slate-900 font-heading">
-              لوحة تحكم كُومُر كُونافيه
-            </h1>
-            <p className="text-xs text-slate-500">
-              دخول صاحب المحل وطاقم العمل في رفيديا
-            </p>
-          </div>
-
-          {loginError && (
-            <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-rose-700 text-xs flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 shrink-0" />
-              <span>{loginError}</span>
-            </div>
-          )}
-
-          <form onSubmit={handleLogin} className="space-y-4 text-sm">
-            <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
-                اسم المستخدم
-              </label>
-              <input
-                type="text"
-                required
-                value={usernameInput}
-                onChange={(e) => setUsernameInput(e.target.value)}
-                className="w-full bg-white border border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-100 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none transition-all"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
-                كلمة المرور
-              </label>
-              <input
-                type="password"
-                required
-                value={passwordInput}
-                onChange={(e) => setPasswordInput(e.target.value)}
-                className="w-full bg-white border border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-100 rounded-xl px-3.5 py-2.5 text-slate-800 focus:outline-none transition-all"
-              />
-            </div>
-
-            {/* Quick credentials hint for evaluation */}
-            <div className="bg-orange-50/70 p-3 rounded-xl border border-orange-200 text-[11px] text-slate-600 space-y-1">
-              <p className="font-bold text-slate-800">بيانات الدخول المبدئية للفرع:</p>
-              <p>• المالك: <span className="text-orange-600 font-mono font-bold">admin</span> / كلمة المرور: <span className="text-orange-600 font-mono font-bold">komur2025</span></p>
-              <p>• موظف الكاونتر: <span className="text-slate-700 font-mono">staff</span> / كلمة المرور: <span className="text-slate-700 font-mono">staff123</span></p>
-            </div>
-
-            <button
-              type="submit"
-              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold text-sm shadow-md transition-all"
-            >
-              تسجيل الدخول للوحة التحكم
-            </button>
-          </form>
-
-          <div className="text-center pt-2">
-            <button
-              onClick={onNavigateHome}
-              className="text-xs text-slate-500 hover:text-orange-600"
-            >
-              ← العودة لواجهة الزبائن الرئيسية
-            </button>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  if (!session) return null;
 
   // Authenticated Admin Dashboard
   return (
@@ -539,7 +443,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
               </span>
             </div>
             <p className="text-xs text-slate-500">
-              مرحباً {session.name} ({session.role === 'owner' ? 'صلاحيات المالك الكاملة' : 'طاقم العمل'}) | إدارة فرع رفيديا – نابلس
+              مرحباً {session.name} ({session.role === 'ADMIN' ? 'صلاحيات المالك الكاملة' : 'طاقم العمل'}) | إدارة فرع رفيديا – نابلس
             </p>
           </div>
         </div>
@@ -584,6 +488,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
         >
           {[
             { id: 'orders', label: 'الطلبات الحية', icon: ShoppingBag, badge: orders.filter((o) => o.status === 'new').length },
+            { id:'club', label:'نادي الجمرات', icon:Sparkles },
             { id: 'products', label: 'المنيو والأسعار', icon: Utensils },
             { id: 'offers', label: 'العروض الموسمية', icon: Sparkles },
             { id: 'reviews', label: 'آراء الزبائن', icon: MessageSquare, badge: reviews.filter((r) => !r.isApproved).length },
@@ -621,6 +526,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
         </div>
       </div>
 
+      {activeTab==='club' && <ClubAdmin/>}
       {/* TAB 1: ORDERS MANAGEMENT */}
       {activeTab === 'orders' && (
         <div className="space-y-6 animate-fadeIn">
@@ -690,6 +596,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                     </label>
                     <label className="space-y-1.5 text-xs font-bold text-slate-700">رقم الهاتف
                       <input required type="tel" value={manualOrderForm.customerPhone} onChange={event => setManualOrderForm(form => ({ ...form, customerPhone: event.target.value }))} className="w-full rounded-xl border border-slate-200 px-3 py-2.5 font-normal outline-none focus:border-orange-400" placeholder="05xxxxxxxx" />
+                    </label>
+                    <label className="space-y-1.5 text-xs font-bold text-slate-700">رقم عضوية كُومُر للجمرات (اختياري)
+                      <input dir="ltr" value={memberCode} onChange={e=>setMemberCode(e.target.value.trim().toUpperCase())} maxLength={12} pattern="[0-9A-F]{12}" className="w-full rounded-xl border border-slate-200 px-3 py-2.5"/>
                     </label>
                     <label className="space-y-1.5 text-xs font-bold text-slate-700">مصدر الطلب
                       <select value={manualOrderForm.source} onChange={event => setManualOrderForm(form => ({ ...form, source: event.target.value as 'whatsapp' | 'instagram' | 'facebook' }))} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 font-normal outline-none focus:border-orange-400">
@@ -793,6 +702,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                       <span className="text-xs font-bold text-slate-400">حالة الطلب:</span>
                       <select
                         value={order.status}
+                        disabled={order.status === 'cancelled'}
                         onChange={(e) => handleUpdateOrderStatus(order.id, e.target.value as any)}
                         className={`text-xs font-black min-h-[44px] px-3 py-2 rounded-xl border focus:outline-none transition-colors ${order.status === 'new'
                           ? 'bg-orange-50 text-orange-600 border-orange-200'
@@ -805,9 +715,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                                 : 'bg-slate-50 text-slate-500 border-slate-200'
                           }`}
                       >
-                        <option value="new">جديد (بانتظار التحضير)</option>
-                        <option value="preparing">قيد التحضير (على الفحم)</option>
-                        <option value="ready">جاهز للاستلام بالمحل</option>
+                        <option disabled={order.status === 'completed'} value="new">جديد (بانتظار التحضير)</option>
+                        <option disabled={order.status === 'completed'} value="preparing">قيد التحضير (على الفحم)</option>
+                        <option disabled={order.status === 'completed'} value="ready">جاهز للاستلام بالمحل</option>
                         <option value="completed">تم التسليم بنجاح</option>
                         <option value="cancelled">ملغي</option>
                       </select>
@@ -848,6 +758,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                         ))}
                       </div>
                       <div className="pt-1 font-bold text-sm text-amber-600">
+                        {!!order.embersSpent && <p>استبدال {order.embersSpent} جمرة · خصم {order.rewardDiscount} ₪</p>}
+                        {!!order.embersDue && <p>{order.status==='completed'?'انضافت':order.status==='cancelled'?'ملغاة':'عند الإكمال'} · {order.embersDue} جمرة</p>}
                         المجموع: {order.total} شيكل
                       </div>
                     </div>

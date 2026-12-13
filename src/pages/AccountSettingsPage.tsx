@@ -1,3 +1,4 @@
+import {ClubCard} from '../club/ClubCard';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft, BarChart3, Check, Clock3, MapPin, PackageCheck, Plus, Save,
@@ -23,15 +24,9 @@ interface AccountSettingsPageProps {
   onSaveSettings: (settings: Partial<StoreSettings>) => Promise<void>;
 }
 
-const profileKey = (email: string) => `komur_account_profile_${email.trim().toLowerCase()}`;
-
-const loadProfile = (email: string, phone = ''): CustomerProfileData => {
-  try {
-    const saved = localStorage.getItem(profileKey(email));
-    if (saved) return { phone, addresses: [], dietaryNotes: '', ...JSON.parse(saved) };
-  } catch { }
-  return { phone, addresses: [], dietaryNotes: '' };
-};
+const loadProfile=(user:AuthUser):CustomerProfileData=>({
+  addresses:user.addresses,phone:user.phone||'',dietaryNotes:user.dietaryNotes,
+});
 
 // Warm, creamy aesthetic matching brand tokens: soft white cards, subtle borders, warm shadows
 const panelClass = 'rounded-3xl border border-[rgba(53,36,26,0.1)] bg-white p-5 shadow-sm shadow-[#35241A]/5 sm:p-7 transition-all duration-200';
@@ -53,13 +48,13 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
   onNavigate,
   onSaveSettings,
 }) => {
-  const { updateProfile, changePassword } = useAuth();
+  const { updateProfile, changePassword, club } = useAuth();
 
   // Admin active sub-view ('general' = Store Settings, 'staff' = Staff Management interface)
   const [adminActiveTab, setAdminActiveTab] = useState<'general' | 'staff'>('general');
 
   // Customer profile form state
-  const [profile, setProfile] = useState(() => loadProfile(user.email, user.phone));
+  const [profile, setProfile] = useState(() => loadProfile(user));
   const [name, setName] = useState(user.name);
   const [email, setEmail] = useState(user.email);
   const [newAddress, setNewAddress] = useState('');
@@ -80,22 +75,16 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
   useEffect(() => {
     setName(user.name);
     setEmail(user.email);
-    setProfile(loadProfile(user.email, user.phone));
+    setProfile(loadProfile(user));
   }, [user.email, user.name, user.phone]);
 
   useEffect(() => {
     setSettingsForm(settings);
   }, [settings]);
 
-  /**
-   * (Backend) API Integration:
-   * GET /api/orders & GET /api/analytics/summary
-   * Fetches the complete list of live store orders and aggregated metrics for the owner dashboard.
-   * Suggested backend implementation: Query indexed 'orders' collection filtered by date range or branchId.
-   */
   useEffect(() => {
     let cancelled = false;
-    api.getMyOrders().then((loadedOrders) => {
+    (isAdmin ? api.getOrders() : api.getMyOrders()).then((loadedOrders) => {
       if (cancelled) return;
       setAllOrders(loadedOrders);
       if (isAdmin) {
@@ -107,65 +96,33 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
       if (!cancelled) setAllOrders([]);
     });
     return () => { cancelled = true; };
-  }, [isAdmin]);
+  }, [isAdmin,user.id,club]);
 
-  const orders = useMemo(() => allOrders.filter((order) => {
-    if (profile.phone.trim()) return order.customerPhone === profile.phone.trim();
-    return order.customerName.trim().toLowerCase() === user.name.trim().toLowerCase();
-  }), [allOrders, profile.phone, user.name]);
+  const orders = allOrders;
 
   const openOrders = useMemo(() => orders.filter((order) => ['new', 'preparing', 'ready'].includes(order.status)), [orders]);
 
   /**
    * Helper to seamlessly navigate to specific sub-pages in Admin Dashboard (Analytics, Products, Orders)
    */
-  const navigateToAdminTab = (targetTab: 'analytics' | 'products' | 'orders' | 'settings') => {
+  const navigateToAdminTab = (targetTab: 'club' | 'analytics' | 'products' | 'orders' | 'settings') => {
     try {
       sessionStorage.setItem('komur_admin_target_tab', targetTab);
     } catch { }
-    window.location.hash = `admin?tab=${targetTab}`;
+
     onNavigate('admin');
   };
 
-  /**
-   * (Backend) API Integration:
-   * PUT /api/users/profile
-   * Updates customer name, email, and phone number in database.
-   * Suggested backend implementation: Validate with Zod schema, update MongoDB 'users' collection, re-issue signed JWT token.
-   */
-  const saveCustomerProfile = () => {
-    const result = updateProfile({ name, email, phone: profile.phone.trim() });
-    if (!result.ok) {
-      setProfileMessage(result.error || 'ما قدرنا نحفظ البيانات.');
-      return;
-    }
-    try {
-      localStorage.setItem(profileKey(email), JSON.stringify(profile));
-    } catch { }
-    setProfileMessage('انحفظت معلومات الحساب بنجاح.');
+  const saveCustomerProfile = async () => {
+    const result = await updateProfile({name,email,...profile});
+    setProfileMessage(result.ok ? email!==user.email ? 'راجع رسائل البريد لتأكيد التغيير.' : 'انحفظت معلوماتك.' : result.error || 'تعذّر الحفظ.');
   };
-
-  /**
-   * (Backend) API Integration:
-   * PUT /api/users/preferences
-   * Persists saved addresses and dietary preferences (e.g. healthy syrup, toppings) in customer profile table.
-   */
-  const savePreferences = () => {
-    try {
-      localStorage.setItem(profileKey(user.email), JSON.stringify(profile));
-      setProfileMessage('انحفظت العناوين والتفضيلات بنجاح.');
-    } catch {
-      setProfileMessage('ما قدرنا نحفظ ع هاد الجهاز.');
-    }
+  const savePreferences = async () => {
+    const result=await updateProfile(profile);
+    setProfileMessage(result.ok?'انحفظت العناوين والتفضيلات.':'تعذّر الحفظ.');
   };
-
-  /**
-   * (Backend) API Integration:
-   * POST /api/auth/change-password
-   * Verifies current password against stored hash (bcrypt/argon2), validates password policy, and updates to new hash.
-   */
-  const submitPasswordChange = () => {
-    const result = changePassword(currentPassword, newPassword);
+  const submitPasswordChange = async () => {
+    const result = await changePassword(currentPassword, newPassword);
     setPasswordMessage(result.ok ? 'اتغيّرت كلمة السر بنجاح.' : result.error || 'ما قدرنا نغيّر كلمة السر.');
     if (result.ok) {
       setCurrentPassword('');
@@ -173,13 +130,6 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
     }
   };
 
-  /**
-   * (Backend) API Integration:
-   * PUT /api/settings
-   * Persists store name, branch address, contact info, working hours, and operation flags to database.
-   * Suggested backend implementation: Validate permissions (must have 'owner' or 'admin' role), save to PostgreSQL/MongoDB,
-   * invalidate Redis cache, and publish updates to WebSocket channels.
-   */
   const saveStoreSettings = async () => {
     if (!settingsForm) return;
     setSavingSettings(true);
@@ -194,13 +144,6 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
     }
   };
 
-  /**
-   * (Backend) API Integration:
-   * PATCH /api/settings/status
-   * Instantly toggles branch open/closed state.
-   * Suggested backend implementation: Update isStoreOpen in DB and broadcast WebSocket event `store_status_changed`
-   * to immediately reflect on customer storefronts and prevent new orders when closed.
-   */
   const toggleStoreOpenStatus = () => {
     if (!settingsForm) return;
     const updated = { ...settingsForm, isStoreOpen: settingsForm.isStoreOpen === false };
@@ -231,7 +174,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
             </h1>
             <p className="mt-2 text-sm text-[#75675C]">
               {isAdmin
-                ? 'لوحة تحكم المتجر بتجمعلك كل أدوات الإدارة بمكان واحد؛ تحكّم بأوقات الدوام، واستقبال الطلبات، والأقسام، وطاقم العمل بكل سهولة وسلاسة.'
+                ? 'لوحة تحكم المتجر بتجمعلك كل أدوات الإدارة بمكان واحد؛ تحكّم بأوقات الدوام، واستقبال الطلبات، والأقسام، ونادي الجمرات بكل سهولة وسلاسة.'
                 : `أهلاً ${user.name}، هون بتقدر تعدّل بياناتك الشخصية، عناوينك، وتشوف سجل طلباتك.`}
             </p>
           </div>
@@ -244,6 +187,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
             </div>
           )}
         </header>
+        {!isAdmin && club && <ClubCard club={club}/>}
 
         {isAdmin ? (
           <div className="space-y-8">
@@ -284,20 +228,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                 <ArrowUpRight className="h-3.5 w-3.5 text-[#9E8E81] group-hover:text-[#C7652D]" />
               </button>
 
-              <button
-                type="button"
-                onClick={() => setAdminActiveTab('staff')}
-                className={`flex items-center gap-2 px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 border ${adminActiveTab === 'staff'
-                  ? 'bg-[#C7652D] text-white border-[#C7652D] shadow-md shadow-[#C7652D]/20'
-                  : 'bg-white text-[#4A3B32] border-[rgba(53,36,26,0.1)] hover:border-[#C7652D]/40 hover:text-[#C7652D] hover:bg-[#FAF7F2]'
-                  }`}
-              >
-                <Users className="h-4 w-4 text-[#C7652D]" />
-                <span>إدارة طاقم العمل</span>
-                <span className="rounded-full bg-[#DAB775]/20 px-2 py-0.5 text-[10px] font-bold text-[#8C6B28] border border-[#DAB775]/40">
-                  قيد التطوير
-                </span>
-              </button>
+              <button type="button" className="rounded-xl bg-[#28180e] text-[#f6d296] px-5 py-3 font-bold text-sm whitespace-nowrap" onClick={()=>navigateToAdminTab('club')}>نادي الجمرات</button>
 
               <button
                 type="button"
@@ -353,7 +284,6 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                     </div>
 
                     {/* Store Open / Closed Switch */}
-                    {/* (Backend) API Integration: PATCH /api/settings/status - Toggles isStoreOpen in database */}
                     <div className="mb-6 flex flex-col gap-4 rounded-2xl border border-[rgba(53,36,26,0.1)] bg-[#FAF7F2] p-5 sm:flex-row sm:items-center sm:justify-between">
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
@@ -388,7 +318,6 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                     </div>
 
                     {/* Store Fields */}
-                    {/* (Backend) API Integration: PUT /api/settings - Validates with Zod schema, updates store_settings table */}
                     <div className="grid gap-5 sm:grid-cols-2">
                       <div>
                         <label className="block text-xs font-bold text-[#4A3B32]">
@@ -544,31 +473,6 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                     </div>
                   </button>
 
-                  {/* Link to Staff Management */}
-                  <button
-                    type="button"
-                    onClick={() => setAdminActiveTab('staff')}
-                    className="group flex flex-col justify-between rounded-3xl border border-[rgba(53,36,26,0.1)] bg-white p-6 text-right transition-all duration-200 hover:border-[#C7652D]/50 hover:bg-[#FAF7F2] hover:shadow-md hover:shadow-[#C7652D]/10"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between">
-                        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F5ECE0] text-[#C7652D] border border-[#C7652D]/20 transition-transform group-hover:scale-110">
-                          <Users className="h-6 w-6" />
-                        </span>
-                        <span className="rounded-full bg-[#DAB775]/20 px-2 py-0.5 text-[10px] font-bold text-[#8C6B28] border border-[#DAB775]/40">
-                          قيد التطوير
-                        </span>
-                      </div>
-                      <h3 className="mt-4 text-base font-black text-[#211814]">إدارة طاقم العمل والصلاحيات</h3>
-                      <p className="mt-1 text-xs text-[#75675C] leading-relaxed">
-                        تحديد صلاحيات كاشير الكاونتر، مشرفي الورديات، والشيف المسؤول عن شاشات التحضير.
-                      </p>
-                    </div>
-                    <div className="mt-4 flex items-center justify-between border-t border-[rgba(53,36,26,0.1)] pt-3 text-xs font-bold text-[#C7652D]">
-                      <span>عرض تفاصيل التطوير والتجهيز</span>
-                      <span className="group-hover:translate-x-1 transition-transform">استعراض الواجهة ←</span>
-                    </div>
-                  </button>
                 </section>
 
                 {/* Open Full Dashboard Banner */}
@@ -589,181 +493,6 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                   </button>
                 </div>
               </div>
-            )}
-
-            {/* TAB CONTENT: STAFF MANAGEMENT (DEDICATED UNDER DEVELOPMENT INTERFACE) */}
-            {adminActiveTab === 'staff' && (
-              <section className="space-y-6" aria-label="إدارة طاقم العمل">
-
-                {/* Under Development Status Alert Card */}
-                <div className="rounded-3xl border border-[#DAB775]/40 bg-gradient-to-br from-[#FAF5EC] via-[#F5ECE0] to-white p-6 sm:p-8 shadow-sm">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#DAB775]/20 text-[#8C6B28] border border-[#DAB775]/40">
-                        <Wrench className="h-6 w-6" />
-                      </span>
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <h2 className="text-xl font-black text-[#211814]">إدارة طاقم العمل والصلاحيات</h2>
-                          <span className="inline-flex items-center gap-1 rounded-full bg-[#DAB775]/20 border border-[#DAB775]/50 px-2.5 py-0.5 text-xs font-black text-[#8C6B28]">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#C7652D] animate-ping" />
-                            ميزة قيد التطوير والتجهيز
-                          </span>
-                        </div>
-                        <p className="mt-1 text-xs text-[#75675C]">
-                          نظام إدارة الطاقم قيد التطوير حالياً لربطه مع قاعدة البيانات وصلاحيات الوصول المخصصة (RBAC).
-                        </p>
-                      </div>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setAdminActiveTab('general')}
-                      className="inline-flex items-center gap-2 rounded-xl border border-[rgba(53,36,26,0.15)] bg-white px-4 py-2.5 text-xs font-bold text-[#4A3B32] hover:text-[#C7652D] hover:border-[#C7652D]/40 transition-colors w-fit"
-                    >
-                      <ArrowLeft className="h-4 w-4" />
-                      العودة إلى الإعدادات العامة
-                    </button>
-                  </div>
-                </div>
-
-                {/* Mock Roster Preview Card */}
-                <div className={panelClass}>
-                  <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[rgba(53,36,26,0.1)] pb-5">
-                    <div>
-                      <h3 className="text-lg font-black text-[#211814]">معاينة واجهة أعضاء الفريق والورديات</h3>
-                      <p className="mt-1 text-xs text-[#75675C]">هيكل الصلاحيات المقترح لطاقم متجر كُومُر في رفيديا.</p>
-                    </div>
-
-                    {/* Disabled action button with note */}
-                    <button
-                      type="button"
-                      disabled
-                      className="inline-flex items-center gap-2 rounded-xl bg-[#C7652D]/15 border border-[#C7652D]/30 px-4 py-2.5 text-xs font-bold text-[#C7652D] cursor-not-allowed opacity-80"
-                      title="الميزة قيد التطوير وستُفعّل بعد اكتمال واجهات الخادم البرمجية"
-                    >
-                      <Plus className="h-4 w-4" />
-                      إضافة موظف جديد (قريباً)
-                    </button>
-                  </div>
-
-                  {/* Staff List Preview */}
-                  <div className="space-y-3">
-                    {[
-                      {
-                        name: 'أحمد الشريف',
-                        role: 'مدير الفرع (Store Manager)',
-                        permissions: 'كامل صلاحيات الإدارة، التقارير، والأسعار',
-                        status: 'نشط الآن',
-                        statusColor: 'text-emerald-700 bg-emerald-50 border-emerald-300',
-                        phone: '059 912 3456',
-                      },
-                      {
-                        name: 'سامي ناصر',
-                        role: 'مشرف وردية مسائية (Shift Supervisor)',
-                        permissions: 'إدارة الطلبات الحية، تعديل توفر الأصناف',
-                        status: 'نشط',
-                        statusColor: 'text-emerald-700 bg-emerald-50 border-emerald-300',
-                        phone: '059 876 5432',
-                      },
-                      {
-                        name: 'إياد كنعان',
-                        role: 'كاشير ومسؤول كاونتر (Cashier)',
-                        permissions: 'استلام الطلبات، طباعة الإيصالات، تحصيل الدفعات',
-                        status: 'غير متصل',
-                        statusColor: 'text-slate-600 bg-slate-100 border-slate-200',
-                        phone: '056 901 2345',
-                      },
-                      {
-                        name: 'أبو عمر النتشة',
-                        role: 'شيف كنافة رئيسي (Master Chef)',
-                        permissions: 'شاشة المطبخ والتحضير (KDS) فقط',
-                        status: 'في الوردية',
-                        statusColor: 'text-amber-800 bg-amber-50 border-amber-300',
-                        phone: '059 555 4433',
-                      },
-                    ].map((member) => (
-                      <div
-                        key={member.name}
-                        className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-[rgba(53,36,26,0.1)] bg-[#FAF7F2] p-4 transition-all hover:border-[#C7652D]/40"
-                      >
-                        <div className="flex items-center gap-3.5">
-                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F5ECE0] text-[#C7652D] border border-[#C7652D]/20 font-bold">
-                            {member.name.slice(0, 1)}
-                          </div>
-                          <div>
-                            <div className="flex items-center gap-2">
-                              <strong className="text-sm font-bold text-[#211814]">{member.name}</strong>
-                              <span className={`inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border ${member.statusColor}`}>
-                                {member.status}
-                              </span>
-                            </div>
-                            <p className="mt-0.5 text-xs text-[#C7652D] font-bold">{member.role}</p>
-                            <p className="text-[11px] text-[#75675C]">الصلاحيات: {member.permissions}</p>
-                          </div>
-                        </div>
-
-                        <div className="flex items-center gap-3 text-xs text-[#75675C]">
-                          <span className="font-mono text-[#4A3B32] dir-ltr">{member.phone}</span>
-                          <span className="rounded-lg bg-white px-2.5 py-1 text-[11px] text-[#75675C] border border-[rgba(53,36,26,0.1)]">
-                            عرض فقط
-                          </span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* (Backend) API Requirements & Architecture Guide Box */}
-                <div className="rounded-3xl border border-[#C7652D]/20 bg-white p-6 sm:p-7 shadow-sm">
-                  <div className="flex items-center gap-2 text-sm font-black text-[#C7652D]">
-                    <Layers className="h-5 w-5" />
-                    <span>متطلبات الربط البرمجي وقاعدة البيانات (Backend / API Specifications)</span>
-                  </div>
-                  <p className="mt-2 text-xs text-[#75675C] leading-relaxed">
-                    لتفعيل نظام إدارة الموظفين بالكامل، سيتطلب ذلك ربط واجهات برمجة التطبيقات (RESTful API أو GraphQL) التالية مع خادم الـ Node.js / Express وقاعدة البيانات:
-                  </p>
-
-                  <div className="mt-4 grid gap-3 sm:grid-cols-2 text-xs font-mono text-[#211814]">
-                    <div className="rounded-xl border border-[rgba(53,36,26,0.1)] bg-[#FAF7F2] p-3.5">
-                      <strong className="block text-emerald-700 font-sans font-bold mb-1">
-                        1. جلب قائمة الموظفين (GET /api/staff)
-                      </strong>
-                      <p className="font-sans text-[#75675C] text-[11px]">
-                        استرجاع سجلات الموظفين، الأدوار (Roles)، الورديات النشطة، وسجل آخر تسجيل دخول.
-                      </p>
-                    </div>
-
-                    <div className="rounded-xl border border-[rgba(53,36,26,0.1)] bg-[#FAF7F2] p-3.5">
-                      <strong className="block text-amber-800 font-sans font-bold mb-1">
-                        2. تسجيل موظف جديد (POST /api/staff)
-                      </strong>
-                      <p className="font-sans text-[#75675C] text-[11px]">
-                        تشفير كلمة المرور أو رمز الـ PIN باستخدام bcrypt، وتعيين الفرع والدور الوظيفي.
-                      </p>
-                    </div>
-
-                    <div className="rounded-xl border border-[rgba(53,36,26,0.1)] bg-[#FAF7F2] p-3.5">
-                      <strong className="block text-[#C7652D] font-sans font-bold mb-1">
-                        3. إدارة الصلاحيات (PUT /api/staff/:id/permissions)
-                      </strong>
-                      <p className="font-sans text-[#75675C] text-[11px]">
-                        تحديث مصفوفة الصلاحيات (canEditMenu, canViewAnalytics, canManageOrders).
-                      </p>
-                    </div>
-
-                    <div className="rounded-xl border border-[rgba(53,36,26,0.1)] bg-[#FAF7F2] p-3.5">
-                      <strong className="block text-rose-700 font-sans font-bold mb-1">
-                        4. إيقاف أو حذف حساب (DELETE /api/staff/:id)
-                      </strong>
-                      <p className="font-sans text-[#75675C] text-[11px]">
-                        تعطيل وصول الموظف فوريًا وإلغاء جميع جلسات الدخول (JWT) النشطة له.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-              </section>
             )}
 
           </div>
@@ -819,7 +548,6 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                   </label>
                 </div>
 
-                {/* (Backend) API Integration: PUT /api/users/profile */}
                 <button
                   type="button"
                   onClick={saveCustomerProfile}
@@ -881,7 +609,6 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                   </button>
                 </div>
 
-                {/* (Backend) API Integration: POST /api/users/addresses */}
                 <button
                   type="button"
                   onClick={savePreferences}
@@ -917,6 +644,7 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                           </p>
                           <span className="mt-2 inline-flex rounded-full bg-[#F5ECE0] border border-[#C7652D]/20 px-2.5 py-1 text-[10px] font-bold text-[#C7652D]">
                             {ORDER_STATUS_LABELS[order.status]}
+                            {!!order.embersDue && order.status!=='cancelled' && ' · '+order.embersDue+' جمرة '+(order.status==='completed'?'مكتسبة':'بانتظار الاستلام')}
                           </span>
                         </div>
 
@@ -924,7 +652,10 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                           <span className="text-base font-black text-[#C7652D]">{order.total} ₪</span>
                           <button
                             type="button"
-                            onClick={() => onNavigate('track')}
+                            onClick={() => {
+                              try { sessionStorage.setItem('komur_track_query', order.orderNumber); } catch {}
+                              onNavigate('track');
+                            }}
                             className="rounded-xl border border-[#C7652D]/30 bg-[#F5ECE0] px-3.5 py-2 text-xs font-bold text-[#C7652D] hover:bg-[#C7652D] hover:text-white transition-all"
                           >
                             {order.status === 'completed' ? 'عرض الفاتورة' : 'تتبع الطلب'}
@@ -985,7 +716,6 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                   هاي الملاحظات بتنحط تلقائي بس تطلب من الموقع.
                 </p>
 
-                {/* (Backend) API Integration: PUT /api/users/preferences */}
                 <button
                   type="button"
                   onClick={savePreferences}
@@ -1029,7 +759,6 @@ export const AccountSettingsPage: React.FC<AccountSettingsPageProps> = ({
                   />
                 </label>
 
-                {/* (Backend) API Integration: POST /api/auth/change-password */}
                 <button
                   type="button"
                   onClick={submitPasswordChange}

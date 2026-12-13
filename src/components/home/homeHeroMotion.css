@@ -79,7 +79,7 @@
   .home-hero .home-hero-actions { margin-block-start:1.12rem; gap:.6rem; }
   .home-hero .home-hero-actions button { min-height:52px; max-width:none; flex:1 1 0; min-width:0; padding-inline:.65rem; }
   .home-hero .home-hero-actions .home-order { flex-grow:1.2; }
-  .home-hero .home-story { background:transparent; border-color:#b97e4a75; }
+  .home-hero .home-tray-link { background:transparent; border-color:#b97e4a75; }
   .home-hero .home-benefits { margin-block-start:1.2rem; border-radius:12px; padding:.15rem; }
   .home-hero .home-benefits li { min-height:43px; flex-direction:row; gap:.38rem; font-size:.72rem; }
   .home-hero .home-benefits svg { width:17px; height:17px; }

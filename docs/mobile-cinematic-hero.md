@@ -26,7 +26,7 @@ Manual QA checklist (not executed; no compile/build requested):
 - Compare 320, 360, 390, 430, 768, 899, 900 and 1440 px widths, portrait and landscape.
 - Confirm syrup alignment, smoke scale, photo crop, Arabic text contrast and buttons.
 - Test Android Chrome, iOS Safari and Instagram in-app browser: native touch scroll,
-  address-bar collapse, back navigation, opening menu/story, and featured link.
+  address-bar collapse, back navigation, opening menu/studio, and featured link.
 - Toggle reduced motion and Save-Data, leave/return to homepage and hide/show tab.
 - Verify no new network downloads beyond existing photo/bundle; measure LCP, INP,
   CLS and frame stability on a representative low/midrange phone before merging.

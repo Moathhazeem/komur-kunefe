@@ -9,7 +9,7 @@ import { spawn } from 'node:child_process';
 import { createServer } from 'node:net';
 import { newPortion, trayLines } from '../src/tray/model.ts';
 
-test('customer order endpoint rejects changed quotes and accepts a current design', {timeout:20000}, async t => {
+test('customer order endpoint rejects changed quotes and optionally submits to local Supabase', {timeout:20000}, async t => {
   // The JSON store resolves its path from cwd. Never use the checkout's database.
   const cwd = await mkdtemp(join(tmpdir(), 'komur-order-'));
   await writeFile(join(cwd,'database.json'), JSON.stringify({products:[],orders:[],settings:{isStoreOpen:true}}));
@@ -18,7 +18,7 @@ test('customer order endpoint rejects changed quotes and accepts a current desig
   const {port} = socket.address();
   socket.close();
   const server = spawn(process.execPath, ['--import', import.meta.resolve('tsx'), fileURLToPath(new URL('../server.ts', import.meta.url))], {
-    cwd, env: {...process.env, PORT:String(port), NODE_ENV:'production'}, stdio:['ignore','pipe','inherit'],
+    cwd, env: {...process.env, HOST:'127.0.0.1', PORT:String(port), NODE_ENV:'production', SUPABASE_URL:'http://127.0.0.1:54321', SUPABASE_PUBLISHABLE_KEY:process.env.KOMUR_TEST_ANON, SUPABASE_SERVICE_ROLE_KEY:process.env.KOMUR_TEST_LOCAL_DB, KOMUR_SIGNING_KEY:''}, stdio:['ignore','pipe','inherit'],
   });
   t.after(async () => {
     if (server.exitCode === null && server.signalCode === null) {
@@ -44,6 +44,7 @@ test('customer order endpoint rejects changed quotes and accepts a current desig
   });
   assert.equal((await send({price:variant.price+1})).status,409);
   assert.equal((await send({quantity:9})).status,409);
+  if (!process.env.KOMUR_TEST_LOCAL_DB) return;
   const ok = await send({});
   assert.equal(ok.status,201);
   assert.equal((await ok.json()).order.total,variant.price);

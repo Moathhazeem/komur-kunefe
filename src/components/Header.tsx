@@ -22,7 +22,7 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenCart,
   onOpenAuth,
 }) => {
-  const { user, isAuthenticated, isAdmin, logout } = useAuth();
+  const { user, isAuthenticated, isAdmin, logout, club } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const menuToggleRef = useRef<HTMLButtonElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
@@ -184,7 +184,7 @@ export const Header: React.FC<HeaderProps> = ({
           </a>
 
           {/* Notifications */}
-          <div className="header-notifications"><NotificationCenter onNavigate={navigate} /></div>
+          <div className="header-notifications"><NotificationCenter key={user?.id || 'guest'} onNavigate={navigate} /></div>
 
           {/* Cart Button */}
           <button
@@ -365,7 +365,7 @@ export const Header: React.FC<HeaderProps> = ({
                 className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl border border-[#ff7b00] bg-[#ff7b00] px-4 py-3 text-sm font-black text-white shadow-lg shadow-[#ff7b00]/20 hover:bg-[#ea580c] cursor-pointer"
               >
                 <LogIn className="h-4 w-4" />
-                <span>تسجيل الدخول / إنشاء حساب</span>
+                <span>نادي كُومُر · دخول أو تسجيل</span>
               </button>
             )}
 

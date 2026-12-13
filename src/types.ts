@@ -57,6 +57,9 @@ export interface OrderItem {
 }
 
 export interface Order {
+  embersSpent?: number;
+  rewardDiscount?: number;
+  embersDue?: number;
   id: string;
   orderNumber: string;
   customerName: string;

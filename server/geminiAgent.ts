@@ -1,3 +1,4 @@
+import { allOrders } from './club.js';
 import dotenv from 'dotenv';
 dotenv.config();
 import { GoogleGenAI } from '@google/genai';
@@ -262,11 +263,11 @@ export async function askStoreAgent(params: {
   from?: string;
   to?: string;
 }): Promise<{ answer: string; metricsUsed?: any }> {
-  const analytics = db.getAnalytics({
+  const analytics = db.getDashboardStats({
     range: params.range || '7d',
     from: params.from,
     to: params.to,
-  });
+  }, await allOrders());
 
   const products = db.getProducts();
   const offers = db.getOffers();
@@ -391,11 +392,11 @@ export async function generateStoreReport(params: {
   from?: string;
   to?: string;
 }): Promise<{ report: string; metrics: any }> {
-  const analytics = db.getAnalytics({
+  const analytics = db.getDashboardStats({
     range: params.range || '7d',
     from: params.from,
     to: params.to,
-  });
+  }, await allOrders());
 
   const ai = getAiClient();
   const contextData = {

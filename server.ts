@@ -1,3 +1,4 @@
+import { MIN_REDEMPTION_GOODS } from './src/club/types.js';
 import express from 'express';
 import fs from 'fs';
 import path from 'path';
@@ -5,6 +6,8 @@ import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 import { createHash, randomBytes } from 'crypto';
 import { validTrayOrder } from './src/tray/model.js';
+import { mountClub, store, identity, allOrders, validMenuLines, publicOrder as sanitize } from './server/club.js';
+import type { Order } from './server/db.js';
 import { db } from './server/db.js';
 import { askStoreAgent, generateStoreReport, askCustomerChatbot } from './server/geminiAgent.js';
 
@@ -17,11 +20,6 @@ async function startServer() {
   const app = express();
   const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
   const isProduction = process.env.NODE_ENV === 'production';
-  const isAdminRequest = (req: express.Request) => {
-    const token = req.header('Authorization')?.replace(/^Bearer\s+/i, '') || String(req.query.token || '');
-    return token === 'token-owner-komur-992' || token === 'token-staff-komur-331';
-  };
-
   app.use(express.json({ limit: '10mb' }));
   app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
@@ -36,41 +34,11 @@ async function startServer() {
     next();
   });
 
-  // --- Real-time Server-Sent Events (SSE) for Order Notifications ---
-  const sseClients = new Set<express.Response>();
+  mountClub(app);
 
-  const broadcastEvent = (eventType: string, data: any) => {
-    const { trackingTokenHash: _trackingTokenHash, ...safeData } = data || {};
-    const payload = `event: ${eventType}\ndata: ${JSON.stringify(safeData)}\n\n`;
-    for (const client of sseClients) {
-      try {
-        client.write(payload);
-      } catch {
-        sseClients.delete(client);
-      }
-    }
-  };
-
-  app.get('/api/events', (req, res) => {
-    if (!isAdminRequest(req)) return res.sendStatus(401);
-    res.setHeader('Content-Type', 'text/event-stream');
-    res.setHeader('Cache-Control', 'no-cache');
-    res.setHeader('Connection', 'keep-alive');
-    res.flushHeaders?.();
-
-    res.write(`event: connected\ndata: ${JSON.stringify({ connected: true, timestamp: new Date().toISOString() })}\n\n`);
-
-    sseClients.add(res);
-
-    req.on('close', () => {
-      sseClients.delete(res);
-    });
-  });
-
-  app.get('/api/notifications', (req, res) => {
-    if (!isAdminRequest(req)) return res.sendStatus(401);
+  app.get('/api/notifications', async (req, res) => {
     try {
-      const orders = db.getOrders().slice(0, 15).map(({ trackingTokenHash: _trackingTokenHash, ...order }) => order);
+      const orders = (await allOrders()).slice(0, 15).map(({ trackingTokenHash: _trackingTokenHash, ...order }) => order);
       res.json({ success: true, orders });
     } catch (err: any) {
       res.status(500).json({ success: false, error: err.message });
@@ -152,11 +120,10 @@ async function startServer() {
   });
 
   // Orders
-  app.get('/api/orders', (req, res) => {
-    if (!isAdminRequest(req)) return res.sendStatus(401);
+  app.get('/api/orders', async (req, res) => {
     try {
       const { status, search } = req.query;
-      let orders = db.getOrders();
+      let orders = await allOrders();
       if (status && status !== 'all') {
         orders = orders.filter(o => o.status === status);
       }
@@ -174,28 +141,27 @@ async function startServer() {
     }
   });
 
-  app.get('/api/orders/:id', (req, res) => {
+  app.get('/api/orders/:id', async (req, res) => {
     try {
       const identifier = req.params.id.trim();
-      const order = db.getOrderById(identifier) || db.getOrders().find(o => o.orderNumber.toUpperCase() === identifier.toUpperCase());
+      const order = await store<Order & {memberId?:string}>('find',{id:identifier});
       if (!order) {
         return res.status(404).json({ success: false, error: 'الطلب غير موجود' });
       }
-      const isAdmin = isAdminRequest(req);
+      const isAdmin = res.locals.admin || (order.memberId && order.memberId === identity(res)?.id);
       const suppliedToken = req.header('X-Order-Tracking-Token') || '';
       const suppliedHash = suppliedToken ? createHash('sha256').update(suppliedToken).digest('hex') : '';
       if (!isAdmin && (!order.trackingTokenHash || suppliedHash !== order.trackingTokenHash)) {
         return res.status(404).json({ success: false, error: 'الطلب غير موجود' });
       }
-      const { trackingTokenHash: _trackingTokenHash, ...publicOrder } = order;
+      const publicOrder = sanitize(order);
       res.json({ success: true, order: publicOrder });
     } catch (err: any) {
       res.status(500).json({ success: false, error: err.message });
     }
   });
 
-  app.post('/api/orders/manual', (req, res) => {
-    if (!isAdminRequest(req)) return res.sendStatus(401);
+  app.post('/api/orders/manual', async (req, res) => {
     try {
       const { customerName, customerPhone, source, fulfillment, deliveryAddress, pickupTime, notes, paymentStatus, items } = req.body;
       if (!String(customerName || '').trim() || !String(customerPhone || '').trim()) {
@@ -231,7 +197,7 @@ async function startServer() {
       }
       const subtotal = orderItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
       const deliveryFee = orderFulfillment === 'delivery' ? 15 : 0;
-      const order = db.addOrder({
+      const order = await store<Order>('create', {code:req.body.memberCode?.trim() || null, order:{
         customerName: String(customerName).trim(),
         customerPhone: String(customerPhone).trim(),
         items: orderItems,
@@ -246,17 +212,15 @@ async function startServer() {
         paymentMethod: 'cash_on_pickup',
         paymentStatus: paymentStatus === 'paid' ? 'paid' : 'pending',
         source,
-      });
-      broadcastEvent('order_created', order);
-      broadcastEvent('order_status_updated', order);
-      const { trackingTokenHash: _trackingTokenHash, ...publicOrder } = order;
+      }});
+      const publicOrder = sanitize(order);
       return res.status(201).json({ success: true, order: publicOrder });
     } catch (err: any) {
       return res.status(400).json({ success: false, error: err.message || 'تعذر حفظ الطلب اليدوي' });
     }
   });
 
-  app.post('/api/orders', (req, res) => {
+  app.post('/api/orders', async (req, res) => {
     try {
       if (db.getSettings().isStoreOpen === false) {
         return res.status(409).json({ success: false, error: 'المحل مسكّر الآن وما بنستقبل طلبات.' });
@@ -269,7 +233,7 @@ async function startServer() {
         return res.status(400).json({ success: false, error: 'اكتب عنوان التوصيل لو سمحت' });
       }
 
-      if (!Array.isArray(items) || !validTrayOrder(items, db.getProducts())) {
+      if (!Array.isArray(items) || !validTrayOrder(items, db.getProducts()) || !validMenuLines(items,db.getProducts())) {
         return res.status(409).json({ success: false, error: 'تغيّر سعر أو توفّر صنف بالصينية. ارجع لتعديل الصينية وراجع اختياراتك.' });
       }
       const orderFulfillment = fulfillment === 'delivery' ? 'delivery' : 'pickup';
@@ -280,6 +244,11 @@ async function startServer() {
       const coupon = couponCode ? db.getOffers().find(o => o.type === 'coupon' && o.isActive && o.couponCode?.toUpperCase() === couponCode && o.discountPercent > 0 && o.discountPercent <= 100 && (!o.startDate || o.startDate <= now) && (!o.endDate || o.endDate >= now)) : undefined;
       if (couponCode && !coupon) return res.status(400).json({ success: false, error: 'الكوبون مش شغّال أو منتهي' });
       const discountAmount = coupon ? Math.round(subtotal * coupon.discountPercent) / 100 : 0;
+      const expectedTotal = subtotal - discountAmount + deliveryFee - (req.body.rewardDiscount ?? 0);
+      if (!Number.isFinite(expectedTotal) || expectedTotal < 0 ||
+          (req.body.total !== undefined && (!Number.isFinite(req.body.total) || Math.abs(req.body.total - expectedTotal) > 0.001))) {
+        return res.status(409).json({error:'تغيّر المجموع، راجع السلة قبل تأكيد الطلب.'});
+      }
       const trackingToken = randomBytes(32).toString('base64url');
       const normalizedItems = items.map((item: any) => {
         const catalogProduct = db.getProductById(String(item.productId || ''));
@@ -288,7 +257,15 @@ async function startServer() {
           image: catalogProduct?.image || item.image,
         };
       });
-      const newOrder = db.addOrder({
+      const user=identity(res);
+      const points=req.body.embersSpent ?? 0;
+      if (!Number.isSafeInteger(points) || points<0 || (points && !user))
+        return res.status(400).json({error:'راجع رصيد الجمرات.'});
+      if (points > 0 && subtotal - discountAmount < MIN_REDEMPTION_GOODS)
+        return res.status(409).json({error:`استبدال الجمرات متاح من ${MIN_REDEMPTION_GOODS} ₪ بعد الكوبون، بدون التوصيل.`});
+      const newOrder = await store<Order>('create', {
+        uid:user?.id, points, expected:req.body.rewardDiscount ?? 0,
+        requestKey:user ? req.body.requestKey : undefined, order:{
         customerName,
         customerPhone,
         items: normalizedItems,
@@ -309,31 +286,28 @@ async function startServer() {
         paymentStatus: 'pending',
         source: source || 'website',
         trackingTokenHash: createHash('sha256').update(trackingToken).digest('hex')
-      });
+      }});
 
-      broadcastEvent('order_created', newOrder);
-      broadcastEvent('order_status_updated', newOrder);
 
-      const { trackingTokenHash: _trackingTokenHash, ...publicOrder } = newOrder;
-      res.status(201).json({ success: true, order: publicOrder, trackingToken });
+      const publicOrder = sanitize(newOrder);
+      res.status(201).json({ success: true, order: publicOrder, trackingToken:user ? undefined : trackingToken });
     } catch (err: any) {
       res.status(500).json({ success: false, error: err.message });
     }
   });
 
-  app.patch('/api/orders/:id/status', (req, res) => {
-    if (!isAdminRequest(req)) return res.sendStatus(401);
+  app.patch('/api/orders/:id/status', async (req, res) => {
     try {
       const { status } = req.body;
       if (!status) {
         return res.status(400).json({ success: false, error: 'الحالة الجديدة مطلوبة' });
       }
-      const updated = db.updateOrderStatus(req.params.id, status);
+      if (!['new','preparing','ready','completed','cancelled'].includes(status)) return res.sendStatus(400);
+      const updated = await store<Order>('status',{id:req.params.id,status,actor:identity(res)!.id});
       if (!updated) {
         return res.status(404).json({ success: false, error: 'الطلب غير موجود' });
       }
-      broadcastEvent('order_status_updated', updated);
-      const { trackingTokenHash: _trackingTokenHash, ...publicOrder } = updated;
+      const publicOrder = sanitize(updated);
       res.json({ success: true, order: publicOrder });
     } catch (err: any) {
       res.status(500).json({ success: false, error: err.message });
@@ -520,10 +494,10 @@ async function startServer() {
   });
 
   // Analytics & Dashboard
-  app.get('/api/dashboard/stats', (req, res) => {
+  app.get('/api/dashboard/stats', async (req, res) => {
     try {
       const { range, from, to } = req.query as { range?: string; from?: string; to?: string };
-      const stats = db.getAnalytics({ range, from, to });
+      const stats = db.getDashboardStats({ range, from, to }, await allOrders());
       res.json({ success: true, stats });
     } catch (err: any) {
       res.status(500).json({ success: false, error: err.message });
@@ -706,28 +680,6 @@ async function startServer() {
     }
   });
 
-  // Auth (Owner & Staff login)
-  app.post('/api/auth/login', (req, res) => {
-    const { username, password } = req.body;
-    // Default Owner credentials: admin / komur2025
-    // Staff credentials: staff / staff123
-    if (username === 'admin' && (password === 'komur2025' || password === 'admin123')) {
-      return res.json({
-        success: true,
-        user: { username: 'admin', role: 'owner', name: 'صاحب المحل (المالك)' },
-        token: 'token-owner-komur-992'
-      });
-    }
-    if (username === 'staff' && password === 'staff123') {
-      return res.json({
-        success: true,
-        user: { username: 'staff', role: 'staff', name: 'طاقم العمل - رفيديا' },
-        token: 'token-staff-komur-331'
-      });
-    }
-    return res.status(401).json({ success: false, error: 'اسم المستخدم أو كلمة السر غلط' });
-  });
-
   // Frontend Integration: Vite dev mode or static files in production
   if (!isProduction) {
     const { createServer: createViteServer } = await import('vite');
@@ -755,7 +707,7 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
+  app.listen(PORT, process.env.HOST || '0.0.0.0', () => {
     console.log(`🔥 Kömür Künefe Server is running on http://0.0.0.0:${PORT}`);
   });
 }
