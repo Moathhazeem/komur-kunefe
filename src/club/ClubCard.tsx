@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react';
 import {Flame,RefreshCw,ChevronDown} from 'lucide-react';
-import {tier,tiers,type Club} from './types';
+import {MIN_REDEMPTION_GOODS,tier,tiers,type Club} from './types';
 import {useAuth} from '../contexts/AuthContext';
 import './club.css';
 
@@ -50,7 +50,7 @@ export function ClubCard({club}:{club:Club}) {
     </div>
     <div className="kc-benefits">
       <div className="kc-between"><h2>نادي الجمرات</h2><button type="button" className="kc-link" disabled={busy} onClick={async()=>{setBusy(true);await refresh();setBusy(false);}}><RefreshCw size={15}/> تحديث</button></div>
-      <p>{r.rate===1?'جمرة لكل شيكل':r.rate+' جمرات لكل شيكل'} من قيمة الأصناف بعد الخصومات، بدون التوصيل. كل {r.block} جمرة بتعطيك خصم {r.value} ₪.</p>
+      <p>{r.rate===1?'جمرة لكل شيكل':r.rate+' جمرات لكل شيكل'} من قيمة الأصناف بعد الخصومات، بدون التوصيل. كل {r.block} جمرة بتعطيك خصم {r.value} ₪ على طلب قيمته {MIN_REDEMPTION_GOODS} ₪ أو أكثر بعد الكوبون، بدون التوصيل.</p>
       <p>بالفرع، ورجي الكاشير رمز العضوية قبل تسجيل الطلب. الجمرات بتنضاف بعد الاستلام.</p>
       <div className="kc-levels">{tiers.map((name,i)=><span key={name} aria-current={i===level.index?'step':undefined} data-earned={i<=level.index}>{name}</span>)}</div>
       <small>{level.next ? `باقي ${level.next-m.earned} جمرة للمستوى التالي`:'وصلت لأعلى مستوى'} · المستوى حسب مجموع الجمرات المكتسبة.</small>

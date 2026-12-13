@@ -2,7 +2,7 @@ import {useCallback,useEffect,useState} from 'react';
 import {Search,Flame,RefreshCw} from 'lucide-react';
 import {request} from '../services/session';
 import {Activity} from './ClubCard';
-import {tier,type Club,type Dashboard} from './types';
+import {MIN_REDEMPTION_GOODS,tier,type Club,type Dashboard} from './types';
 
 export function ClubAdmin(){
   const [data,setData]=useState<Dashboard>();
@@ -47,7 +47,7 @@ export function ClubAdmin(){
           <label><input type="checkbox" name="enabled" defaultChecked={data.rules.enabled}/> تفعيل البرنامج</label>
           <button className="kc-primary" disabled={busy}>احفظ الإعدادات</button>
         </form>
-        <small>التغييرات بتسري على الطلبات الجديدة فقط. بتتغيّر قيمة استبدال الرصيد الحالي مع الإعدادات الجديدة.</small>
+        <small>الحد الأدنى للاستبدال {MIN_REDEMPTION_GOODS} ₪ بعد الكوبون، بدون التوصيل. التغييرات بتسري على الطلبات الجديدة فقط. بتتغيّر قيمة استبدال الرصيد الحالي مع الإعدادات الجديدة.</small>
       </details>
       <div className="kc-directory">
         <div>

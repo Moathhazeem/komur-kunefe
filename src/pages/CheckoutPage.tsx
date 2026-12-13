@@ -1,3 +1,4 @@
+import { MIN_REDEMPTION_GOODS } from '../club/types';
 import React, { useEffect, useState } from 'react';
 import { ShoppingBag, ArrowLeft, Trash2, Plus, Minus, MapPin, CheckCircle2, MessageCircle, Printer, User } from 'lucide-react';
 import { CartItem, Order, Offer, Product, StoreSettings } from '../types';
@@ -65,7 +66,8 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
   const deliveryFee = fulfillment === 'delivery' ? 15 : 0;
   const discountAmount = appliedCoupon ? Math.round(subtotal * appliedCoupon.discountPercent) / 100 : 0;
   const goods=Math.max(0,subtotal-discountAmount);
-  const maxBlocks=club?.rules.enabled ? Math.max(0,Math.min(Math.floor(club.member.balance/club.rules.block),Math.floor(goods/club.rules.value))) : 0;
+  const remaining = Math.max(0, Math.round((MIN_REDEMPTION_GOODS - goods) * 100) / 100);
+  const maxBlocks=club?.rules.enabled && remaining === 0 ? Math.max(0,Math.min(Math.floor(club.member.balance/club.rules.block),Math.floor(goods/club.rules.value))) : 0;
   const used=Math.min(maxBlocks,blocks);
   const rewardDiscount=used*(club?.rules.value??0);
   const embersSpent=used*(club?.rules.block??0);
@@ -564,7 +566,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
               </div>
               {club?.rules.enabled && <section className="kc kc-use" aria-label="جمراتي">
                 <div className="kc-between"><b>نادي كُومُر</b><b>{club.member.balance} جمرة</b></div>
-                {maxBlocks>0 ? <div className="kc-between">
+                {remaining > 0 ? <small aria-live="polite">باقي {remaining} ₪ لتوصل لحدّ الاستبدال ({MIN_REDEMPTION_GOODS} ₪ بعد الكوبون، بدون التوصيل).</small> : maxBlocks>0 ? <div className="kc-between">
                   <button type="button" disabled={used===0} aria-label="تقليل الاستبدال" onClick={()=>setBlocks(used-1)}><Minus size={18}/></button>
                   <span aria-live="polite">{used ? `خصم ${rewardDiscount} ₪ · ${embersSpent} جمرة`:`استبدل ${club.rules.block} بـ ${club.rules.value} ₪`}</span>
                   <button type="button" disabled={used>=maxBlocks} aria-label="زيادة الاستبدال" onClick={()=>setBlocks(used+1)}><Plus size={18}/></button>

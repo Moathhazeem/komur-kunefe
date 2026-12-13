@@ -1,3 +1,4 @@
+import { MIN_REDEMPTION_GOODS } from './src/club/types.js';
 import express from 'express';
 import fs from 'fs';
 import path from 'path';
@@ -260,6 +261,8 @@ async function startServer() {
       const points=req.body.embersSpent ?? 0;
       if (!Number.isSafeInteger(points) || points<0 || (points && !user))
         return res.status(400).json({error:'راجع رصيد الجمرات.'});
+      if (points > 0 && subtotal - discountAmount < MIN_REDEMPTION_GOODS)
+        return res.status(409).json({error:`استبدال الجمرات متاح من ${MIN_REDEMPTION_GOODS} ₪ بعد الكوبون، بدون التوصيل.`});
       const newOrder = await store<Order>('create', {
         uid:user?.id, points, expected:req.body.rewardDiscount ?? 0,
         requestKey:user ? req.body.requestKey : undefined, order:{

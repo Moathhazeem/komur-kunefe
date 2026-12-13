@@ -61,4 +61,15 @@ await admin('club/'+member.id+'/adjust',{points:10,reason:'هدية ترحيب'}
 assert.equal(await balance(),250);
 assert.equal((await customer('my-orders')).orders.length,4);
 assert.equal((await admin('club?q='+member.code)).members.length,1);
+// Delivery cannot qualify a ₪20 basket. A smaller order can still earn.
+const small={...order,items:[{...item,quantity:2}],fulfillment:'delivery',deliveryAddress:'محلي'};
+await customer('orders',{...small,...redemption},'POST',409);
+assert.equal(await balance(),250);
+const plain=await place(small);
+assert.equal(plain.embersDue,20);
+await set(plain,'cancelled');
+const threshold=await place({items:[{...item,quantity:3}],...redemption});
+assert.equal(threshold.total,25);assert.equal(threshold.embersDue,25);
+assert.equal(await balance(),150);
+await set(threshold,'cancelled');assert.equal(await balance(),250);
 console.log('Verified accounts, isolated history, admin-only routes, repricing, completion, concurrent redemption, refunds, request replay, counter code, adjustment and search.');

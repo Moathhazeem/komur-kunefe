@@ -16,7 +16,7 @@ Use .env.example as the server configuration reference. The existing project alr
 
 ## Loyalty operations
 
-Members earn one ember per whole shekel of goods after coupon and club discounts, excluding delivery. Checkout reserves 100 embers for each ₪5 discount. Admin settings affect new orders. Completion posts earnings once. Cancellation is final and restores reserved points, reversing any prior earnings. If those earnings were already spent, a negative balance offsets future earnings. Manual adjustments require a customer-visible reason. The branch QR contains only the membership code. Scan with a keyboard reader or type the code into a manual order to credit the member. It cannot authorize spending.
+Members earn one ember per whole shekel of goods after coupon and club discounts, excluding delivery. Checkout reserves 100 embers for each ₪5 discount on orders with at least ₪30 in merchandise after coupons and before club discounts. Delivery never counts toward this minimum. Admin settings affect new orders. Completion posts earnings once. Cancellation is final and restores reserved points, reversing any prior earnings. If those earnings were already spent, a negative balance offsets future earnings. Manual adjustments require a customer-visible reason. The branch QR contains only the membership code. Scan with a keyboard reader or type the code into a manual order to credit the member. It cannot authorize spending.
 
 The four display levels start at 0, 100, 300 and 1000 lifetime earned embers, less reversals. Adjustments and redemption do not advance levels. Guest tracking requires the original device token.
 

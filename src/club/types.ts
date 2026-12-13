@@ -1,3 +1,6 @@
+// Merchandise after coupons, before club rewards and without delivery.
+export const MIN_REDEMPTION_GOODS = 30;
+
 export type Rules = { enabled:boolean; rate:number; block:number; value:number };
 export type Member = {id:string; code:string; balance:number; earned:number; name:string; email:string; joined:string};
 export type Club = {member:Member; rules:Rules; events:Array<{
