@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { BookOpen, Flame, Gift, House, LayoutGrid, MapPin, Tag, LayoutDashboard, LogIn, LogOut, Menu as MenuIcon, Phone, ShoppingBag, User, X } from 'lucide-react';
+import { CookingPot, Flame, Gift, House, LayoutGrid, MapPin, Tag, LayoutDashboard, LogIn, LogOut, Menu as MenuIcon, Phone, ShoppingBag, User, X } from 'lucide-react';
 import { StoreSettings } from '../types';
 import { useAuth } from '../contexts/AuthContext';
 import { NotificationCenter } from './NotificationCenter';
@@ -27,7 +27,7 @@ export const Header: React.FC<HeaderProps> = ({
   const menuToggleRef = useRef<HTMLButtonElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const [dismissedAnnouncement, setDismissedAnnouncement] = useState<string>();
-  const announcement = settings?.announcementBanner;
+  const announcement = currentTab === 'studio' ? undefined : settings?.announcementBanner;
   const isHome = currentTab === 'home';
   const previousCount = useRef(cartCount);
   const [badgeKey, setBadgeKey] = useState(0);
@@ -82,7 +82,7 @@ export const Header: React.FC<HeaderProps> = ({
   const navLinks = [
     { id: 'home', label: 'الرئيسية', Icon: House },
     { id: 'menu', label: 'المنيو', Icon: LayoutGrid },
-    { id: 'story', label: 'حكاية الجمر', Icon: BookOpen },
+    { id: 'studio', label: 'كوّن صينيتك', Icon: CookingPot },
     { id: 'offers', label: 'العروض', Icon: Tag },
     { id: 'contact', label: 'زورونا', Icon: MapPin },
   ];
@@ -176,6 +176,7 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Quick Contact Button — icon-only on medium, text on large */}
           <a
             href={`tel:${settings?.phone || '+970562606061'}`}
+            aria-label="اتصل بنا"
             className="header-call hidden min-h-[40px] items-center gap-1.5 rounded-full border border-white/10 px-2.5 py-1.5 text-xs font-bold text-[#D5C7B9] hover:border-[#ff7b00]/40 hover:text-[#ff7b00] xl:flex"
           >
             <Phone className="h-3.5 w-3.5 shrink-0" />
@@ -302,6 +303,7 @@ export const Header: React.FC<HeaderProps> = ({
                 key={link.id}
                 type="button"
                 onClick={() => navigate(link.id)}
+                aria-current={isActive(link.id) ? 'page' : undefined}
                 className={`flex min-h-[44px] w-full items-center justify-between rounded-2xl border px-4 py-3 text-right text-sm font-bold transition-colors cursor-pointer ${
                   isActive(link.id) ? 'border-[#DAB775]/80 bg-[#DAB775]/10 text-[#ffb45f]' : 'border-[#DAB775]/15 text-[#D5C7B9] hover:border-[#DAB775]/75 hover:bg-white/5 active:border-[#DAB775]'
                 }`}

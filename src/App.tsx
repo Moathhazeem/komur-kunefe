@@ -14,7 +14,7 @@ import './pages/home.css';
 
 import { HomePage } from './pages/HomePage';
 import { MenuPage } from './pages/MenuPage';
-import { StudioPage } from './pages/StudioPage';
+import { MAX_TRAYS, restoreTray, trayQuantity } from './tray/model';
 import { ProductDetailsPage } from './pages/ProductDetailsPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { OrderTrackingPage } from './pages/OrderTrackingPage';
@@ -26,6 +26,8 @@ import { AdminPage } from './pages/AdminPage';
 import { AccountSettingsPage } from './pages/AccountSettingsPage';
 import ChatbotWidget from './components/ChatbotWidget';
 
+const StudioPage = React.lazy(() => import('./pages/StudioPage'));
+
 // ─── Inner Application Component ─────────────────────────────────────────────
 
 function AppInner() {
@@ -33,7 +35,9 @@ function AppInner() {
   const { user, isAuthenticated, isAdmin } = useAuth();
 
   // Navigation tab state
-  const [currentTab, setCurrentTab] = useState<string>('home');
+  const [currentTab, setCurrentTab] = useState(() =>
+    window.location.pathname.toLowerCase() === '/studio' || window.location.hash.toLowerCase() === '#studio' ? 'studio' : 'home');
+  const [editId, setEditId] = useState(() => new URLSearchParams(window.location.search).get('edit'));
   const [currentProductId, setCurrentProductId] = useState<string | null>(null);
 
   // Auth screen state
@@ -41,6 +45,7 @@ function AppInner() {
 
   // Application data state
   const [products, setProducts] = useState<Product[]>(OFFICIAL_PRODUCTS);
+  const [catalogStatus, setCatalogStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [offers, setOffers] = useState<Offer[]>([]);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [settings, setSettings] = useState<StoreSettings | null>(null);
@@ -52,6 +57,7 @@ function AppInner() {
       if (!saved) return [];
       const parsed = JSON.parse(saved);
       return Array.isArray(parsed) ? parsed.filter((item: CartItem) => OFFICIAL_PRODUCTS.some(p => p.id === item.product?.id)).map((item: CartItem) => {
+        if (item.tray) return item; // Preparation notes can include the word توصيل.
         const name = String(item.variant?.name || '');
         const hadDeliveryFee = name.includes('توصيل');
         return {
@@ -104,6 +110,7 @@ function AppInner() {
       }
 
       if (hash === 'studio' || path === '/studio') {
+        setEditId(new URLSearchParams(window.location.search).get('edit'));
         setCurrentTab('studio'); setCurrentProductId(null); setShowAuth(false);
       } else if (hash === 'menu' || path === '/menu') {
         setCurrentTab('menu'); setCurrentProductId(null); setShowAuth(false);
@@ -166,17 +173,26 @@ function AppInner() {
     loadAllData();
   }, []);
 
-  const loadAllData = async () => {
+  const loadCatalog = async () => {
+    setCatalogStatus('loading');
     try {
-      const [fetchedProducts, fetchedOffers, fetchedReviews, fetchedSettings] = await Promise.all([
-        api.getProducts(),
+      const fetched = await api.getProducts();
+      setProducts(fetched.filter(product => canonicalCatalogName(product.name))
+        .map(product => withMenuProductImage({ ...product, name: canonicalCatalogName(product.name)! }, OFFICIAL_PRODUCTS)));
+      setCatalogStatus('ready');
+    } catch {
+      setCatalogStatus('error');
+    }
+  };
+
+  const loadAllData = async () => {
+    void loadCatalog();
+    try {
+      const [fetchedOffers, fetchedReviews, fetchedSettings] = await Promise.all([
         api.getOffers(),
         api.getReviews(false),
         api.getSettings(),
       ]);
-      setProducts(fetchedProducts && fetchedProducts.length > 0
-        ? fetchedProducts.filter(product => canonicalCatalogName(product.name)).map(product => withMenuProductImage({ ...product, name: canonicalCatalogName(product.name)! }, OFFICIAL_PRODUCTS))
-        : OFFICIAL_PRODUCTS);
       setOffers(fetchedOffers);
       setReviews(fetchedReviews);
       setSettings(fetchedSettings);
@@ -191,7 +207,7 @@ function AppInner() {
     const normalizedProduct = withMenuProductImage(product, products);
     setCart((prevCart) => {
       const existingIndex = prevCart.findIndex(
-        (item) => item.product.id === normalizedProduct.id && item.variant.id === variant.id && item.variant.name === variant.name && item.variant.price === variant.price
+        (item) => !item.tray && item.product.id === normalizedProduct.id && item.variant.id === variant.id && item.variant.name === variant.name && item.variant.price === variant.price
       );
       if (existingIndex >= 0) {
         const updated = [...prevCart];
@@ -209,6 +225,9 @@ function AppInner() {
       return;
     }
     setCart((prevCart) => {
+      const line = prevCart[index];
+      if (!line || !Number.isSafeInteger(quantity)) return prevCart;
+      if (line.tray && trayQuantity(prevCart, line.tray.id) - line.quantity + quantity > MAX_TRAYS) return prevCart;
       const updated = [...prevCart];
       updated[index] = { ...updated[index], quantity };
       return updated;
@@ -234,8 +253,10 @@ function AppInner() {
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
-  const handleNavigate = (tab: string) => {
+
+  const handleNavigate = (tab: string, trayId?: string) => {
     setCurrentProductId(null);
+    setEditId(trayId ?? null);
     setCurrentTab(tab);
     setShowAuth(false);
 
@@ -243,8 +264,8 @@ function AppInner() {
       window.history.pushState(null, '', '/');
       window.location.hash = '';
     } else {
-      window.history.pushState(null, '', `/${tab}`);
-      window.location.hash = tab;
+      const search = trayId ? '?edit=' + encodeURIComponent(trayId) : '';
+      window.history.pushState(null, '', `/${tab}${search}#${tab}`);
     }
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
@@ -285,7 +306,7 @@ function AppInner() {
       {/* Main Content Pages with smooth fade & slide-up */}
       <main
         key={currentTab === 'product-details' ? `prod-${currentProductId}` : currentTab}
-        className={currentTab === 'home' ? 'home-main flex-1 pb-20 md:pb-0' : 'flex-1 animate-soft-slide-up pb-20 md:pb-0'}
+        className={currentTab === 'studio' ? 'flex-1' : currentTab === 'home' ? 'home-main flex-1 pb-20 md:pb-0' : 'flex-1 animate-soft-slide-up pb-20 md:pb-0'}
       >
         {currentTab === 'home' && (
           <HomePage
@@ -301,12 +322,22 @@ function AppInner() {
         )}
 
         {currentTab === 'studio' && (
-          <StudioPage
-            products={products}
-            settings={settings}
-            onAddToCart={handleAddToCart}
-            onNavigate={handleNavigate}
-          />
+          <React.Suspense fallback={<p role="status" className="min-h-[100svh] p-10 text-center">بنجهّز الصينية…</p>}>
+            <StudioPage
+              key={editId}
+              initial={editId ? restoreTray(cart, editId) : []}
+              editId={editId}
+              products={products}
+              status={catalogStatus}
+              retry={loadCatalog}
+              settings={settings}
+              onSave={lines => {
+                setCart(previous => [...previous.filter(line => !editId || line.tray?.id !== editId), ...lines]);
+                handleNavigate('checkout');
+              }}
+              onNavigate={handleNavigate}
+            />
+          </React.Suspense>
         )}
 
         {currentTab === 'menu' && (
@@ -337,6 +368,10 @@ function AppInner() {
             cart={cart}
             products={products}
             settings={settings}
+            onEditTray={id => {
+              void loadCatalog();
+              handleNavigate('studio', id);
+            }}
             onUpdateQuantity={handleUpdateQuantity}
             onRemoveItem={handleRemoveItem}
             onClearCart={handleClearCart}
@@ -411,15 +446,15 @@ function AppInner() {
       <Footer settings={settings} onNavigate={handleNavigate} />
 
       {/* Mobile Fixed Bottom Navigation Bar */}
-      <MobileNav
+      {currentTab !== 'studio' && <MobileNav
         currentTab={currentTab}
         cartCount={totalCartCount}
         onNavigate={handleNavigate}
         onOpenCart={() => handleNavigate('checkout')}
-      />
+      />}
 
-      {/* Floating Chatbot Widget */}
-      <ChatbotWidget />
+      {/* Leave the builder's persistent action unobstructed. */}
+      {currentTab !== 'studio' && <ChatbotWidget />}
     </div>
   );
 }

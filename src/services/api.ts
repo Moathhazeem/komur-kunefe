@@ -33,7 +33,8 @@ export const api = {
     const url = category && category !== 'all' ? `/api/products?category=${category}` : '/api/products';
     const res = await fetch(url);
     const data = await res.json();
-    return data.products || [];
+    if (!res.ok || !Array.isArray(data.products)) throw new Error('تعذّر تحميل المنيو');
+    return data.products;
   },
 
   async createProduct(product: Partial<Product>): Promise<Product> {
