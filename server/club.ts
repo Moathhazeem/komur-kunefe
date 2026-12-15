@@ -51,7 +51,7 @@ export function mountClub(app:Express) {
     const read=req.method==='GET' || req.method==='HEAD';
     if ((read && ['/products','/offers','/settings','/v1/ai/public-context'].includes(path)) ||
       (read && path==='/reviews' && req.query.all!=='true') ||
-      (req.method==='POST' && ['/chat','/reviews','/delivery-interest'].includes(path))) return next();
+      (req.method==='POST' && ['/chat','/reviews','/delivery-interest','/geo/voucher'].includes(path))) return next();
     res.setHeader('Cache-Control','private, no-store');
     try {
       const bearer=req.header('authorization')?.match(/^Bearer (.+)$/i)?.[1];

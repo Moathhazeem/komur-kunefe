@@ -9,6 +9,7 @@ import { MenuProductThumbnail } from '../components/MenuProductThumbnail';
 import { resolveMenuProductImage, resolveOrderItemImage } from '../utils/menuArtwork';
 import { MAX_TRAYS, trayQuantity } from '../tray/model';
 import { useAuth } from '../contexts/AuthContext';
+import { readVoucher, clearVoucher, remainingTime, type Voucher } from '../geo/voucher';
 
 interface CheckoutPageProps {
   cart: CartItem[];
@@ -58,13 +59,18 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
   const [couponCode, setCouponCode] = useState('');
   const [couponMessage, setCouponMessage] = useState('');
   const [appliedCoupon, setAppliedCoupon] = useState<Offer | null>(null);
+  const [geoVoucher,setGeoVoucher]=useState<Voucher|null>(readVoucher);
+  const [useGeo,setUseGeo]=useState(false);
+  const [geoClock,setGeoClock]=useState(Date.now);
+  useEffect(()=>{const timer=setInterval(()=>{setGeoClock(Date.now());setGeoVoucher(readVoucher());},1000);return()=>clearInterval(timer);},[]);
+  const geoActive=useGeo&&geoVoucher&&geoVoucher.expiresAt>geoClock?geoVoucher:null;
   const [offers, setOffers] = useState<Offer[]>([]);
   useEffect(() => { api.getOffers().then(setOffers).catch(() => setOffers([])); }, []);
 
   // Delivery is a single order-level fee, regardless of the number of delivered items.
   const subtotal = cart.reduce((sum, item) => sum + item.variant.price * item.quantity, 0);
   const deliveryFee = fulfillment === 'delivery' ? 15 : 0;
-  const discountAmount = appliedCoupon ? Math.round(subtotal * appliedCoupon.discountPercent) / 100 : 0;
+  const discountAmount = Math.round(subtotal * (geoActive?15:appliedCoupon?.discountPercent??0)) / 100;
   const goods=Math.max(0,subtotal-discountAmount);
   const remaining = Math.max(0, Math.round((MIN_REDEMPTION_GOODS - goods) * 100) / 100);
   const maxBlocks=club?.rules.enabled && remaining === 0 ? Math.max(0,Math.min(Math.floor(club.member.balance/club.rules.block),Math.floor(goods/club.rules.value))) : 0;
@@ -72,8 +78,9 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
   const rewardDiscount=used*(club?.rules.value??0);
   const embersSpent=used*(club?.rules.block??0);
   const total=goods-rewardDiscount+deliveryFee;
-  useEffect(()=>{requestKey.current=undefined;},[cart,customerPhone,customerName,fulfillment,deliveryAddress,notes,pickupTime,appliedCoupon,embersSpent]);
+  useEffect(()=>{requestKey.current=undefined;},[cart,customerPhone,customerName,fulfillment,deliveryAddress,notes,pickupTime,appliedCoupon,embersSpent,geoActive?.token]);
   const applyCoupon = () => {
+    setUseGeo(false);
     const code = couponCode.trim().toUpperCase();
     const today = new Date().toISOString().slice(0, 10);
     const offer = offers.find((item) => item.type === 'coupon' && item.isActive && item.couponCode?.toUpperCase() === code && item.discountPercent > 0 && item.discountPercent <= 100 && (!item.startDate || item.startDate <= today) && (!item.endDate || item.endDate >= today));
@@ -94,6 +101,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
 
   const handleOpenPayment = (e: React.FormEvent) => {
     e.preventDefault();
+    if(useGeo&&!geoActive){setUseGeo(false);alert('انتهى خصم جمر. راجع المجموع قبل المتابعة.');return;}
     if ((!user && customerName.trim().split(/\s+/).filter(Boolean).length < 2) || !customerPhone.trim()) {
       alert(!user && customerName.trim().split(/\s+/).filter(Boolean).length < 2 ? 'اكتب اسمك الكامل ورقم التليفون عشان نكمل' : 'اكتب رقم التليفون عشان نكمل');
       return;
@@ -103,6 +111,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
 
   const handlePaymentConfirmed = async (result: PaymentResult) => {
     setShowPaymentModal(false);
+    if(useGeo&&(!geoActive||geoActive.expiresAt<=Date.now())){setUseGeo(false);alert('انتهى خصم جمر. راجع المجموع قبل المتابعة.');return;}
     setIsSubmitting(true);
 
     try {
@@ -130,13 +139,15 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
         total,
         subtotal,
         discountAmount,
-        couponCode: appliedCoupon?.couponCode,
+        couponCode: geoActive?undefined:appliedCoupon?.couponCode,
+        geoVoucher: geoActive?.token,
         paymentMethod: result.paymentMethod,
         paymentStatus: result.paymentStatus,
         transactionId: result.transactionId,
         source: getTrafficSource(),
       });
 
+      if(geoActive)clearVoucher(geoActive.token);
       setPlacedOrder(newOrder);
       if(user)void refresh();
       setFulfillment('pickup');
@@ -559,7 +570,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
             </h3>
 
             <div className="space-y-2.5 text-sm">
-              <div className="rounded-xl border border-[#DAB775]/25 bg-white/5 p-3 space-y-2"><label className="block text-xs font-bold">كوبون الخصم</label><div className="flex gap-2"><input value={couponCode} onChange={(e) => { setCouponCode(e.target.value.toUpperCase()); setAppliedCoupon(null); setCouponMessage(''); }} placeholder="KOMUR10" className="min-w-0 flex-1 rounded-lg border border-white/15 bg-white px-3 py-2 text-sm text-slate-900" /><button type="button" onClick={applyCoupon} className="rounded-lg bg-[#DAB775] px-4 py-2 text-xs font-black text-[#211814]">تطبيق</button></div>{couponMessage && <p className={`text-xs ${appliedCoupon ? 'text-emerald-300' : 'text-rose-300'}`}>{couponMessage}</p>}</div>
+              <div className="rounded-xl border border-[#DAB775]/25 bg-white/5 p-3 space-y-2"><label className="block text-xs font-bold">كوبون الخصم</label><div className="flex gap-2"><input value={couponCode} onChange={(e) => { setCouponCode(e.target.value.toUpperCase()); setUseGeo(false); setAppliedCoupon(null); setCouponMessage(''); }} placeholder="KOMUR10" className="min-w-0 flex-1 rounded-lg border border-white/15 bg-white px-3 py-2 text-sm text-slate-900" /><button type="button" onClick={applyCoupon} className="rounded-lg bg-[#DAB775] px-4 py-2 text-xs font-black text-[#211814]">تطبيق</button></div>{couponMessage && <p className={`text-xs ${appliedCoupon ? 'text-emerald-300' : 'text-rose-300'}`}>{couponMessage}</p>}</div>
               <div className="flex justify-between text-[#BDAFA2]">
                 <span>مجموع الأصناف ({cart.reduce((s, i) => s + i.quantity, 0)})</span>
                 <span className="font-bold text-[#F7F0E5]">{subtotal} ₪</span>
@@ -574,6 +585,8 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                 <p>بتكسب {Math.floor((goods-rewardDiscount)*club.rules.rate)} جمرة عند الاستلام.</p>
               </section>}
               {!user && <button type="button" className="text-[#ffd795] underline min-h-11" onClick={()=>onNavigate('auth')}>سجّل دخولك لتجمع جمرات مع طلبك</button>}
+              {geoVoucher&&geoVoucher.expiresAt>geoClock&&<button type="button" className="w-full rounded-lg border border-[#DAB775] p-3 text-sm font-bold text-[#DAB775]" onClick={()=>{setUseGeo(v=>!v);setAppliedCoupon(null);setCouponCode('');setCouponMessage('');}}>{geoActive?'إلغاء خصم جمر 15%':'استخدم خصم جمر 15%'} · <b dir="ltr">{remainingTime(geoVoucher,geoClock)}</b></button>}
+              {geoActive&&<div className="flex justify-between text-emerald-300"><span>خصم جمر (15%)</span><span>−{discountAmount} ₪</span></div>}
               {appliedCoupon && <div className="flex justify-between text-emerald-300"><span>خصم {appliedCoupon.couponCode} ({appliedCoupon.discountPercent}%)</span><span>−{discountAmount} ₪</span></div>}
               <div className="flex justify-between text-[#BDAFA2]">
                 <span>رسوم التجهيز والتغليف الفاخر</span>

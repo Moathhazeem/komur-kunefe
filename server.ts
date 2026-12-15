@@ -9,6 +9,8 @@ import { validTrayOrder } from './src/tray/model.js';
 import { mountClub, store, identity, allOrders, validMenuLines, publicOrder as sanitize } from './server/club.js';
 import type { Order } from './server/db.js';
 import { db } from './server/db.js';
+import { validateCampaigns } from './src/geo/model.mjs';
+import { issueGeoVoucher, verifyGeoVoucher } from './server/geo-voucher.mjs';
 import { askStoreAgent, generateStoreReport, askCustomerChatbot } from './server/geminiAgent.js';
 
 dotenv.config();
@@ -35,6 +37,16 @@ async function startServer() {
   });
 
   mountClub(app);
+  app.post('/api/geo/voucher',(req,res)=>{
+    res.setHeader('Cache-Control','no-store');
+    if (db.getSettings().isStoreOpen===false) return res.status(409).json({error:'المحل مغلق'});
+    try {
+      const campaigns=validateCampaigns(db.getSettings().geoCampaigns??[]).filter(c=>c.id===req.body?.campaignId);
+      const grant=issueGeoVoucher(process.env.KOMUR_GEO_VOUCHER_SECRET,campaigns,db.getOffers(),req.body?.position);
+      if(!grant)return res.status(403).json({error:'العرض غير متاح'});
+      return res.json(grant);
+    }catch{return res.status(400).json({error:'تعذّر إصدار العرض'});}
+  });
 
   app.get('/api/notifications', async (req, res) => {
     try {
@@ -242,8 +254,11 @@ async function startServer() {
       const couponCode = String(req.body.couponCode || '').trim().toUpperCase();
       const now = new Date().toISOString().slice(0, 10);
       const coupon = couponCode ? db.getOffers().find(o => o.type === 'coupon' && o.isActive && o.couponCode?.toUpperCase() === couponCode && o.discountPercent > 0 && o.discountPercent <= 100 && (!o.startDate || o.startDate <= now) && (!o.endDate || o.endDate >= now)) : undefined;
+      const geoVoucher=req.body.geoVoucher;
+      const geoDiscount=geoVoucher===undefined?null:verifyGeoVoucher(process.env.KOMUR_GEO_VOUCHER_SECRET,geoVoucher);
+      if(geoVoucher!==undefined && (!geoDiscount || couponCode)) return res.status(400).json({success:false,error:'خصم جمر المؤقت منتهي أو لا يمكن جمعه مع كوبون آخر.'});
       if (couponCode && !coupon) return res.status(400).json({ success: false, error: 'الكوبون مش شغّال أو منتهي' });
-      const discountAmount = coupon ? Math.round(subtotal * coupon.discountPercent) / 100 : 0;
+      const discountAmount = Math.round(subtotal * (geoDiscount?.discountPercent ?? coupon?.discountPercent ?? 0)) / 100;
       const expectedTotal = subtotal - discountAmount + deliveryFee - (req.body.rewardDiscount ?? 0);
       if (!Number.isFinite(expectedTotal) || expectedTotal < 0 ||
           (req.body.total !== undefined && (!Number.isFinite(req.body.total) || Math.abs(req.body.total - expectedTotal) > 0.001))) {
@@ -271,7 +286,7 @@ async function startServer() {
         items: normalizedItems,
         subtotal,
         discountAmount,
-        couponCode: coupon?.couponCode,
+        couponCode: geoDiscount?.couponCode ?? coupon?.couponCode,
         total: subtotal - discountAmount + deliveryFee,
         deliveryFee,
         fulfillment: orderFulfillment,
@@ -486,6 +501,15 @@ async function startServer() {
 
   app.put('/api/settings', (req, res) => {
     try {
+      if (Object.prototype.hasOwnProperty.call(req.body, 'geoCampaigns')) {
+        try {
+          const campaigns = validateCampaigns(req.body.geoCampaigns);
+          if (campaigns.some(c => !db.getOffers().some(o => o.id === c.offerId) || (c.enabled && c.latitude === 0 && c.longitude === 0))) throw new Error('Invalid campaign');
+          req.body.geoCampaigns = campaigns;
+        } catch {
+          return res.status(400).json({ success: false, error: 'راجع بيانات الحملات الجغرافية والعروض المرتبطة.' });
+        }
+      }
       const updated = db.updateSettings(req.body);
       res.json({ success: true, settings: updated });
     } catch (err: any) {

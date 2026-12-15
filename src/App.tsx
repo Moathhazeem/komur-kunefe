@@ -19,6 +19,7 @@ import { ProductDetailsPage } from './pages/ProductDetailsPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { OrderTrackingPage } from './pages/OrderTrackingPage';
 import { OffersPage } from './pages/OffersPage';
+import { GeoOffers } from './geo/GeoOffers';
 import { ReviewsPage } from './pages/ReviewsPage';
 import { ContactPage } from './pages/ContactPage';
 import { AdminPage } from './pages/AdminPage';
@@ -328,6 +329,8 @@ function AppInner() {
             onOpenDeliverySurvey={() => setIsDeliverySurveyOpen(true)}
           />
         )}
+
+        {(currentTab === 'home' || currentTab === 'offers') && <GeoOffers settings={settings} offers={offers} onNavigate={handleNavigate}/> }
 
         {currentTab === 'studio' && (
           <React.Suspense fallback={<p role="status" className="min-h-[100svh] p-10 text-center">بنجهّز الصينية…</p>}>

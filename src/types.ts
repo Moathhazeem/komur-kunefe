@@ -104,6 +104,7 @@ export interface DeliveryInterest {
 }
 
 export interface StoreSettings {
+  geoCampaigns?: import('./geo/model.mjs').GeoCampaign[];
   storeName: string;
   taxNumber?: string;
   tagline: string;
