@@ -1,5 +1,6 @@
 import {useAuth} from '../contexts/AuthContext';
 import {ClubAdmin} from '../club/ClubAdmin';
+import {GeoAdmin} from '../geo/GeoAdmin';
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import {
@@ -904,6 +905,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       {/* TAB 3: SEASONAL OFFERS */}
       {activeTab === 'offers' && (
         <div className="space-y-6 animate-fadeIn">
+          <GeoAdmin onSaved={onRefreshGlobalSettings}/>
 
           <div className="flex items-center justify-between">
             <div>

@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {confirmedMatch,reserveNotice,DWELL_MS,COOLDOWN_MS} from '../src/geo/notifications.mjs';
+const m={status:'matched',campaignId:'a',offerId:'b'};
+const store=()=>{let v=null;return {getItem:()=>v,setItem:(_,s)=>{v=s;}};};
+test('matching samples must be separated by dwell period',()=>{assert.equal(confirmedMatch(m,m,DWELL_MS),true);assert.equal(confirmedMatch(m,m,DWELL_MS-1),false);});
+test('changed campaign or offer does not notify',()=>{assert.equal(confirmedMatch(m,{...m,campaignId:'z'},DWELL_MS),false);assert.equal(confirmedMatch(m,{...m,offerId:'z'},DWELL_MS),false);});
+test('lost or stale match does not notify',()=>{assert.equal(confirmedMatch(m,{status:'unreliable'},DWELL_MS),false);assert.equal(confirmedMatch(m,m,60001),false);});
+test('cooldown per campaign and expiry',()=>{const s=store();assert.equal(reserveNotice(s,'a',100),true);assert.equal(reserveNotice(s,'a',101),false);assert.equal(reserveNotice(s,'b',101),true);assert.equal(reserveNotice(s,'a',100+COOLDOWN_MS),true);});
+test('blocked storage and invalid identifiers fail closed',()=>{assert.equal(reserveNotice(null,'a',100),false);assert.equal(reserveNotice({getItem(){throw Error()},setItem(){}},'a',100),false);assert.equal(reserveNotice(store(),'../x',100),false);});
+test('only campaign ids and times stored',()=>{const s=store();reserveNotice(s,'a',100);assert.deepEqual(JSON.parse(s.getItem()),[['a',100]]);});

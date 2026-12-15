@@ -1,0 +1,22 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {distanceMeters,validateCampaigns,evaluateCampaigns} from '../src/geo/model.mjs';
+const now=new Date('2026-12-15T10:00:00Z');
+const center={latitude:32.22,longitude:35.24}; // synthetic test fixture only
+const campaign={id:'zone',offerId:'offer',name:'Test',enabled:true,...center,radiusM:500,priority:0,startTime:'00:00',endTime:'00:00',startDate:'',endDate:''};
+const offer={id:'offer',isActive:true,discountPercent:10,startDate:'2026-01-01',endDate:'2027-01-01'};
+const pos=(p={})=>({...center,accuracy:10,timestamp:now.getTime(),...p});
+const evaluate=(cs=[campaign],os=[offer],p=pos(),t=now)=>evaluateCampaigns(cs,os,p,t);
+test('same point and one degree of equatorial arc',()=>{assert.equal(distanceMeters(center,center),0);assert.ok(Math.abs(distanceMeters({latitude:0,longitude:0},{latitude:0,longitude:1})-111195)<1);});
+test('inside zone',()=>assert.deepEqual(evaluate(),{status:'matched',campaignId:'zone',offerId:'offer'}));
+test('outside zone',()=>assert.equal(evaluate(undefined,undefined,pos({latitude:32.24})).status,'no-match'));
+test('GPS uncertainty at boundary',()=>assert.equal(evaluate(undefined,undefined,pos({latitude:32.224,accuracy:100})).status,'unreliable'));
+test('inaccurate GPS even at center',()=>assert.equal(evaluate(undefined,undefined,pos({accuracy:200})).status,'unreliable'));
+test('stale GPS rejected',()=>assert.equal(evaluate(undefined,undefined,pos({timestamp:now.getTime()-60001})).status,'unreliable'));
+test('future timestamp rejected',()=>assert.equal(evaluate(undefined,undefined,pos({timestamp:now.getTime()+10000})).status,'unreliable'));
+test('invalid coordinates rejected',()=>assert.equal(evaluate(undefined,undefined,pos({latitude:91})).status,'unreliable'));
+test('disabled campaign, expired offer, and missing offer',()=>{assert.equal(evaluate([{...campaign,enabled:false}]).status,'no-match');assert.equal(evaluate(undefined,[{...offer,endDate:'2026-12-14'}]).status,'no-match');assert.equal(evaluate(undefined,[]).status,'no-match');});
+test('local campaign schedule and date constraints',()=>{assert.equal(evaluate([{...campaign,startTime:'11:00',endTime:'13:00'}]).status,'matched');assert.equal(evaluate([{...campaign,startTime:'13:00',endTime:'15:00'}]).status,'no-match');assert.equal(evaluate([{...campaign,startDate:'2026-12-16'}]).status,'no-match');});
+test('overnight campaign respects the start date',()=>{const t=new Date('2026-12-15T23:00:00Z');assert.equal(evaluate([{...campaign,startTime:'23:00',endTime:'02:00',startDate:'2026-12-15',endDate:'2026-12-15'}],undefined,pos({timestamp:t.getTime()}),t).status,'matched');});
+test('priority beats distance and discount',()=>{const b={...campaign,id:'zone2',offerId:'second',priority:5};assert.equal(evaluate([campaign,b],[offer,{...offer,id:'second',discountPercent:5}]).campaignId,'zone2');});
+test('invalid campaigns fail closed and strip unknown keys',()=>{assert.throws(()=>validateCampaigns([campaign,campaign]));assert.throws(()=>validateCampaigns([{...campaign,radiusM:0}]));assert.throws(()=>validateCampaigns([{...campaign,startDate:'2026-02-30'}]));assert.equal(validateCampaigns([{...campaign,secret:'x'}])[0].secret,undefined);assert.equal(evaluate([{...campaign,priority:-1}]).status,'unavailable');});

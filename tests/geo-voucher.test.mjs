@@ -1,0 +1,14 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {issueGeoVoucher,verifyGeoVoucher,VOUCHER_MS} from '../server/geo-voucher.mjs';
+const secret='a'.repeat(64), now=Date.parse('2026-12-15T12:00:00Z');
+const c={id:'uni',offerId:'offer',name:'University',enabled:true,latitude:32.2,longitude:35.2,radiusM:500,startTime:'00:00',endTime:'00:00',startDate:'',endDate:'',priority:1};
+const o={id:'offer',discountPercent:15,isActive:true,includedProductNames:[]};
+const p={latitude:32.2,longitude:35.2,accuracy:10,timestamp:now};
+const issue=(over={})=>issueGeoVoucher(secret,[c],[o],{...p,...over},now);
+test('grant is exactly 15% and valid for 30 minutes',()=>{const v=issue();assert.equal(v.discountPercent,15);assert.equal(v.expiresAt-now,VOUCHER_MS);assert.equal(verifyGeoVoucher(secret,v.token,now+VOUCHER_MS-1).discountPercent,15);assert.equal(verifyGeoVoucher(secret,v.token,now+VOUCHER_MS),null);});
+test('outside or imprecise locations cannot issue',()=>{assert.equal(issue({latitude:33}),null);assert.equal(issue({accuracy:600}),null);});
+test('stale sample cannot issue',()=>assert.equal(issue({timestamp:now-61000}),null));
+test('invalid discount or product-limited offer cannot issue',()=>{assert.equal(issueGeoVoucher(secret,[c],[{...o,discountPercent:10}],p,now),null);assert.equal(issueGeoVoucher(secret,[c],[{...o,includedProductNames:['x']}],p,now),null);});
+test('disabled campaign and missing signing secret fail closed',()=>{assert.equal(issueGeoVoucher(secret,[{...c,enabled:false}],[o],p,now),null);assert.equal(issueGeoVoucher('',[c],[o],p,now),null);});
+test('modified or wrong-secret token rejected',()=>{const v=issue();assert.equal(verifyGeoVoucher('b'.repeat(64),v.token,now),null);assert.equal(verifyGeoVoucher(secret,v.token+'a',now),null);});
