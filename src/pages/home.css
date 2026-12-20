@@ -278,7 +278,6 @@
     left: .75rem;
   }
   .home-header .header-brand { gap: .35rem; }
-  .home-header .header-brand > :first-child { width: 32px; height: 36px; }
   .home-header .header-brand > span:nth-child(2) > span:first-child { font-size: .94rem; }
   .home-hero {
     --home-photo-height: clamp(15.75rem, 76vw, 30rem);

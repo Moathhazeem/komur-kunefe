@@ -1,5 +1,6 @@
+import { BrandLogo } from './BrandLogo';
 import React, { useEffect, useRef, useState } from 'react';
-import { CookingPot, Flame, Gift, House, LayoutGrid, MapPin, Tag, LayoutDashboard, LogIn, LogOut, Menu as MenuIcon, Phone, ShoppingBag, User, X } from 'lucide-react';
+import { CookingPot, Gift, House, LayoutGrid, MapPin, Tag, LayoutDashboard, LogIn, LogOut, Menu as MenuIcon, Phone, ShoppingBag, User, X } from 'lucide-react';
 import { StoreSettings } from '../types';
 import { useAuth } from '../contexts/AuthContext';
 import { NotificationCenter } from './NotificationCenter';
@@ -117,21 +118,7 @@ export const Header: React.FC<HeaderProps> = ({
           onClick={() => navigate('home')}
           className="header-brand group flex w-max shrink-0 items-center gap-2 text-right cursor-pointer"
         >
-          {settings?.logoUrl ? (
-            <img
-              src={settings.logoUrl}
-              alt="شعار كُومُر كُونافيه"
-              className="h-11 w-11 shrink-0 rounded-full border border-[#DAB775]/40 object-contain p-1"
-            />
-          ) : (
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#ff7b00]/40 bg-[#26201b] text-[#ff7b00] shadow-md shadow-[#ff7b00]/20">
-              <Flame className="h-5 w-5 animate-pulse" />
-            </span>
-          )}
-          <span className="shrink-0 whitespace-nowrap">
-            <span className="block whitespace-nowrap text-[15px] font-black leading-none text-[#F7F0E5] sm:text-[17px]">كُومُر كُونافيه</span>
-            <span className="header-wordmark mt-0.5 hidden text-[10px] font-medium tracking-wide text-[#ff7b00] sm:block"><bdi lang="tr">KÖMÜR KÜNEFE</bdi></span>
-          </span>
+          <BrandLogo logoUrl={settings?.logoUrl} />
         </button>
 
         <nav className="header-desktop hidden min-w-0 shrink flex-nowrap items-center gap-0.5 whitespace-nowrap xl:flex" aria-label="التنقل الرئيسي">
